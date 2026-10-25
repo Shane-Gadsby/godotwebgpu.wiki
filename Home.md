@@ -1,1 +1,26 @@
-Welcome to the godotwebgpu wiki!
+Documentation for [Godot WebGPU](https://github.com/Shane-Gadsby/godotwebgpu), a fork of Godot Engine that exports to the web with the Forward+ renderer on WebGPU.
+
+These pages cover what the fork adds to Godot. Everything else works as described in the [Godot documentation](https://docs.godotengine.org).
+
+## Sections
+
+| Section | Covers |
+| --- | --- |
+| [Braced GDScript](Braced-GDScript) | GDScript with `{ }` blocks in `.gdb` files: syntax, formatting and conversion, editor plugins, exporting |
+| [Box3D Physics](Box3D-Physics) | The default 3D physics engine: project settings, supported features, differences from Jolt, web and threading |
+| [Engine Additions](Engine-Additions) | Editor default folders, drag and drop onto lists, script editor input, web export options, shader baking, threaded rendering on the web, web audio, the MetaHuman importer, building |
+
+## The WebGPU renderer
+
+The renderer's technical documentation lives in the repository, next to the code:
+
+- [Architecture and design](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/ARCHITECTURE_AND_DESIGN.md)
+- [Technical reference](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/TECHNICAL_REFERENCE.md)
+- [Performance and optimization](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/PERFORMANCE_AND_OPTIMIZATION.md)
+- [Correctness and compatibility](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/CORRECTNESS_AND_COMPATIBILITY.md)
+- [FAQ](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/FAQ.md)
+- [Test tiers](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_tests/README.md)
+
+## Downloads
+
+Editors, export templates and the braced GDScript editor plugins are on the [latest release](https://github.com/Shane-Gadsby/godotwebgpu/releases/latest).
