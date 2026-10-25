@@ -1,0 +1,75 @@
+Importing an Epic MetaHuman character as a rigged Godot scene with clothing and hair.
+
+## Overview
+
+The `metahuman` module adds a scene importer for `.dna` files, as written by Unreal's MetaHuman DCC export. Importing `head.dna` builds the whole character from its folder. Importing `body.dna` builds the body alone.
+
+The imported scene contains:
+
+- One `Skeleton3D` holding the body and face joints, with one shared skin.
+- Every LOD of the body and head meshes, switched by visibility ranges.
+- The clothing (`Clothing/*.fbx`), bound to the same skeleton.
+- Materials for skin, eyes, teeth, eyelashes and clothing.
+- Hair from the groom files (`Grooms/*.abc`).
+- A `MetaHumanRig` node that evaluates the body and face rigs every frame.
+
+When the folder has a `CharacterAssemblyManifest.json`, it supplies the clothing, the textures and the list of skin triangles hidden under the clothing. Without it, the rigs and meshes still import, with untextured materials.
+
+The importer has been tested with a single MetaHuman export. Its rig evaluation uses OpenRigLogic, Epic's open-source (MIT) DNA reader and rig evaluator.
+
+> **Note:** MetaHuman characters are subject to Epic's license terms. Read them before shipping a character in a project made with another engine.
+
+## Import options
+
+| Option | Type | Default | Effect |
+|---|---|---|---|
+| `metahuman/include_body` | bool | `true` | Imports the body with the head. |
+| `metahuman/include_clothing` | bool | `true` | Imports the clothing. |
+| `metahuman/hide_skin_under_clothing` | bool | `true` | Removes the skin triangles the manifest lists as hidden under the clothing. |
+| `metahuman/lods/face_lod_count` | int (1-8) | `8` | Number of head LODs imported. |
+| `metahuman/lods/body_lod_count` | int (1-4) | `4` | Number of body LODs imported. |
+| `metahuman/lods/distance_scale` | float | `1.0` | Scales the distances at which LODs switch. |
+| `metahuman/materials/subsurface_scattering` | bool | `true` | Uses subsurface scattering in the skin material. |
+| `metahuman/hair/scalp` | Enum: None, Shell, Strands | Strands | How scalp hair is imported. **Strands** draws decimated strands up close and cross-fades to a baked opaque shell. **Shell** uses the shell alone. |
+| `metahuman/hair/scalp_strand_fraction` | float | `0.2` | Fraction of the groom's scalp strands kept. |
+| `metahuman/hair/scalp_strand_points` | int | `10` | Points per scalp strand. |
+| `metahuman/hair/scalp_strand_distance` | float (m) | `3.0` | Distance beyond which scalp strands give way to the shell. |
+| `metahuman/hair/scalp_strand_coverage` | Enum: Solid, Hashed (needs TAA) | Solid | How strand coverage is drawn. Hashed coverage needs TAA. |
+| `metahuman/hair/dynamic` | bool | `true` | Adds a `MetaHumanHairSimulator` that moves the scalp hair. |
+| `metahuman/hair/guide_points` | int | `16` | Points per simulated guide curve. |
+| `metahuman/hair/eyebrows` | Enum: None, Strands | Strands | Imports the eyebrow groom. |
+| `metahuman/hair/eyelashes` | Enum: DNA Cards, Strands | Strands | Uses the eyelash groom, or the eyelash cards from the DNA. |
+| `metahuman/hair/fuzz` | Enum: None, Strands | None | Imports the fuzz groom (fine facial hair). |
+| `metahuman/hair/strand_fraction` | float | `1.0` | Fraction of eyebrow, eyelash and fuzz strands kept. |
+| `metahuman/hair/shell_voxel_size_mm` | float | `3.0` | Voxel size used to build the hair shell. |
+| `metahuman/hair/shell_triangles` | int | `8000` | Triangle count the hair shell is simplified to. |
+| `metahuman/textures/configure_import` | bool | `true` | Sets the textures' import settings the first time they are used: VRAM compressed, size limited, and normal maps flagged and converted from DirectX convention. Settings you change afterwards are kept. |
+| `metahuman/textures/max_size` | Enum | 2048 | Size limit applied by `configure_import`. |
+
+Eyebrows and eyelashes are drawn as camera-facing strands that follow the face joints. The hair shell also casts the hair's shadow.
+
+## Classes
+
+| Class | Purpose |
+|---|---|
+| `MetaHumanRig` | A `SkeletonModifier3D` that runs both rigs after animation and before skinning. The body rig adds corrective joints (RBF, twist and swing) from the pose of the main joints, so you animate the skeleton's main joints as usual. The face rig turns face controls into face joint poses. Face controls are properties under `expressions/` (the `CTRL_expressions.*` controls) and `face_board/` (the face board controls), so animation tracks can key them; `control_mode` chooses which set drives the face. `set_control()`, `get_control()` and `reset_controls()` change them from code. The rig LOD follows the camera distance, or is fixed with `body_lod` and `face_lod`. |
+| `MetaHumanDNA` | The rig data from a DNA file, without geometry. |
+| `MetaHumanHairSimulator` | Simulates a groom's guide curves at a fixed rate and moves the hair meshes in `hair_meshes` with them. Has `gravity`, `wind`, `damping`, stiffness, `substeps` and `iterations` properties. Idle hair keeps its groomed shape. |
+| `MetaHumanHairSimulation` | The guide curves of a groom and their binding to the skeleton. |
+
+## Status
+
+Done: the body and face rigs, meshes and LODs, clothing, materials, texture import settings, strand and shell hair, and hair simulation.
+
+Not done:
+
+- Wrinkle maps. The export includes the wrinkle textures but not the region masks needed to apply them.
+- No mapping from ARKit or Live Link inputs to the face controls is included.
+- Only Alembic files in the Ogawa format are read; HDF5 Alembic files are not supported.
+
+On a desktop GPU (RTX 4080 SUPER) in a WebGPU export, one character at its highest LOD with animated face, arms and head and dynamic hair renders in about 1.5 ms per frame. It has not been measured on lower-end hardware.
+
+## See also
+
+- [Shader Baking for the Web](Engine-Additions-Shader-Baking)
+- [Engine Additions](Engine-Additions)

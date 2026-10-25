@@ -1,0 +1,36 @@
+Features this fork adds to the Godot engine and editor, apart from the WebGPU renderer itself.
+
+Braced GDScript (`.gdb`) and Box3D physics are covered in their own sections; see [Home](Home).
+
+## Editor
+
+- [Editor Default Folders](Engine-Additions-Editor-Default-Folders): per-project folders for new scripts, shaders, materials, scenes, settings and other resources, with a check box in the create and save dialogs that sets them.
+- [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists): drop several files, folders, resources or nodes onto arrays, dictionaries, property arrays, the Autoload and Localization lists, audio bus effects and the Animation Library dialog.
+- [Script Editor Input](Engine-Additions-Script-Editor-Input): editor shortcuts bound to mouse buttons, and a choice of Alt or Ctrl/Cmd for adding carets.
+
+## Export
+
+- [Web Export Options](Engine-Additions-Web-Export-Options): options the fork adds to the Web export preset, including screen orientation, fullscreen on the first tap, per-stage loading screen text and per-family texture packs.
+- [Shader Baking for the Web](Engine-Additions-Shader-Baking): WGSL shaders baked at export time, shipped in a separate shader pack, with automatic variant pruning, a shared conversion cache and automatic cleanup of old export caches.
+
+## Web runtime
+
+- [Threaded Rendering on the Web](Engine-Additions-Threaded-Rendering-on-the-Web): thread-enabled exports render on a dedicated thread that owns the canvas and the WebGPU device.
+- [Web Platform Behavior](Engine-Additions-Web-Platform): a warning channel in the browser console, Screen Wake Lock, orientation lock, canvas scaling, a loading bar that covers engine startup.
+- [Web Audio](Engine-Additions-Web-Audio): Sample playback (the web default) brought in line with `AudioServer`, and warnings for what it cannot do.
+
+## Importers
+
+- [MetaHuman Importer](Engine-Additions-MetaHuman-Importer): imports a MetaHuman DNA export as a rigged scene with clothing and hair.
+
+## Building
+
+- [Building](Engine-Additions-Building): the build scripts, the Emscripten toolchain patches, and their defaults.
+
+## Fixes
+
+- [Notable Fixes](Engine-Additions-Notable-Fixes): user-visible bugs fixed in this fork, several of which also affect upstream Godot.
+
+## See also
+
+- [Home](Home)
