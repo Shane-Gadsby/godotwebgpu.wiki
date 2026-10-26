@@ -30,6 +30,7 @@ The importer has been tested with a single MetaHuman export. Its rig evaluation 
 | `metahuman/lods/body_lod_count` | int (1-4) | `4` | Number of body LODs imported. |
 | `metahuman/lods/distance_scale` | float | `1.0` | Scales the distances at which LODs switch. |
 | `metahuman/materials/subsurface_scattering` | bool | `true` | Uses subsurface scattering in the skin material. |
+| `metahuman/materials/skin_detail_size` | float (m) | `0.012` | How much skin one repeat of the tiling pore normal map covers. The importer scales the map to each skin mesh's UV density, so the face and the body get pores of the same size. The pore detail fades out with the mesh's first LOD, as in Unreal. |
 | `metahuman/hair/scalp` | Enum: None, Shell, Strands | Strands | How scalp hair is imported. **Strands** draws decimated strands up close and cross-fades to a baked opaque shell. **Shell** uses the shell alone. |
 | `metahuman/hair/scalp_strand_fraction` | float | `0.2` | Fraction of the groom's scalp strands kept. |
 | `metahuman/hair/scalp_strand_points` | int | `10` | Points per scalp strand. |
@@ -48,6 +49,8 @@ The importer has been tested with a single MetaHuman export. Its rig evaluation 
 
 Eyebrows and eyelashes are drawn as camera-facing strands that follow the face joints. The hair shell also casts the hair's shadow.
 
+The materials are part of the imported scene. After updating the engine, select `head.dna` in the FileSystem dock and click **Reimport** to pick up fixes to the importer or its shaders; an existing import keeps the old materials.
+
 ## Classes
 
 | Class | Purpose |
@@ -64,6 +67,7 @@ Done: the body and face rigs, meshes and LODs, clothing, materials, texture impo
 Not done:
 
 - Wrinkle maps. The export includes the wrinkle textures but not the region masks needed to apply them.
+- For the same reason, the pore detail also covers the lips, which Unreal masks out.
 - No mapping from ARKit or Live Link inputs to the face controls is included.
 - Only Alembic files in the Ogawa format are read; HDF5 Alembic files are not supported.
 

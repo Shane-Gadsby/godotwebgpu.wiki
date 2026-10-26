@@ -22,6 +22,9 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | Audio stream setters | Several `AudioStreamWAV`, `AudioStreamOggVorbis` and `AudioStreamMP3` setters did not emit `changed`. |
 | Headless export | `--headless --export-release` could crash while the editor shut down after the export. |
 | Scene import | A format importer's mesh instance settings (such as visibility ranges) were overwritten by the scene importer's defaults. |
+| Depth of field | One pixel holding NaN or infinity, for example from a custom shader, turned every pixel within the blur radius black in the bokeh's shape, often a hexagon. The bokeh depth of field now treats a non-finite color as black, so the fault stays one pixel. Frames without such a pixel are unchanged. |
+| MetaHuman strands | Eyelash strands that taper to zero width wrote NaN into the color buffer at some camera positions, which the depth of field spread into a black hexagon over the face. Reimport `head.dna` to pick up the fix. |
+| MetaHuman skin | Skin pores were 2 to 7 times too large, because the pore map was tiled the same on the face and the body. Reimport `head.dna` to pick up the fix. |
 
 ## See also
 
