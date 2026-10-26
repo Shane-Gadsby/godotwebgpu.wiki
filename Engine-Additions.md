@@ -7,6 +7,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 - [Editor Default Folders](Engine-Additions-Editor-Default-Folders): per-project folders for new scripts, shaders, materials, scenes, settings and other resources, with a check box in the create and save dialogs that sets them.
 - [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists): drop several files, folders, resources or nodes onto arrays, dictionaries, property arrays, the Autoload and Localization lists, audio bus effects and the Animation Library dialog.
 - [Script Editor Input](Engine-Additions-Script-Editor-Input): editor shortcuts bound to mouse buttons, and a choice of Alt or Ctrl/Cmd for adding carets.
+- **Update notifications:** the project manager's "Update available" link checks Godot WebGPU's own releases on GitHub rather than Godot's, and opens the release page. A release counts as newer when it was built from a later commit than your editor. *Editor Settings > Network > Connection > Check for Updates* works as in Godot: Preview includes prereleases, Stable skips them, Patch stays on your engine's minor version; Offline mode disables it.
 
 ## Export
 
