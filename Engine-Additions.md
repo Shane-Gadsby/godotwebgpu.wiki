@@ -19,6 +19,10 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 - [Web Platform Behavior](Engine-Additions-Web-Platform): a warning channel in the browser console, Screen Wake Lock, orientation lock, canvas scaling, a loading bar that covers engine startup.
 - [Web Audio](Engine-Additions-Web-Audio): Sample playback (the web default) brought in line with `AudioServer`, and warnings for what it cannot do.
 
+## Rendering
+
+- [Camera White Balance](Engine-Additions-White-Balance): a color temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
+
 ## Importers
 
 - [MetaHuman Importer](Engine-Additions-MetaHuman-Importer): imports a MetaHuman DNA export as a rigged scene with clothing and hair.

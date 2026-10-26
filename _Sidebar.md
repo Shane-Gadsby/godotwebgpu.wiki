@@ -25,5 +25,6 @@
 - [Web Platform](Engine-Additions-Web-Platform)
 - [Web Audio](Engine-Additions-Web-Audio)
 - [MetaHuman Importer](Engine-Additions-MetaHuman-Importer)
+- [Camera White Balance](Engine-Additions-White-Balance)
 - [Building](Engine-Additions-Building)
 - [Notable Fixes](Engine-Additions-Notable-Fixes)
