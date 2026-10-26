@@ -68,6 +68,7 @@ Not done:
 
 - Wrinkle maps. The export includes the wrinkle textures but not the region masks needed to apply them.
 - For the same reason, the pore detail also covers the lips, which Unreal masks out.
+- Clothing normal maps lose their z component (the clothing shader reads the blue channel, which Godot's normal map compression sets to 0), so clothing normal detail does not render as authored. A fix is planned.
 - No mapping from ARKit or Live Link inputs to the face controls is included.
 - Only Alembic files in the Ogawa format are read; HDF5 Alembic files are not supported.
 
