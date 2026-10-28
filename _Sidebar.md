@@ -31,6 +31,7 @@
 - [Light Shafts](Engine-Additions-Light-Shafts)
 - [GTAO](Engine-Additions-GTAO)
 - [Micro Shadows](Engine-Additions-Micro-Shadows)
+- [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution)
 - [Camera](Engine-Additions-Camera)
   - [Lens](Engine-Additions-Camera-Lens)
   - [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare)
