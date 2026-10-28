@@ -12,6 +12,10 @@ Options this fork adds to the Web export preset, and options whose behavior it c
 | `loading_screen/<stage>/text` | String | per stage | The text the loading screen shows for a stage. See [Loading screen](#loading-screen). |
 | `loading_screen/<stage>/show_text` | bool | `true` | Whether the stage's text is shown. |
 | `loading_screen/<stage>/show_spinner` | bool | per stage | Whether the spinner is shown during the stage. |
+| `loading_screen/progress_bar/enabled` | bool | `true` | Whether the loading screen shows its progress bar. See [Loading screen](#loading-screen). |
+| `loading_screen/progress_bar/border_color` | Color | `#b2b2b2` | The bar's border. Shown only with `loading_screen/progress_bar/enabled`. |
+| `loading_screen/progress_bar/background_color` | Color | `#efefef` | The bar's unfilled part. Shown only with `loading_screen/progress_bar/enabled`. |
+| `loading_screen/progress_bar/fill_color` | Color | `#0075ff` | The bar's filled part. Shown only with `loading_screen/progress_bar/enabled`. |
 | `shader_baker/enabled` | bool | `true` | Bakes WebGPU shaders to WGSL at export time. See [Shader Baking for the Web](Engine-Additions-Shader-Baking). |
 | `shader_baker/separate_pack` | bool | `true` | Ships the baked shaders in `<name>.shaders.pck`. Shown only with `shader_baker/enabled`. |
 | `shader_baker/variant_pruning` | Enum: Disabled, Automatic | Automatic | Leaves out shader groups the export cannot use, and defers rarely used ones to `<name>.shaders_extra.bin`. Shown only with `shader_baker/enabled`. |
@@ -57,7 +61,32 @@ The default HTML shell shows a stage name under the boot splash while the page d
 
 The `downloading` stage has the download percentage appended. `compiling_shaders` is shown when the browser compiles a shader that was not baked at export time, with the number compiled so far appended.
 
-A custom shell receives these settings as the `$GODOT_LOADING_SCREEN` placeholder, a JSON object keyed by stage name, with `text`, `showText` and `showSpinner` for each stage. A custom shell that does not use the placeholder keeps working.
+### Progress bar
+
+The progress bar under the stage text has its own options under **Loading Screen > Progress Bar**:
+
+| Option | Default | Effect |
+|---|---|---|
+| `enabled` | `true` | Shows the bar. When off, the bar is left out and the rest of the loading screen closes up around it. |
+| `border_color` | `#b2b2b2` | The bar's 1-pixel border. |
+| `background_color` | `#efefef` | The bar's unfilled part. |
+| `fill_color` | `#0075ff` | The bar's filled part. |
+
+The three colors are shown in the export dialog only while `enabled` is ticked. Their defaults are the colors Chrome draws a plain progress bar with. While all three stay at their defaults, the bar is not styled at all, so each browser keeps its own look, and exports made before these options existed look the same. Change any of the three and the bar is drawn with all three in every browser: rounded, 1 rem high, with a sweeping block of the fill color while the download size is not yet known. A color with transparency is passed on with its alpha.
+
+### Custom shells
+
+A custom shell receives the stage settings as the `$GODOT_LOADING_SCREEN` placeholder, a JSON object keyed by stage name, with `text`, `showText` and `showSpinner` for each stage.
+
+The progress bar settings come in a placeholder of their own, `$GODOT_PROGRESS_BAR`, a JSON object:
+
+| Key | Value |
+|---|---|
+| `enabled` | `true` or `false` |
+| `borderColor`, `backgroundColor`, `fillColor` | CSS hex colors, `#rrggbb`, or `#rrggbbaa` when the color has transparency |
+| `customColors` | `true` when any of the three colors differs from its default |
+
+For example: `{"enabled":true,"borderColor":"#b2b2b2","backgroundColor":"#efefef","fillColor":"#0075ff","customColors":false}`. A custom shell that does not use either placeholder keeps working.
 
 ## Texture packs
 
