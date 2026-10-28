@@ -9,15 +9,17 @@ Part of [Camera](Engine-Additions-Camera).
 | Aperture blades (bokeh shape) | `CameraAttributes`, Aperture group | yes | yes¹ | no (no depth of field) | yes |
 | Cat's eye bokeh | `CameraAttributes`, Cat's Eye group | yes | yes¹ | no | yes |
 | Tilt-shift | `CameraAttributesPhysical`, Tilt-Shift group | yes | yes | no | yes |
+| Longitudinal chromatic aberration | `CameraAttributes`, Longitudinal Chromatic Aberration group | yes | yes⁴ | no (no depth of field) | yes |
 | Starburst | `CameraAttributes`, Starburst group | yes | yes² | no³ | yes |
 | Halation | `CameraAttributes`, Halation group | yes | yes² | no³ | yes |
 | Lens flare | `Environment`, Lens Flare group | yes | yes² | no³ | yes |
 | Veiling glare | `Environment`, Veiling Glare group | yes | yes | no³ | yes |
 | Diffusion filter | `Environment`, Diffusion Filter group | yes | yes | no³ | yes |
 
-¹ Mobile's depth of field ignores `CameraAttributesPhysical`'s focus model (an existing engine limitation), so on Mobile use the shapes with `CameraAttributesPractical`'s blur. Tilt-shift brings its own physical blur and works with Physical.
+¹ Works with both `CameraAttributesPractical` and `CameraAttributesPhysical`. (Before 2026-10-28, Mobile's depth of field ignored `CameraAttributesPhysical`, so a physical camera had no blur at all on Mobile; it now matches Forward+.)
 ² Mobile stores the frame in a format that clips highlights at about twice display white, so very bright sources make weaker glare than in Forward+.
 ³ Compatibility tonemaps in its scene shader: its post-processing only sees light clipped near white, without the highlights glare is made of.
+⁴ Mobile blends the sharp and the blurred image with one amount for all three colors, so with `CameraAttributesPhysical` the in-focus area is blended very slightly toward the half-resolution blur.
 
 The aperture, cat's eye and tilt-shift change the depth of field, so they need depth of field to be on (blur on a Practical camera, or a Physical camera with a wide enough aperture).
 
@@ -68,6 +70,33 @@ On `CameraAttributesPhysical` only, since it needs the focal length:
 The plane's angle follows from the tilt, the focal length and `frustum_focus_distance`, as on a real tilt-shift lens. Use a wide aperture for a narrow band. Example, a city seen from a rooftop: 50 mm, `exposure_aperture = 1.4`, `frustum_focus_distance` on the street, `tilt_shift_tilt = -6.0`. An orthogonal camera ignores it.
 
 ![Tilt-shift: no tilt, -6 degrees, +1 degree](images/camera/tilt_shift.png)
+
+## Longitudinal chromatic aberration (bokeh fringing)
+
+A lens focuses each color at a slightly different distance. In a normal (achromatic) camera lens red and blue focus together a little behind green, so out-of-focus edges get colored fringes: **green behind the plane of focus, magenta ("purple") in front of it**, the bokeh fringing fast lenses are known for. It is drawn by the depth of field, so it only appears where the image is out of focus, and it shrinks as you stop down.
+
+| Property | Default | Effect |
+|---|---|---|
+| `longitudinal_chromatic_aberration_enabled` | `false` | Turns it on. |
+| `longitudinal_chromatic_aberration_strength` | `1.0` | `1.0` is an ordinary achromat (red and blue focus 1/2200 of the focal length behind green). Fast lenses wide open show several times that: `3` to `10` gives the strong fringing of fast primes. Apochromats are below `1`. |
+
+With `CameraAttributesPhysical` the fringe follows the lens: its width is the circle-of-confusion difference of a focus shift of 1/2200 of the focal length, so it halves from f/1.4 to f/2.8 and grows with the focus distance relative to the focal length. With `CameraAttributesPractical` (no lens) red and blue blur 2.7% more than green in front of the focus and 2.7% less behind it, times the strength, so the in-focus band stays sharp.
+
+Example: a portrait lens wide open with visible fringing.
+
+```gdscript
+var attributes := CameraAttributesPhysical.new()
+attributes.frustum_focal_length = 85.0
+attributes.exposure_aperture = 1.4
+attributes.frustum_focus_distance = 2.0
+attributes.longitudinal_chromatic_aberration_enabled = true
+attributes.longitudinal_chromatic_aberration_strength = 6.0
+$Camera3D.attributes = attributes
+```
+
+The fringe is exactly the model's: red and blue blur as much as green would at the shifted focus (measured on a defocused edge, 50 mm f/1.4 and f/2.8). Lateral chromatic aberration, which does not depend on focus or aperture, is the Lens page's `chromatic_aberration_*`.
+
+**Cost:** two extra smoothsteps per depth-of-field sample while it is on; nothing when off.
 
 ## Starburst
 

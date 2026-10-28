@@ -59,6 +59,8 @@ Start with `distortion_k1 = -0.05` for a wide lens, or Automatic on a Physical c
 
 On both classes: `chromatic_aberration_enabled` (default `false`) and `chromatic_aberration_strength` (default `1.0`).
 
+This is lateral chromatic aberration (colors imaged at different sizes). Its focus-dependent sibling, longitudinal chromatic aberration (colored fringes on out-of-focus edges), is on the [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare) page.
+
 Each color is imaged at a slightly different size, so edges get red and blue/cyan fringes that grow toward the frame's edges. At `1.0` red and blue are spread by 0.1% of the distance from the center, a moderate real lens: about one pixel at the corners of a 1080p image. Negative values swap the colors. As on a real lens, stopping down does not reduce it.
 
 ## Diffraction

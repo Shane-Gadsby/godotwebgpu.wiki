@@ -26,7 +26,7 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | Depth of field, glow, SSR, auto exposure | One pixel holding NaN or infinity, for example from a custom shader, turned every pixel within the depth of field's blur radius black in the bokeh's shape, lit a glow blob around itself, smeared black across screen-space reflections, or blanked the whole frame through auto exposure. These effects now treat a non-finite color as black, so the fault stays one pixel. Frames without such a pixel are unchanged. |
 | MetaHuman strands | Eyelash strands that taper to zero width wrote NaN into the color buffer at some camera positions, which the depth of field spread into a black hexagon over the face. Reimport `head.dna` to pick up the fix. |
 | MetaHuman skin | Skin pores were 2 to 7 times too large, because the pore map was tiled the same on the face and the body. Reimport `head.dna` to pick up the fix. |
-
+| Mobile depth of field with `CameraAttributesPhysical` | The Mobile renderer never passed the physical camera's focus model to its depth of field, so a physical camera had no depth-of-field blur on Mobile at all. It now blurs as in Forward+ (circle of confusion about 3% wider than Forward+'s on a defocused edge). Mobile scenes using `CameraAttributesPhysical` with a wide aperture now show blur where they showed none. |
 ## WebRTC
 
 Found by comparing web and native WebRTC peers running the same scenes. Web and native now behave the same, except that the browser caps a data channel's send queue at about 16 MiB.

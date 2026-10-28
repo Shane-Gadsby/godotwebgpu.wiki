@@ -29,6 +29,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Diffraction | `CameraAttributesPhysical` | yes | yes | yes | yes |
 | Aperture blades, cat's eye bokeh | `CameraAttributes` | yes | yes² | no (no depth of field) | yes |
 | Tilt-shift | `CameraAttributesPhysical` | yes | yes | no (no depth of field) | yes |
+| Longitudinal chromatic aberration | `CameraAttributes` | yes | yes | no (no depth of field) | yes |
 | Starburst, halation | `CameraAttributes` | yes | yes³ | no | yes |
 | Lens flare, veiling glare, diffusion filter | `Environment` | yes | yes³ | no | yes |
 | Motion blur, rolling shutter | `CameraAttributes` | yes | no | no | yes |
@@ -42,7 +43,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Autofocus, handheld shake | `Camera3D` | yes | yes | yes | yes |
 
 ¹ Needs **Physical Light Units** (Project Settings > Rendering > Lights and Shadows).
-² Mobile's depth of field does not use `CameraAttributesPhysical`'s focus model, so use `CameraAttributesPractical`'s blur there.
+² Works with both `CameraAttributesPractical` and `CameraAttributesPhysical` (Mobile ignored the physical focus model before 2026-10-28).
 ³ Mobile's frame clips highlights at about twice display white, so very bright sources make weaker glare than in Forward+.
 ⁴ Camera-log LUTs lose the brightest highlights on Mobile, for the same reason.
 
