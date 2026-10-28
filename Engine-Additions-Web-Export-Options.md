@@ -25,7 +25,14 @@ The start screen and fullscreen from the embedding page are off by default; an e
 | `html/start_button/font_size` | int | `24` | The text size in CSS pixels. |
 | `html/start_button/padding` | Vector2i | `(48, 12)` | Space around the text in CSS pixels: `x` left and right, `y` above and below. |
 | `html/start_button/preload` | bool | `true` | Downloads the game while the start screen waits, so after the press only the engine's own startup is left. See [Downloading behind the start screen](#downloading-behind-the-start-screen). |
-| `html/start_button/preload_progress` | bool | `true` | Shows that download's progress under the button: "Downloading 48%", then "Ready". Shown only with `html/start_button/preload`. |
+| `html/start_button/preload_progress` | bool | `true` | Shows that download's progress under the button: "Downloading 48%", then "Ready". Shown only with `html/start_button/preload`. See [The download line's text](#the-download-lines-text). |
+| `html/start_button/preload_text/downloading` | bool | `true` | Shows `downloading_text` before the download's size is known. Shown only with `preload_progress`, as are all the `preload_text` options. |
+| `html/start_button/preload_text/downloading_text` | String | `Downloading...` | That message. Shown only with `preload_text/downloading`. |
+| `html/start_button/preload_text/progress` | bool | `true` | Shows `progress_text` while the files download. |
+| `html/start_button/preload_text/progress_text` | String | `Downloading {percent}%` | That message; every `{percent}` becomes the percentage. Shown only with `preload_text/progress`. |
+| `html/start_button/preload_text/ready` | bool | `true` | Shows `ready_text` once the game has downloaded. |
+| `html/start_button/preload_text/ready_text` | String | `Ready` | That message. Shown only with `preload_text/ready`. |
+| `html/start_button/preload_text/color` | Color | `#e0e0e0` | The line's text color. |
 | `html/embed_fullscreen/enabled` | bool | `false` | Lets a page that embeds the game in an iframe, also on another site, put it in fullscreen with its own button. The game sees a normal `WINDOW_MODE_FULLSCREEN` at full resolution. See [Fullscreen from the embedding page](#fullscreen-from-the-embedding-page). |
 | `html/embed_fullscreen/allowed_origins` | String | `""` | The pages allowed to do that: comma-separated origins such as `https://lms.example.edu, https://site.example.com` (scheme, host and port, no path). Empty accepts any page. Shown only with `html/embed_fullscreen/enabled`. |
 | `loading_screen/<stage>/text` | String | per stage | The text the loading screen shows for a stage. See [Loading screen](#loading-screen). |
@@ -69,11 +76,29 @@ The pointer turns into a hand over the button. The background turns 15% darker u
 
 With `html/start_button/preload` (on by default), the page downloads what the game needs while the start screen waits: the engine, the main pack, the baked shader packs and the one texture pack this browser will load. After the press, only the engine's own startup is left. The engine itself still runs only on the press. The texture pack is chosen from the GPU adapter's features, which give the same answer as the device the engine creates later.
 
-A press before the download finishes carries on with it: nothing is downloaded twice, and the loading bar continues from what has already arrived. A file that fails to download is fetched again when the player presses Start. With `preload_progress`, a line under the button says "Downloading 48%", then "Ready".
+A press before the download finishes carries on with it: nothing is downloaded twice, and the loading bar continues from what has already arrived. A file that fails to download is fetched again when the player presses Start. With `preload_progress`, a line under the button says "Downloading 48%", then "Ready". The next section shows how to change those messages or turn them off.
 
 When the browser is in Save-Data mode (the player asked their browser to save data), the download waits for the press, as without the option.
 
 The download has to run in the game's own page. Browsers keep a separate HTTP cache for each site that embeds a page, so a parent page that fetches the same files would not speed up a cross-origin iframe of the game. If you embed the game, leave the downloading to the exported page.
+
+### The download line's text
+
+The line under the button has three messages, each with a switch and a text under **Html > Start Button > Preload Text** in the export dialog (shown while `preload_progress` is on):
+
+| State | Switch | Text option | Default |
+|---|---|---|---|
+| The download has started, but its size is not known yet | `downloading` | `downloading_text` | `Downloading...` |
+| The files are downloading | `progress` | `progress_text` | `Downloading {percent}%` |
+| Every file has arrived | `ready` | `ready_text` | `Ready` |
+
+In `progress_text`, every `{percent}` is replaced by the whole percentage downloaded so far. The percentage never goes backwards and stays at 99 until the last file has arrived. A text without `{percent}`, such as `Please wait`, is shown as it is. A message that is switched off leaves the line empty in its state. The line keeps its height, so the button does not move. If a file fails to download, the line is emptied, whatever `ready` says, because that file is downloaded again when the player presses Start.
+
+The export writes the size of each file into the page, so the percentage usually appears within a frame and the `downloading` message is rarely seen. A custom shell's config without `fileSizes` has no total and shows the `downloading` message until the game is ready.
+
+`preload_text/color` sets the line's text color (default `#e0e0e0`, the color it always had). The line keeps the default shell's font, size, 85% opacity and text shadow. The messages are inserted as plain text, so `<b>` shows up as typed and does not make anything bold.
+
+The defaults give the same start screen as before these options existed, and a preset saved before them loads with the defaults.
 
 ### Start screen in a custom shell
 
@@ -88,6 +113,7 @@ The settings reach the shell as `startButton` in `$GODOT_CONFIG`, so a custom sh
 | `fontFamily` | A CSS `font-family` list |
 | `preload` | `true` when the page should download the game while it waits (`false` unless `enabled` is `true`) |
 | `preloadProgress` | `true` when the page should show that download's progress (`false` unless `preload` is `true`) |
+| `preloadText` | `{ downloading, progress, ready, color }`: the line's three messages as the shell should show them (an empty string is a message switched off; `progress` still contains `{percent}`) and its CSS hex color |
 
 The engine does not act on these keys itself: a custom shell that ignores them starts the game straight away, as before.
 
@@ -97,9 +123,11 @@ A custom shell starts the download with `engine.prefetch(onProgress)`, which fet
 const engine = new Engine(GODOT_CONFIG);
 const status = document.getElementById('status');
 const startButton = document.getElementById('start');
+const text = GODOT_CONFIG.startButton.preloadText;
+status.style.color = text.color;
 engine.prefetch((loaded, total) => {
-	status.textContent = total ? `Downloading ${Math.round(100 * loaded / total)}%` : 'Downloading...';
-}).then(() => { status.textContent = 'Ready'; });
+	status.textContent = total ? text.progress.split('{percent}').join(Math.floor(100 * loaded / total)) : text.downloading;
+}).then((complete) => { status.textContent = complete ? text.ready : ''; });
 startButton.addEventListener('click', () => engine.startGame());
 ```
 
