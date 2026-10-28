@@ -40,7 +40,18 @@ The page always asks the browser for its high-performance GPU adapter (`powerPre
 
 On the web, the browser cannot make the CPU wait for the GPU. So `Texture2D.get_image()` on a texture the GPU draws (a `ViewportTexture` from `Viewport.get_texture()`, a `Texture2DRD`, a `DrawableTexture2D`, an `ImageTexture` in an exported project) returns `null` the first time, and later returns a copy that is a frame or more old. Natively it returns the pixels at once, so a project tested on the desktop can break on the web without an error. This is how the web behaves and is kept as it is; `RenderingServer.texture_2d_get()` does the same.
 
-Use `Texture2D.get_image_async(callback)` instead. It works the same on every platform:
+Await `Texture2D.get_image_awaitable()` instead. It works the same on every platform:
+
+```gdscript
+func save_screenshot():
+	var image: Image = await get_viewport().get_texture().get_image_awaitable()
+	if image:
+		image.save_png("user://screenshot.png")
+```
+
+`get_image_awaitable()` starts the read and returns a `Signal` that is emitted once, with the `Image` (or `null`). Every call has its own signal, so any number of reads can be awaited at once. Await it in the same function, right away: the signal fires only once, on a later frame.
+
+Without `await`, `Texture2D.get_image_async(callback)` does the same read and calls you back with the image:
 
 ```gdscript
 func save_screenshot():
@@ -49,28 +60,34 @@ func save_screenshot():
 			image.save_png("user://screenshot.png"))
 ```
 
-- The callback runs exactly once, a few frames later, on the main thread; never from inside the call.
+Both forms behave the same:
+
+- The result arrives exactly once, a few frames later, on the main thread; never from inside the call.
 - The image is what was drawn in the frame you called it, even from `_ready()`, so there is no need to await `RenderingServer.frame_post_draw` first.
 - The image is `null` only if the texture is invalid, is freed before the pixels arrive, or the read fails. A black frame comes back as a black image.
 - Several requests finish in the order you made them.
 - The copy is made when a frame is drawn. If nothing is drawn (for example, the window is minimized with low processor usage mode on), the callback waits for the next frame that is.
-- Textures whose pixels are not on the GPU call back with what `get_image()` returns.
+- Textures whose pixels are not on the GPU return what `get_image()` returns.
 
-To `await` it, let the callback emit a signal:
+In a debug export, a synchronous `get_image()` or `RenderingServer.texture_2d_get()` that returns `null` because the pixels have not come back from the GPU yet prints a warning in the browser console (`console.warn`), once per texture, naming the asynchronous methods. Release exports print nothing.
+
+Lower down, `await RenderingServer.texture_2d_get_awaitable(rid)` and `RenderingServer.texture_2d_get_async(rid, callback)` do the same for a texture RID, and `RenderingDevice.texture_get_data_async()` and `buffer_get_data_async()` now always deliver the real data on the web, sometimes a frame later than natively (see [Notable Fixes](Engine-Additions-Notable-Fixes)).
+
+Reading back a 1280×720 frame every frame costs about 0.25 ms of CPU per frame in Chrome on a desktop GPU, without stalling it. Larger and more frequent reads work too: a 1920×1080 HDR viewport can be read every frame, and the values match native. Downloads can use up to the project's staging limit (`rendering/rendering_device/staging_buffer/max_size_mb`, 128 MB by default) and never wait for room.
+
+## GPU time
+
+`RenderingServer.viewport_get_measured_render_time_gpu()`, the editor's Visual Profiler GPU times and `--gpu-profile` work on the web. They need the browser's `timestamp-query` WebGPU feature, which the page requests when the browser offers it; Chrome and Firefox do (Safari is untested). Without it they read 0, with no errors.
+
+The browser returns the measurement asynchronously, so a GPU time on the web describes a frame drawn a few frames earlier. Measured against the browser's own timestamps, it is within about 3%, and measuring does not change the frame time.
 
 ```gdscript
-signal image_read(image: Image)
+func _ready():
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
-func capture(texture: Texture2D) -> Image:
-	texture.get_image_async(image_read.emit)
-	return await image_read
+func _process(_delta):
+	var gpu_ms := RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 ```
-
-Keep one request per signal in flight: everything awaiting the signal resumes on its next emission.
-
-Lower down, `RenderingServer.texture_2d_get_async(texture, callback)` does the same for a texture RID, and `RenderingDevice.texture_get_data_async()` and `buffer_get_data_async()` now always deliver the real data on the web, sometimes a frame later than natively (see [Notable Fixes](Engine-Additions-Notable-Fixes)).
-
-Reading back a 1280×720 frame every frame costs about 0.25 ms of CPU per frame in Chrome on a desktop GPU, without stalling it.
 
 ## See also
 

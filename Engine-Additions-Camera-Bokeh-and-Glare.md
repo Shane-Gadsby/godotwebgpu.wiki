@@ -54,10 +54,37 @@ For a 16:9 frame cut from the full width of a sensor (a video mode), give the se
 
 ### How far the blur can reach
 
-**Project Settings > Rendering > Camera > Depth of Field > Depth of Field Physical Max Blur Size** (`rendering/camera/depth_of_field/depth_of_field_physical_max_blur_size`, currently 3%) is the largest blur radius, as a percentage of the image height: 32 pixels at 1080p, 43 at 1440p, 65 at 4K. It applies only to cameras with Physical Blur Size on; other cameras always reach 32 pixels. A bigger blur is clamped to it and looks smaller than it should: a 200 mm lens at f/2.8 focused at 5 m blurs the far background by about 80 pixels at 1440p (5.6% of the height). Raise the setting for such shots:
+**Project Settings > Rendering > Camera > Depth of Field > Depth of Field Physical Max Blur Size** (`rendering/camera/depth_of_field/depth_of_field_physical_max_blur_size`, default **6%**) is the largest blur radius, as a percentage of the image height: 65 pixels at 1080p, 86 at 1440p, 130 at 4K. It applies only to cameras with Physical Blur Size on; other cameras always reach 32 pixels. A bigger blur is clamped to it and looks smaller than it should. The default fits a long lens wide open: a 200 mm lens at f/2.8 focused at 5 m blurs the far background by about 80 pixels at 1440p (5.6% of the height).
 
-- With the **Box** and **Hexagon** shapes, a larger reach keeps the number of samples (spread wider, so very small blurs look coarser at low quality) and costs a little more. At 1440p on WebGPU (RTX 4080 SUPER), Hexagon Low took 0.61 ms at 3% and 1.33 ms at 10%; Hexagon High 3.2 ms at 3% and 3.4 ms at 10%.
-- With the **Circle** shape, and with a custom aperture (`aperture_enabled`), the cost grows with the square of the reach. Circle Medium at 1440p took 7.8 ms at upstream's 32 pixels and 13.9 ms at 3% (43 pixels). Above 1080p the default already costs the Circle more than upstream does.
+What the reach costs depends on the bokeh shape. At 2560 × 1440 on WebGPU (desktop GPU):
+
+| Shape and quality | 3% | 6% (default) | Upstream (32 pixels) |
+|---|---|---|---|
+| Hexagon Low | 0.35 ms | 0.42 ms | 0.54 ms |
+| Hexagon High | 1.50 ms | 1.54 ms | 1.42 ms |
+| Circle Medium | 7.8 ms | **34.7 ms** | 4.0 ms |
+
+- **Box** and **Hexagon** take the same number of samples at any value, spread wider, so they cost about the same. Spread wider, they draw small blurs more coarsely: at 6% each quality draws a small blur about as the next lower quality does at 3%, and **Very Low draws a blur under about 1% of the image height almost sharp**. Use Low or higher (or a smaller value) if small blurs matter.
+- **Circle**, and a custom aperture (`aperture_enabled`), cost the square of the reach: at 6% about 4 times what they cost at 3% and about 9 times upstream. Above 1080p, use Hexagon or Box in real time, a lower Circle quality, or a smaller value.
+
+### Keeping upstream's look (legacy gather)
+
+**Depth of Field > Legacy Gather** (`dof_legacy_gather`, default `false`, shown once Physical Blur Size is on) keeps the lens's blur size but draws it the way upstream Godot draws its physically based depth of field:
+
+- The gather always reaches 32 pixels; a larger blur is clamped there, at any resolution, and the project setting above does not apply.
+- Box and Hexagon divide by every sample up to that reach, so a blur much smaller than 32 pixels is drawn mostly sharp (a 5-pixel blur keeps about a fifth of its width).
+- Very Low and Low blur twice as wide as Medium and High.
+
+Use it when a project's look was tuned through upstream's Box or Hexagon depth of field and should not change. It is **not physically correct**: the look depends on the render resolution and on the quality. Circle and custom apertures are affected only by the 32-pixel reach.
+
+```gdscript
+var attributes := CameraAttributesPhysical.new()
+attributes.dof_physical_blur_size = true # the lens decides the blur's size
+attributes.dof_legacy_gather = true # ...drawn through upstream's gather, as before
+$Camera3D.attributes = attributes
+```
+
+Below the resource, it is `RenderingServer.camera_attributes_set_dof_legacy_gather()`.
 
 ### Notes
 

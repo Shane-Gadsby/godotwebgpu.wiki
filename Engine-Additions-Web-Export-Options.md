@@ -32,7 +32,9 @@ The start screen and fullscreen from the embedding page are off by default; an e
 | `html/start_button/preload_text/progress_text` | String | `Downloading {percent}%` | That message; every `{percent}` becomes the percentage. Shown only with `preload_text/progress`. |
 | `html/start_button/preload_text/ready` | bool | `true` | Shows `ready_text` once the game has downloaded. |
 | `html/start_button/preload_text/ready_text` | String | `Ready` | That message. Shown only with `preload_text/ready`. |
-| `html/start_button/preload_text/color` | Color | `#e0e0e0` | The line's text color. |
+| `html/start_button/preload_text/color` | Color | `#c4c4c4` | The line's text color, drawn at full opacity, so it shows exactly as picked. |
+| `html/start_button/preload_text/font_family` | String | `'Noto Sans', 'Droid Sans', Arial, sans-serif` | The line's CSS `font-family` list. |
+| `html/start_button/preload_text/font_size` | float | `14.4` | The line's font size, in CSS pixels. |
 | `html/embed_fullscreen/enabled` | bool | `false` | Lets a page that embeds the game in an iframe, also on another site, put it in fullscreen with its own button. The game sees a normal `WINDOW_MODE_FULLSCREEN` at full resolution. See [Fullscreen from the embedding page](#fullscreen-from-the-embedding-page). |
 | `html/embed_fullscreen/allowed_origins` | String | `""` | The pages allowed to do that: comma-separated origins such as `https://lms.example.edu, https://site.example.com` (scheme, host and port, no path). Empty accepts any page. Shown only with `html/embed_fullscreen/enabled`. |
 | `loading_screen/<stage>/text` | String | per stage | The text the loading screen shows for a stage. See [Loading screen](#loading-screen). |
@@ -96,9 +98,9 @@ In `progress_text`, every `{percent}` is replaced by the whole percentage downlo
 
 The export writes the size of each file into the page, so the percentage usually appears within a frame and the `downloading` message is rarely seen. A custom shell's config without `fileSizes` has no total and shows the `downloading` message until the game is ready.
 
-`preload_text/color` sets the line's text color (default `#e0e0e0`, the color it always had). The line keeps the default shell's font, size, 85% opacity and text shadow. The messages are inserted as plain text, so `<b>` shows up as typed and does not make anything bold.
+`preload_text/color` sets the line's text color, `preload_text/font_family` its font (a CSS `font-family` list, such as `'Courier New', monospace`; a font the player's browser does not have falls back to the next one in the list) and `preload_text/font_size` its size in CSS pixels. The line keeps its height for its font size, so a bigger size makes the line taller and moves the button up a little to keep both centered. The line is drawn at full opacity, so the color you pick is the color on screen, and keeps the default shell's text shadow. The messages are inserted as plain text, so `<b>` shows up as typed and does not make anything bold.
 
-The defaults give the same start screen as before these options existed, and a preset saved before them loads with the defaults.
+The defaults give the same start screen as before these options existed: the line used to be `#e0e0e0` at 85% opacity, which over the default boot splash background is `#c4c4c4`, the default color now, in the same 14.4 px (0.9rem) font. Over another boot splash background color the old line took on 15% of that background, so there the default line differs slightly from the old one (two or three levels per channel on a dark background); pick the color you want to see. A preset saved before full opacity has `#e0e0e0` stored as its color and now shows that color exactly, a little brighter than before; set the color to `#c4c4c4` to get the old look back.
 
 ### Start screen in a custom shell
 
@@ -113,7 +115,7 @@ The settings reach the shell as `startButton` in `$GODOT_CONFIG`, so a custom sh
 | `fontFamily` | A CSS `font-family` list |
 | `preload` | `true` when the page should download the game while it waits (`false` unless `enabled` is `true`) |
 | `preloadProgress` | `true` when the page should show that download's progress (`false` unless `preload` is `true`) |
-| `preloadText` | `{ downloading, progress, ready, color }`: the line's three messages as the shell should show them (an empty string is a message switched off; `progress` still contains `{percent}`) and its CSS hex color |
+| `preloadText` | `{ downloading, progress, ready, color, fontFamily, fontSize }`: the line's three messages as the shell should show them (an empty string is a message switched off; `progress` still contains `{percent}`), its CSS hex color, its CSS `font-family` list and its font size in CSS pixels (a number) |
 
 The engine does not act on these keys itself: a custom shell that ignores them starts the game straight away, as before.
 
@@ -125,6 +127,8 @@ const status = document.getElementById('status');
 const startButton = document.getElementById('start');
 const text = GODOT_CONFIG.startButton.preloadText;
 status.style.color = text.color;
+status.style.fontFamily = text.fontFamily;
+status.style.fontSize = `${text.fontSize}px`;
 engine.prefetch((loaded, total) => {
 	status.textContent = total ? text.progress.split('{percent}').join(Math.floor(100 * loaded / total)) : text.downloading;
 }).then((complete) => { status.textContent = complete ? text.ready : ''; });
