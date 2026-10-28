@@ -51,6 +51,23 @@ Eyebrows and eyelashes are drawn as camera-facing strands that follow the face j
 
 The materials are part of the imported scene. After updating the engine, select `head.dna` in the FileSystem dock and click **Reimport** to pick up fixes to the importer or its shaders; an existing import keeps the old materials.
 
+## Clothing imported on its own
+
+With `metahuman/include_clothing` on, the importer binds the clothing to the DNA skeleton for you. To dress a character by hand instead, for example an outfit FBX instanced under the `Skeleton3D` of `head.dna` to keep your own materials, tell the FBX which character wears it: select the FBX in the FileSystem dock, set its `metahuman/bind_to_dna` import option to the character's `head.dna` in the Import dock, and click **Reimport**. The option is empty by default, so no existing import changes.
+
+The import then matches every skin bind to the bones of that DNA, and of the body DNA in the same folder:
+
+- A bone with the same name matches.
+- A name that differs only in case is renamed to the DNA's spelling, in the skin and in the FBX's own skeleton and animations. Unreal names the root joint `Root`; the DNA calls it `root`.
+- A bind with no DNA bone and no vertices weighted to it is removed.
+- A bind with no DNA bone that vertices are weighted to is kept, and the import prints a warning naming the bone and how many vertices use it. Those vertices follow the skeleton's first bone, so rename the bone in the source file.
+
+To attach the clothing, set its `MeshInstance3D`'s **Skeleton** to the character's `Skeleton3D`.
+
+A clothing mesh copied into a scene of your own before the reimport keeps its old `Skin` (with `Root`) saved in that scene: copy the mesh again after the reimport, or rename the bind in the `Skin` resource. Otherwise `Skeleton3D` keeps reporting `Skin bind #0 contains named bind 'Root' but Skeleton3D has no bone by that name` every time the scene loads.
+
+The importer's own clothing path (`include_clothing`) now also warns only for an unmatched bone that vertices are weighted to, once per bone with the vertex count.
+
 ## Classes
 
 | Class | Purpose |

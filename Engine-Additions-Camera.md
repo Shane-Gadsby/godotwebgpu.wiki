@@ -5,12 +5,12 @@ Every feature is **off by default**. A project that does not turn one on renders
 ## Pages
 
 - [Lens](Engine-Additions-Camera-Lens): sensor formats, vignetting, distortion, chromatic aberration, anamorphic lenses, ND filters and T-stops, diffraction, focus breathing, the Panini projection.
-- [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare): aperture blades, cat's eye bokeh, tilt-shift, starburst, halation, and the Environment's lens flare, veiling glare and diffusion filter.
+- [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare): depth of field at the size a real lens makes, aperture blades, cat's eye bokeh, tilt-shift, starburst, halation, and the Environment's lens flare, veiling glare and diffusion filter.
 - [Motion Blur and Rolling Shutter](Engine-Additions-Camera-Motion): blur from the shutter angle or shutter speed, and a CMOS sensor's row-by-row readout.
 - [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (center-weighted, spot, highlight-weighted), auto white balance and local exposure.
-- [White Balance](Engine-Additions-White-Balance): the manual color temperature and tint.
+- [White Balance](Engine-Additions-White-Balance): the manual color temperature and tint, and lights (`Light3D.light_temperature_enabled`) and colors (`Color.from_temperature()`) that match it.
 - [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs): film grain and digital sensor noise driven by the ISO, and camera LUTs with display or camera-log input and a `.cube` importer.
-- [Finishing and Monitoring](Engine-Additions-Camera-Finishing-and-Monitoring): in-camera noise reduction and sharpening, then zebras, focus peaking, false color and a histogram.
+- [Finishing and Monitoring](Engine-Additions-Camera-Finishing-and-Monitoring): in-camera noise reduction and sharpening, then zebras, focus peaking, false color and a histogram that scripts can read.
 - [Autofocus and Handheld Shake](Engine-Additions-Camera3D-Autofocus-and-Shake): `Camera3D` autofocus modes, handheld shake with presets, and image stabilization.
 
 ## Where to set things
@@ -28,6 +28,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Vignetting, distortion, chromatic aberration | `CameraAttributes` | yes | yes | yes | yes |
 | Diffraction | `CameraAttributesPhysical` | yes | yes | yes | yes |
 | Panini projection | `CameraAttributes` | yes | yes | yes | yes |
+| Depth of field at the lens's size | `CameraAttributesPhysical` | yes | yes | no (no depth of field) | yes |
 | Aperture blades, cat's eye bokeh | `CameraAttributes` | yes | yes² | no (no depth of field) | yes |
 | Tilt-shift | `CameraAttributesPhysical` | yes | yes | no (no depth of field) | yes |
 | Longitudinal chromatic aberration | `CameraAttributes` | yes | yes | no (no depth of field) | yes |
@@ -37,11 +38,12 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Metering modes, auto white balance | `CameraAttributes` | yes | no | no | yes |
 | Local exposure | `CameraAttributes` | yes | no | no | yes |
 | Manual white balance | `CameraAttributes` | yes | yes | yes | yes |
+| Light temperature without physical light units | `Light3D` | yes | yes | yes | yes |
 | Film grain and sensor noise | `CameraAttributes` | yes | yes | yes | yes |
 | Camera LUT | `CameraAttributes` | yes | yes⁴ | yes | yes |
 | Noise reduction, sharpening | `CameraAttributes` | yes | yes | yes | yes |
 | Zebras, focus peaking, false color | `Camera3D` | yes | yes | yes | yes |
-| Histogram | `Camera3D` | yes | yes | no | yes |
+| Histogram, and reading it from a script | `Camera3D` | yes | yes | no | yes |
 | Autofocus, handheld shake | `Camera3D` | yes | yes | yes | yes |
 
 ¹ Needs **Physical Light Units** (Project Settings > Rendering > Lights and Shadows).

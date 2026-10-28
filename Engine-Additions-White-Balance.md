@@ -1,4 +1,4 @@
-A white balance setting on `CameraAttributesPractical` and `CameraAttributesPhysical`: a color temperature in Kelvin and a green-magenta tint, with the meaning they have on a real camera.
+A white balance setting on `CameraAttributesPractical` and `CameraAttributesPhysical`: a color temperature in Kelvin and a green-magenta tint, with the meaning they have on a real camera. Lights and colors can be given a temperature on the same scale, so they match it: see [Lights that match the white balance](#lights-that-match-the-white-balance).
 
 ## Overview
 
@@ -21,9 +21,50 @@ From code, `RenderingServer.camera_attributes_set_white_balance(camera_attribute
 
 As with exposure, a `CameraAttributes` on a `Camera3D` overrides the one on the `WorldEnvironment`, which is used by every camera without its own, including the editor viewport.
 
-## Matching lights
+## Lights that match the white balance
 
-The temperature is read on the same curve `Light3D.light_temperature` uses (with physical light units enabled). So a light set to a temperature, seen through a white balance of the same temperature, looks exactly like a default 6500 K light at the default white balance. To make a tungsten-lit interior look neutral, set the lights to 3200 K and the camera's white balance to 3200 K.
+The white balance, light temperatures and `Color.from_temperature()` share one model of the color of a blackbody: the Planckian locus as approximated by Krystek (1985), the same one Filament uses. A light at a temperature, under a white balance of that temperature, renders like a 6500 K light under the default white balance. So a set lit with 3200 K tungsten lights looks right with the camera at 3200 K, and the daylight through the window turns blue, as it does on a real camera.
+
+There are two ways to give something a temperature:
+
+- **`Light3D.light_temperature_enabled`** (**Temperature Enabled** in the light's Light section, off by default). Turn it on and `light_temperature` tints the light, with or without physical light units. The tint keeps the light's luminance constant: changing the temperature changes the color, never the brightness, so your exposure stays right when you swap a 5600 K light for a 3200 K one. Leave `light_color` white for the pure blackbody color; any other `light_color` is multiplied in on top.
+- **`Color.from_temperature(kelvin)`** returns the same color, linear, for anything that is not a light: an emissive material, a swatch in your UI, a "color of this light" readout. Convert it with `.linear_to_srgb()` before assigning it to a color property, since most of them (including `light_color` and `BaseMaterial3D.emission`) are sRGB-encoded.
+
+```gdscript
+# A tungsten key light and a daylight fill, camera balanced for tungsten.
+$KeyLight.light_temperature_enabled = true
+$KeyLight.light_temperature = 3200.0
+$FillLight.light_temperature_enabled = true
+$FillLight.light_temperature = 5600.0
+$Camera3D.attributes.white_balance_temperature = 3200.0
+
+# The same color on a lamp's emissive bulb.
+$Bulb.material_override.emission = Color.from_temperature(3200.0).linear_to_srgb()
+```
+
+### `Color.from_temperature()`
+
+`Color.from_temperature(kelvin, normalization = Color.TEMPERATURE_NORMALIZATION_LUMINANCE)` is a static method. The normalization decides how bright the color is:
+
+| Normalization | Result |
+|---|---|
+| `TEMPERATURE_NORMALIZATION_LUMINANCE` (default) | Rec. 709 luminance `1.0`, so the brightness never changes with the temperature. Channels may exceed `1.0` (red at low temperatures, blue at high ones). This is what `light_temperature_enabled` uses. |
+| `TEMPERATURE_NORMALIZATION_MAX_CHANNEL` | The brightest channel is `1.0`, so temperatures far from 6500 K are darker. This is what a light uses with physical light units and `light_temperature_enabled` off. |
+
+The temperature is clamped to 1000-15000 K, the range of the approximation. Channels that would be negative (blue below about 1900 K) are `0.0`. It is available from GDScript (and GDExtension); C# does not have it yet.
+
+### Lights: what Temperature Enabled changes
+
+`light_temperature` used to do nothing unless **Physical Light Units** (`rendering/lights_and_shadows/use_physical_light_units`) was on, and the inspector hid it otherwise.
+
+- **Off** (default): exactly as before. Without physical light units the temperature is ignored; with them it tints the light normalized to its brightest channel, so temperatures far from 6500 K make the light darker.
+- **On**: the temperature tints the light with or without physical light units, at constant luminance. With physical light units this switches that light to the constant-luminance tint, so its lumens or lux no longer depend on its color.
+
+Existing projects render unchanged. `Light3D.get_correlated_color()`, the light's editor gizmo and LightmapGI bakes follow the setting; VoxelGI and SDFGI use the color the light renders with. It works in Forward+, Mobile, Compatibility and on the web: the tint is applied to the light's color on the CPU, so every renderer sees the same light.
+
+### 6500 K is not exactly white
+
+The D65 white point lies slightly off the blackbody curve, so a 6500 K light is a touch magenta: `Color.from_temperature(6500.0)` is about `Color(1.044, 0.983, 1.036)`. Under a white balance of T, a light of T looks like that 6500 K light, not like a pure white one. For a perfectly neutral light, leave `light_temperature_enabled` off and the light white.
 
 ## How it works
 

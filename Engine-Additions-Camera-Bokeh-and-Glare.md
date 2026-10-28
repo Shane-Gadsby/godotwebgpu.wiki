@@ -6,6 +6,7 @@ Part of [Camera](Engine-Additions-Camera).
 
 | Effect | Where | Forward+ | Mobile | Compatibility | Web (WebGPU) |
 |---|---|---|---|---|---|
+| Depth of field at the lens's size | `CameraAttributesPhysical`, Depth of Field group | yes | yes | no (no depth of field) | yes |
 | Aperture blades (bokeh shape) | `CameraAttributes`, Aperture group | yes | yes¹ | no (no depth of field) | yes |
 | Cat's eye bokeh | `CameraAttributes`, Cat's Eye group | yes | yes¹ | no | yes |
 | Tilt-shift | `CameraAttributesPhysical`, Tilt-Shift group | yes | yes | no | yes |
@@ -22,6 +23,50 @@ Part of [Camera](Engine-Additions-Camera).
 ⁴ Mobile blends the sharp and the blurred image with one amount for all three colors, so with `CameraAttributesPhysical` the in-focus area is blended very slightly toward the half-resolution blur.
 
 The aperture, cat's eye and tilt-shift change the depth of field, so they need depth of field to be on (blur on a Practical camera, or a Physical camera with a wide enough aperture).
+
+## Depth of field at the lens's size
+
+By default a `CameraAttributesPhysical` camera blurs a fixed number of pixels, as in upstream Godot: the lens's blur circle in millimeters, divided by 5, is used as a fraction of a 64-pixel radius. The sensor size and the render resolution do not enter it, so a small sensor shows no more blur than a full-frame one with the same lens, and the image gets sharper as the resolution goes up.
+
+Turn on **Depth of Field > Physical Blur Size** (`dof_physical_blur_size`, default `false`) and the blur is the size a real lens makes. A point at distance *d* blurs into a circle of diameter
+
+    c(d) = f² / (N · (u − f)) · |d − u| / d
+
+on the sensor, with focal length *f* (`frustum_focal_length`), f-number *N* (`exposure_aperture`) and focus distance *u* (`frustum_focus_distance`). That circle covers the same share of the image as it covers of the sensor:
+
+- **Sensor size counts.** On Micro Four Thirds (13 mm tall) the same lens and aperture blur 24 / 13 = 1.85 times as many pixels as on full frame (24 mm tall), as on a real crop sensor.
+- **Resolution doesn't change the look.** At 1440p the blur is twice as many pixels as at 720p, so the picture looks the same at any resolution, including with 3D resolution scaling or FSR.
+- The blur is measured against the sensor height, which the field of view is fitted to; for an anamorphic lens (`lens_anamorphic_squeeze` above 1) it is measured against the desqueezed width.
+
+Example: a 50 mm lens at f/1.4 focused at 2.5 m, on full frame, rendering at 1280 × 720. A wall at 5 m blurs by 0.5 × 0.729 mm × (2.5 / 5) / 24 mm × 720 = **5.5 pixels** of radius; at 2560 × 1440, 11 pixels.
+
+```gdscript
+var lens := CameraAttributesPhysical.new()
+lens.sensor_format = CameraAttributesPhysical.SENSOR_FORMAT_FULL_FRAME
+lens.frustum_focal_length = 50.0
+lens.exposure_aperture = 1.4
+lens.frustum_focus_distance = 2.5
+lens.dof_physical_blur_size = true
+$Camera3D.attributes = lens
+```
+
+For a 16:9 frame cut from the full width of a sensor (a video mode), give the sensor size as that strip, `sensor_size = Vector2(36, 36 * 9.0 / 16.0)`, so the vertical field of view and the blur both use its 20.25 mm height.
+
+### How far the blur can reach
+
+**Project Settings > Rendering > Camera > Depth of Field > Depth of Field Physical Max Blur Size** (`rendering/camera/depth_of_field/depth_of_field_physical_max_blur_size`, currently 3%) is the largest blur radius, as a percentage of the image height: 32 pixels at 1080p, 43 at 1440p, 65 at 4K. It applies only to cameras with Physical Blur Size on; other cameras always reach 32 pixels. A bigger blur is clamped to it and looks smaller than it should: a 200 mm lens at f/2.8 focused at 5 m blurs the far background by about 80 pixels at 1440p (5.6% of the height). Raise the setting for such shots:
+
+- With the **Box** and **Hexagon** shapes, a larger reach keeps the number of samples (spread wider, so very small blurs look coarser at low quality) and costs a little more. At 1440p on WebGPU (RTX 4080 SUPER), Hexagon Low took 0.61 ms at 3% and 1.33 ms at 10%; Hexagon High 3.2 ms at 3% and 3.4 ms at 10%.
+- With the **Circle** shape, and with a custom aperture (`aperture_enabled`), the cost grows with the square of the reach. Circle Medium at 1440p took 7.8 ms at upstream's 32 pixels and 13.9 ms at 3% (43 pixels). Above 1080p the default already costs the Circle more than upstream does.
+
+### Notes
+
+- Off by default. With it off, the blur is exactly upstream Godot's, pixel for pixel.
+- With it on, the Box and Hexagon shapes also size their samples to the blur, so a small blur is drawn at its full size. With the old fixed reach, a 5-pixel blur kept only 4 of its 25 samples and looked nearly sharp. The Circle shape was already right.
+- At **Very Low** quality the Circle shape's first ring of samples sits 8 pixels out, so it cannot draw a blur smaller than about 8 pixels (as in upstream). Use Low or better, or the Hexagon.
+- Autofocus (`Camera3D.autofocus_mode`) moves `frustum_focus_distance`, and the blur follows it.
+- Forward+ and Mobile give the same sizes, within a few percent of the formula on every shape and quality, and the web (WebGPU) matches Forward+. Compatibility has no depth of field, so the setting does nothing there.
+- Below the resource, `RenderingServer.camera_attributes_set_dof_physical_blur_size(camera_attributes, enable, frame_fraction, frame_horizontal)` takes the blur circle of a point at infinity as a fraction of the frame height (or width); `CameraAttributesPhysical` computes it for you.
 
 ## Aperture blades
 

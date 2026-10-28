@@ -13,7 +13,7 @@ On `CameraAttributesPhysical`.
 | `sensor_format` | Full Frame | Full Frame (36x24 mm), APS-C (23.6x15.6), Super 35 (24.89x18.66), Micro Four Thirds (17.3x13), Medium Format (44x33), 1-inch (13.2x8.8), or Custom. |
 | `sensor_size` | `Vector2(36, 24)` | Width and height in millimeters. Picking a format sets it; typing another size makes the format Custom. |
 
-The sensor sets the field of view of `frustum_focal_length`, the depth of field's circle of confusion, the size of film grain and halation, and the strength of diffraction. As on real cameras, a 50 mm lens on Micro Four Thirds frames like a 100 mm lens on full frame. `CameraAttributesPhysical.get_sensor_format_size(format)` returns a format's size.
+The sensor sets the field of view of `frustum_focal_length`, the depth of field's circle of confusion (where the blur starts; with [Physical Blur Size](Engine-Additions-Camera-Bokeh-and-Glare#depth-of-field-at-the-lenss-size) on, also how large it is), the size of film grain and halation, and the strength of diffraction. As on real cameras, a 50 mm lens on Micro Four Thirds frames like a 100 mm lens on full frame. `CameraAttributesPhysical.get_sensor_format_size(format)` returns a format's size.
 
 ## Lens
 

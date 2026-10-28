@@ -36,6 +36,42 @@ Capturing the mouse (`Input.MOUSE_MODE_CAPTURED`) no longer logs an unhandled pr
 
 The page always asks the browser for its high-performance GPU adapter (`powerPreference: "high-performance"`) on systems with more than one. This is a hint that the browser may ignore.
 
+## Reading pixels back from the GPU
+
+On the web, the browser cannot make the CPU wait for the GPU. So `Texture2D.get_image()` on a texture the GPU draws (a `ViewportTexture` from `Viewport.get_texture()`, a `Texture2DRD`, a `DrawableTexture2D`, an `ImageTexture` in an exported project) returns `null` the first time, and later returns a copy that is a frame or more old. Natively it returns the pixels at once, so a project tested on the desktop can break on the web without an error. This is how the web behaves and is kept as it is; `RenderingServer.texture_2d_get()` does the same.
+
+Use `Texture2D.get_image_async(callback)` instead. It works the same on every platform:
+
+```gdscript
+func save_screenshot():
+	get_viewport().get_texture().get_image_async(func(image: Image):
+		if image:
+			image.save_png("user://screenshot.png"))
+```
+
+- The callback runs exactly once, a few frames later, on the main thread; never from inside the call.
+- The image is what was drawn in the frame you called it, even from `_ready()`, so there is no need to await `RenderingServer.frame_post_draw` first.
+- The image is `null` only if the texture is invalid, is freed before the pixels arrive, or the read fails. A black frame comes back as a black image.
+- Several requests finish in the order you made them.
+- The copy is made when a frame is drawn. If nothing is drawn (for example, the window is minimized with low processor usage mode on), the callback waits for the next frame that is.
+- Textures whose pixels are not on the GPU call back with what `get_image()` returns.
+
+To `await` it, let the callback emit a signal:
+
+```gdscript
+signal image_read(image: Image)
+
+func capture(texture: Texture2D) -> Image:
+	texture.get_image_async(image_read.emit)
+	return await image_read
+```
+
+Keep one request per signal in flight: everything awaiting the signal resumes on its next emission.
+
+Lower down, `RenderingServer.texture_2d_get_async(texture, callback)` does the same for a texture RID, and `RenderingDevice.texture_get_data_async()` and `buffer_get_data_async()` now always deliver the real data on the web, sometimes a frame later than natively (see [Notable Fixes](Engine-Additions-Notable-Fixes)).
+
+Reading back a 1280×720 frame every frame costs about 0.25 ms of CPU per frame in Chrome on a desktop GPU, without stalling it.
+
 ## See also
 
 - [Web Export Options](Engine-Additions-Web-Export-Options)

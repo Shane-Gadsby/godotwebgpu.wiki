@@ -123,14 +123,53 @@ $Camera3D.monitoring_focus_peaking_enabled = true
 $Camera3D.monitoring_histogram_enabled = true
 ```
 
+### Reading the histogram from a script
+
+The histogram is counted on the GPU from the finished image, and a script can read the same counts: for a histogram drawn in its own UI, an exposure meter or a clipping warning, without reading the frame back itself.
+
+| `Camera3D` | Default | Effect |
+|---|---|---|
+| `monitoring_histogram_enabled` | `false` | Counts the histogram (and draws it, below). Nothing is counted while it is off. |
+| `monitoring_histogram_draw` | `true` | Draws the histogram over the image. Off: counted for scripts only, nothing drawn. |
+| `monitoring_histogram_update_interval` | `0.0` | Seconds between two readbacks; `0.0` reads it back every frame. |
+| `get_monitoring_histogram(channel = MONITORING_HISTOGRAM_CHANNEL_LUMA)` | | The latest readback: a `PackedInt32Array` of 256 counts for Y', R', G' or B' (`MONITORING_HISTOGRAM_CHANNEL_LUMA`, `_RED`, `_GREEN`, `_BLUE`). |
+| signal `monitoring_histogram_updated` | | A new readback has arrived. |
+
+```gdscript
+@onready var camera: Camera3D = $Camera3D
+
+func _ready():
+	camera.monitoring_histogram_enabled = true
+	camera.monitoring_histogram_draw = false			# The UI draws its own.
+	camera.monitoring_histogram_update_interval = 0.25	# Four updates a second is plenty for a panel.
+	camera.monitoring_histogram_updated.connect(_on_histogram)
+
+func _on_histogram():
+	var luma := camera.get_monitoring_histogram()	# 256 bins.
+	var clipping := false
+	for i in range(250, 256):
+		clipping = clipping or luma[i] > 0
+	# ... redraw the panel
+```
+
+**What is counted.** The display-encoded image (the values as they are shown, nonlinear), after tonemapping, the LUT, noise reduction and sharpening, and **before** the monitoring overlays: zebras, false color, focus peaking and the histogram itself never change the counts. Bin `i` counts the pixels whose value rounds to `i / 255`. Luma is Rec. 709 Y' of the display-encoded R'G'B'. Every channel adds up to the width times the height of the viewport's 3D render, so dividing by it gives a fraction of the frame.
+
+**When it runs.** The readback runs on demand: it starts the first time a script calls `get_monitoring_histogram()` or connects to `monitoring_histogram_updated`, and then runs while the histogram is enabled, whether or not it is drawn and whether or not **Visible in Output** is on (that option still only decides what is drawn in the running project). A project that only draws the histogram, or only in the editor, reads nothing back. With drawing off, the image is counted only on the frames a readback is due, so at `0.25` s the counting costs a small compute pass four times a second.
+
+**It never stalls.** The counts are copied out inside the frame and handed back when the engine next waits for that frame anyway (natively), or when the browser has mapped the buffer (web). Results are one or more frames old. Until the first readback arrives the method returns an empty array, which on the web lasts a few frames: check `is_empty()`, or wait for the signal.
+
+**One histogram per camera.** Each camera has its own counts, so two SubViewports with their own cameras each read their own. A camera rendered into two viewports in the same frame returns whichever was read back last.
+
+From `RenderingServer`: `camera_set_monitoring_histogram_readback(camera, enable, interval)`, `camera_get_monitoring_histogram(camera, channel)` and `camera_get_monitoring_histogram_serial(camera)` (which changes with each new readback). The two getters are thread-safe and do not wait for the rendering thread.
+
 ### Cost and limits
 
-Nothing at all in a running project while **Visible in Output** is off. When drawn, the overlays cost a full-screen pass at output resolution, and the histogram a small compute pass to count it.
+Nothing at all in a running project while **Visible in Output** is off, unless a script reads the histogram (above). When drawn, the overlays cost a full-screen pass at output resolution, and the histogram a small compute pass to count it. Reading it back every frame did not measurably lengthen the frame, natively or on WebGPU.
 
 | | Forward+ | Mobile | Compatibility | Web (WebGPU) |
 |---|---|---|---|---|
 | Zebras, focus peaking, false color | yes | yes | yes | yes |
-| Histogram | yes | yes | no (needs compute shaders) | yes |
+| Histogram, and reading it from a script | yes | yes | no (needs compute shaders; `get_monitoring_histogram()` returns an empty array) | yes |
 
 - Measured on the display image, after tonemapping, the LUT, noise reduction and sharpening.
 - Single-view rendering only, not in XR.
