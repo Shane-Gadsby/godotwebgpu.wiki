@@ -40,6 +40,11 @@ Unreal applies its post-process white balance at the same point (CAT02 rather th
 - In Compatibility, the background of a `BG_CANVAS` environment is not white balanced (it is copied with the exposure only), unlike in Forward+ and Mobile.
 - Auto exposure measures the scene before white balance, as before.
 
+## Auto white balance
+
+On Forward+ (and the web), `white_balance_auto` estimates the light's color from the frame and corrects it, with these manual settings applied on top as a bias. See [Exposure Automation](Engine-Additions-Camera-Exposure).
+
 ## See also
 
+- [Camera](Engine-Additions-Camera)
 - [Engine Additions](Engine-Additions)

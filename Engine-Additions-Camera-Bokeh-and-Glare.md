@@ -1,0 +1,153 @@
+A lens does more to light than focus it. Its aperture gives out-of-focus highlights a shape, its barrel clips them toward the frame's edges, a tilted lens tilts the plane of focus, its blades diffract bright points into starbursts, and stray light inside the lens and the film makes flare, veiling glare and halation. Each of these is modeled from the camera's physical settings where possible, with a strength slider on top.
+
+All of them are off by default.
+
+Part of [Camera](Engine-Additions-Camera).
+
+| Effect | Where | Forward+ | Mobile | Compatibility | Web (WebGPU) |
+|---|---|---|---|---|---|
+| Aperture blades (bokeh shape) | `CameraAttributes`, Aperture group | yes | yes¹ | no (no depth of field) | yes |
+| Cat's eye bokeh | `CameraAttributes`, Cat's Eye group | yes | yes¹ | no | yes |
+| Tilt-shift | `CameraAttributesPhysical`, Tilt-Shift group | yes | yes | no | yes |
+| Starburst | `CameraAttributes`, Starburst group | yes | yes² | no³ | yes |
+| Halation | `CameraAttributes`, Halation group | yes | yes² | no³ | yes |
+| Lens flare | `Environment`, Lens Flare group | yes | yes² | no³ | yes |
+| Veiling glare | `Environment`, Veiling Glare group | yes | yes | no³ | yes |
+| Diffusion filter | `Environment`, Diffusion Filter group | yes | yes | no³ | yes |
+
+¹ Mobile's depth of field ignores `CameraAttributesPhysical`'s focus model (an existing engine limitation), so on Mobile use the shapes with `CameraAttributesPractical`'s blur. Tilt-shift brings its own physical blur and works with Physical.
+² Mobile stores the frame in a format that clips highlights at about twice display white, so very bright sources make weaker glare than in Forward+.
+³ Compatibility tonemaps in its scene shader: its post-processing only sees light clipped near white, without the highlights glare is made of.
+
+The aperture, cat's eye and tilt-shift change the depth of field, so they need depth of field to be on (blur on a Practical camera, or a Physical camera with a wide enough aperture).
+
+## Aperture blades
+
+Out-of-focus highlights take the shape of the lens's diaphragm: a polygon with as many corners as it has blades, with straight or curved edges.
+
+| Property | Default | Effect |
+|---|---|---|
+| `aperture_enabled` | `false` | Draws this camera's bokeh in the aperture's shape, instead of the project's `rendering/camera/depth_of_field/depth_of_field_bokeh_shape`. |
+| `aperture_blade_count` | `6` | Number of blades. Most lenses have 5 to 11. `0`, `1` and `2` mean round. |
+| `aperture_blade_curvature` | `0.0` | `0.0` straight edges (a sharp polygon), `1.0` round. Modern lenses use curved blades. |
+| `aperture_rotation` | `0.0` | Rotation in degrees, counterclockwise. At `0.0` a corner points right. |
+
+A vintage 50 mm f/1.4 with 6 straight blades: `aperture_blade_count = 6`, `aperture_blade_curvature = 0.0`. A modern lens with 9 rounded blades: `aperture_blade_count = 9`, `aperture_blade_curvature = 0.6`. An anamorphic lens (`CameraAttributesPhysical.lens_anamorphic_squeeze`) makes the bokeh oval automatically.
+
+**Cost and limits:** the shape is drawn by the circular bokeh's half-resolution gather, whatever the project's shape setting, so it costs what the circle costs at the project's bokeh quality, and looks a little smaller and grainier than the full-resolution box and hexagon shapes.
+
+![Aperture blades](images/camera/bokeh_blades.png)
+
+## Cat's eye bokeh
+
+Toward the frame's edges the lens barrel cuts off part of the aperture, so bokeh become lemon shaped, squeezed along the line to the center. As on a real fast lens it is strongest wide open and gone about two stops down.
+
+| Property | Default | Effect |
+|---|---|---|
+| `cats_eye_enabled` | `false` | Turns it on. |
+| `cats_eye_strength` | `1.0` | `1.0` is the physical model, `2.0` the most it allows. |
+
+With `CameraAttributesPhysical` it follows `exposure_aperture` and `lens_max_aperture`, like the physical vignetting. With `CameraAttributesPractical` it is drawn as a lens wide open.
+
+Example: a Physical camera with `lens_max_aperture = 1.4`, `exposure_aperture = 1.4` and `cats_eye_enabled = true` shows strong cat's eyes in the corners; at `exposure_aperture = 2.8` they are round again.
+
+![Cat's eye bokeh](images/camera/cats_eye.png)
+
+## Tilt-shift
+
+Tilting the lens against the sensor tilts the plane of sharp focus. A reverse tilt leaves only a thin band sharp across a scene seen from above, the "miniature" look; a forward tilt puts a whole receding ground plane in focus, as landscape photographers use it.
+
+On `CameraAttributesPhysical` only, since it needs the focal length:
+
+| Property | Default | Effect |
+|---|---|---|
+| `tilt_shift_enabled` | `false` | Turns it on. Depth of field then runs even where the untilted lens would be sharp everywhere. |
+| `tilt_shift_tilt` | `0.0` | The tilt in degrees. Positive focuses the bottom of the frame nearer than the top (along a ground plane); negative gives the miniature band. Real lenses tilt up to 8-15 degrees, and small tilts already matter. |
+| `tilt_shift_axis` | `0.0` | Direction of the tilt's axis, in degrees counterclockwise: `0.0` gives a horizontal band, `90.0` a vertical one. |
+
+The plane's angle follows from the tilt, the focal length and `frustum_focus_distance`, as on a real tilt-shift lens. Use a wide aperture for a narrow band. Example, a city seen from a rooftop: 50 mm, `exposure_aperture = 1.4`, `frustum_focus_distance` on the street, `tilt_shift_tilt = -6.0`. An orthogonal camera ignores it.
+
+![Tilt-shift: no tilt, -6 degrees, +1 degree](images/camera/tilt_shift.png)
+
+## Starburst
+
+Bright points get diffraction spikes ("sunstars"). Each straight edge of the aperture spreads light perpendicular to itself, so an even blade count gives as many spikes as blades and an odd count twice as many (7 blades: 14 spikes). The spikes get stronger as the aperture closes: f/16 gives twice the spike light of f/8. Their light is taken from the highlight itself, so a flat bright area is unchanged and the picture never gets brighter overall.
+
+| Property | Default | Effect |
+|---|---|---|
+| `starburst_enabled` | `false` | Turns it on. The spikes follow the Aperture group's blade count, curvature and rotation, whether or not `aperture_enabled` is on. |
+| `starburst_strength` | `1.0` | `1.0` is the physical amount, which only something as bright as the sun shows. Game lights usually want `10` to `50`. At most 90% of a highlight's light goes into spikes. |
+
+With `CameraAttributesPhysical` the spike light follows the f-number and focal length; with `CameraAttributesPractical` a 50 mm lens at f/8 is assumed. Round blades (count `0`, or curvature `1.0`) have no spikes, and curved blades weaken them.
+
+Example, a street light at night: `exposure_aperture = 16`, `aperture_blade_count = 7`, `starburst_enabled = true`, `starburst_strength = 30`.
+
+**Cost:** the most expensive effect on this page: 16 filtered texture reads per spike line per pixel (48 for 6 blades, 112 for 7).
+
+![Starburst](images/camera/starburst.png)
+
+## Halation
+
+The red-orange glow film shows around highlights: light reflects off the back of the film base and exposes the emulsion again, mostly its red layer. Light is moved into the halo, not added, so flat areas keep their color.
+
+| Property | Default | Effect |
+|---|---|---|
+| `halation_enabled` | `false` | Turns it on. |
+| `halation_strength` | `1.0` | `1.0` sends 8% of the light into the halo, as film without its anti-halation backing (CineStill-like). |
+| `halation_radius` | `1.0` | Scales the halo. At `1.0` it is the physical size, about 0.2 mm on the film, so a larger `sensor_format` has a tighter halo. Practical assumes a 24 mm tall frame. |
+
+Pairs well with film grain (`grain_type` Film) for a film look; see [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs).
+
+**Limits:** Forward+ cannot draw a halo narrower than about 1% of the frame height (Mobile about 0.4%), so radius `1.0` shows at about twice its physical size.
+
+## Lens flare
+
+Bright light makes ghosts: reflections between lens surfaces that land mirrored through the frame's center, each scaled, defocused and tinted by its coating, and a halo ring. Flare is computed from the image, so it follows every bright thing in the frame: lights, emissive materials, the sky's sun.
+
+On `Environment`:
+
+| Property | Default | Effect |
+|---|---|---|
+| `lens_flare_enabled` | `false` | Turns it on. |
+| `lens_flare_threshold` | `1.0` | Only light brighter than this, where `1.0` is display white after exposure, makes flare. |
+| `lens_flare_intensity` | `1.0` | Light in each ghost. `1.0` is 0.1% of the source per ghost, an older single-coated lens; modern multicoating is about a tenth of that. |
+| `lens_flare_ghost_count` | `4` | Number of ghosts, up to 8. |
+| `lens_flare_halo_intensity` | `1.0` | Light in the halo ring, on the same scale as the intensity. |
+| `lens_flare_chromatic_aberration` | `1.0` | Fringes the ghosts red and blue; `1.0` is a 2% size difference per color. |
+
+Example: `lens_flare_enabled = true`, `lens_flare_intensity = 10.0`, `lens_flare_ghost_count = 6`, `lens_flare_halo_intensity = 3.0`.
+
+![Lens flare, default scene, and a combined look](images/camera/flare_and_look.png)
+
+## Veiling glare
+
+Light scattered inside the lens spreads over the whole frame and lifts its blacks by a fraction of the frame's average brightness: the washed-out shadows of a shot toward a bright window.
+
+On `Environment`: `veiling_glare_enabled` (default `false`) and `veiling_glare_strength` (default `1.0`, which spreads 2% of the light, a modern lens; old or uncoated lenses reach `5`-`10`).
+
+## Diffusion filter
+
+A Pro-Mist-style filter in front of the lens scatters part of all light into a wide soft halo: highlights bloom and the shadows near them lift. The light is spread, not added.
+
+On `Environment`:
+
+| Property | Default | Effect |
+|---|---|---|
+| `diffusion_filter_enabled` | `false` | Turns it on. |
+| `diffusion_filter_strength` | `0.25` | The filter's grade, as printed on real filters: `0.125`, `0.25`, `0.5`, `1.0`, `2.0`. Each grade scatters 15% of the light. |
+| `diffusion_filter_black` | `false` | A "black" filter (Black Pro-Mist): half the scatter into a tighter halo, so highlights bloom but shadows stay dark. |
+
+![Halation, diffusion filter, veiling glare](images/camera/halation_diffusion_veiling.png)
+
+## Cost
+
+The aperture, cat's eye and tilt-shift add to the depth of field pass. Any of the glare effects (starburst, halation, lens flare, veiling glare, diffusion) builds one shared half-resolution blur chain (quarter resolution on Mobile) for that frame; each effect then reads it in the tonemap pass. The starburst is the costly one. On Mobile, glare turns off the single-pass post-processing.
+
+## On the web
+
+Everything above runs in the WebGPU export and measures the same as native Vulkan. The starburst's spikes are slightly brighter and the halation slightly tighter in Chrome, whose texture filtering differs a little.
+
+## See also
+
+- [Camera](Engine-Additions-Camera)
+- [Lens](Engine-Additions-Camera-Lens)
