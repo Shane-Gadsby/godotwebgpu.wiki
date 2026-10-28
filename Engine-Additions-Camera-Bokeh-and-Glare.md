@@ -105,7 +105,7 @@ Bright points get diffraction spikes ("sunstars"). Each straight edge of the ape
 | Property | Default | Effect |
 |---|---|---|
 | `starburst_enabled` | `false` | Turns it on. The spikes follow the Aperture group's blade count, curvature and rotation, whether or not `aperture_enabled` is on. |
-| `starburst_strength` | `1.0` | `1.0` is the physical amount, which only something as bright as the sun shows. Game lights usually want `10` to `50`. At most 90% of a highlight's light goes into spikes. |
+| `starburst_strength` | `20.0` | `1.0` is the physical amount, which only something as bright as the sun shows. The default `20` makes ordinary game lights show spikes (they usually want `10` to `50`). At most 90% of a highlight's light goes into spikes. |
 
 With `CameraAttributesPhysical` the spike light follows the f-number and focal length; with `CameraAttributesPractical` a 50 mm lens at f/8 is assumed. Round blades (count `0`, or curvature `1.0`) have no spikes, and curved blades weaken them.
 
@@ -124,6 +124,7 @@ The red-orange glow film shows around highlights: light reflects off the back of
 | `halation_enabled` | `false` | Turns it on. |
 | `halation_strength` | `1.0` | `1.0` sends 8% of the light into the halo, as film without its anti-halation backing (CineStill-like). |
 | `halation_radius` | `1.0` | Scales the halo. At `1.0` it is the physical size, about 0.2 mm on the film, so a larger `sensor_format` has a tighter halo. Practical assumes a 24 mm tall frame. |
+| `halation_high_quality` | `false` | Builds the glare at full resolution instead of half, so halos smaller than the half-resolution blur keep their size: at 720p the radius-1 halo measures 3.4 px against the physical 3.4 px (3.95 px without it), radius 0.5 measures 1.9 px against 1.7 px (3.95 px without it, the floor). Costs a full-resolution blur and a 4x larger glare chain while halation is on (about 0.2 ms more at 1080p on a desktop GPU). Forward+ and web only; Mobile's chain is already sharp enough at radius 1. |
 
 Pairs well with film grain (`grain_type` Film) for a film look; see [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs).
 
@@ -170,7 +171,9 @@ On `Environment`:
 
 ## Cost
 
-The aperture, cat's eye and tilt-shift add to the depth of field pass. Any of the glare effects (starburst, halation, lens flare, veiling glare, diffusion) builds one shared half-resolution blur chain (quarter resolution on Mobile) for that frame; each effect then reads it in the tonemap pass. The starburst is the costly one. On Mobile, glare turns off the single-pass post-processing.
+The aperture, cat's eye and tilt-shift add to the depth of field pass. Any of the glare effects (starburst, halation, lens flare, veiling glare, diffusion) builds one shared half-resolution blur chain (quarter resolution on Mobile) for that frame; with `halation_high_quality` the chain starts at full resolution instead (Forward+), and every glare effect of that camera reads it; their sizes stay the same. each effect then reads it in the tonemap pass. The starburst is the costly one. On Mobile, glare turns off the single-pass post-processing.
+
+On an RTX 4080 SUPER at 1920x1080, halation costs about 0.08 ms of GPU time with the standard chain and 0.26 ms with `halation_high_quality`.
 
 ## On the web
 

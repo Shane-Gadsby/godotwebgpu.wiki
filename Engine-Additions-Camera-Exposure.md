@@ -1,6 +1,6 @@
 A camera decides two things on its own when you let it: how bright to make the picture (auto exposure) and what color the light is (auto white balance). `CameraAttributes` (both `CameraAttributesPractical` and `CameraAttributesPhysical`) lets you choose **where** auto exposure looks, the way a camera's metering modes do, and adds **auto white balance**.
 
-Both default to the old behavior (Average metering, auto white balance off), so existing projects render exactly as before. Both run on the GPU every frame and never read anything back, so they cause no stall. They are **Forward+ only** (including web exports on WebGPU), like auto exposure itself.
+Both default to the old behavior (Average metering, auto white balance off). One deliberate exception: Average now really meters the whole frame (see the note under the modes table), so an auto-exposed scene can come out slightly brighter or darker than before. Both run on the GPU every frame and never read anything back, so they cause no stall. They are **Forward+ only** (including web exports on WebGPU), like auto exposure itself.
 
 Part of [Camera](Engine-Additions-Camera). The manual white balance is described on [White Balance](Engine-Additions-White-Balance).
 
@@ -10,10 +10,12 @@ In the **Auto Exposure** group: turn on `auto_exposure_enabled`, then pick `auto
 
 | Mode | What it meters | Use it for |
 |---|---|---|
-| **Average** (default) | The whole frame, evenly: Godot's auto exposure as it always was. | Evenly lit scenes. |
+| **Average** (default) | The whole frame, every pixel weighted alike. | Evenly lit scenes. |
 | **Center-Weighted** | The whole frame, with 75% of the weight in a central circle half the frame height across (Nikon's classic definition). | A subject in the middle with a bright sky or window around it. |
 | **Spot** | Only a small circle, `auto_exposure_metering_spot_size` percent of the frame's area, centered at `auto_exposure_metering_spot_point`. | Exposing exactly for one thing: a face in a backlit doorway, a performer under a spotlight. Move the point from a script to follow a subject. |
 | **Highlight-Weighted** | The brightest part of the frame: the `auto_exposure_metering_highlight_percentile`-th percentile is exposed just to the clipping point, so only the brightest 1% (by default) may blow out. | Keeping detail in skies, neon, fire or snow, at the cost of darker shadows. |
+
+**Average changed in this engine.** Godot's original auto exposure reduction dropped the right and bottom edges of the frame: the right 20% of a 1080p frame and the bottom 27% of a 720p one never reached the meter, because each step of the reduction rounded its size down. Average now meters every pixel. A project auto-exposed with an earlier version, whose edges are brighter or darker than the rest of the frame, is exposed differently: in our test scene by 0.07 stop at 1080p and 0.32 stop at 720p. As a side effect, the same scene now meters the same at every resolution (it did not before).
 
 | Property | Default | Effect |
 |---|---|---|
@@ -21,6 +23,7 @@ In the **Auto Exposure** group: turn on `auto_exposure_enabled`, then pick `auto
 | `auto_exposure_metering_spot_size` | `2.5` | Spot area in percent of the frame. Camera spot meters cover about 1.3% to 4%. |
 | `auto_exposure_metering_spot_point` | `Vector2(0.5, 0.5)` | Spot center in frame UV: `(0, 0)` top-left, `(1, 1)` bottom-right. |
 | `auto_exposure_metering_highlight_percentile` | `99.0` | The percentile Highlight-Weighted exposes to the clipping point. |
+| `auto_exposure_metering_log_average` | `false` | Average, Center-Weighted and Spot take the log-average of the frame (with their weights) instead of the arithmetic mean. Highlight-Weighted is a percentile, the same either way. |
 
 All modes measure the same thing per pixel (the brightest color channel, in linear light) and share the existing settings: `auto_exposure_scale` is still the exposure compensation (doubling it is one stop brighter; with Highlight-Weighted the default `0.4` puts the chosen percentile exactly at display white before tonemapping), `auto_exposure_speed` sets how fast it follows, and the min and max sensitivity (Practical) or exposure value (Physical) are the limits. The circles are relative to the frame, so a scene meters the same at any resolution or window size.
 
@@ -39,6 +42,23 @@ func _process(_delta: float) -> void:
 	# Keep the spot meter on the player, as a camera's spot meter follows its focus point.
 	var uv: Vector2 = $Camera3D.unproject_position($Player.global_position) / get_viewport().get_visible_rect().size
 	attributes.auto_exposure_metering_spot_point = uv.clamp(Vector2.ZERO, Vector2.ONE)
+```
+
+### Arithmetic or log-average
+
+A light meter adds up light, so by default every mode takes the **arithmetic mean** of the frame (with its weights).
+Many games instead expose for the **log-average** (the geometric mean, `exp(mean(log(value + 0.0001)))`, the scene
+"key" of Reinhard et al.'s photographic tone reproduction, 2002). Turn on `auto_exposure_metering_log_average` to use
+it. The difference shows in contrasty frames: a lamp, the sun or a window raises the mean a lot but the log-average
+very little, so with the log-average the frame is exposed brighter and the mid-tones stay put when a bright light
+enters the picture. In the test scene (a dark room, a window, four lamps) the log-average reads 4 stops below the
+mean for the whole frame and 2 stops below it center-weighted; for a spot on an evenly lit subject the two agree.
+Large black areas pull the log-average down hard; the max sensitivity (Practical) or max exposure value (Physical)
+limits how far that brightens the frame.
+
+```gdscript
+attributes.auto_exposure_enabled = true
+attributes.auto_exposure_metering_log_average = true	# Expose for the scene's key, not its mean.
 ```
 
 ## Auto white balance
@@ -73,6 +93,7 @@ About 0.05 ms of GPU time per feature at 1080p on a desktop GPU, on top of auto 
 | | Forward+ | Mobile | Compatibility | Web (WebGPU) |
 |---|---|---|---|---|
 | Metering modes | yes | no (no auto exposure) | no (no auto exposure) | yes |
+| Log-average metering | yes | no (no auto exposure) | no (no auto exposure) | yes |
 | Auto white balance | yes | no: the manual white balance applies alone | no: the manual white balance applies alone | yes |
 
 The editor shows a warning when you turn them on in Mobile or Compatibility.
