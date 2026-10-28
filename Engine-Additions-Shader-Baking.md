@@ -52,11 +52,18 @@ The cache lives in the operating system's cache folder, for example `~/.cache/go
 
 Shader stages are converted in parallel batches, and an export can be cancelled while it converts. Stages that are identical across shaders are converted once.
 
+## Baking for the target GPU
+
+While shaders are baked for the web, the engine's capability queries answer as WebGPU would (no FP16, no image atomics, ...), so the baked variants are the ones the browser will ask for. Those answers apply only inside the baker: the editor's own viewport keeps rendering with its real GPU during the export, FSR 2 included.
+
+## Export log
+
+A shader stage that could not be converted is reported as a warning naming the shader and stage, for example `leaving one shader stage unbaked [SceneForwardClusteredShaderRD (Fragment stage)]`; the browser converts that stage when it is first needed. Variants the WebGPU renderer never uses and WGSL cannot express (multiview, 16-bit integers, image atomics) are skipped without a warning; run the editor with `--verbose` to see them and a summary of each bake.
+
 ## Cache cleanup
 
 Two caches used to grow without limit and are now pruned automatically:
 
-- **The bake answers as the target.** While shaders are baked for the web, the engine's capability queries answer as WebGPU (no FP16, no image atomics, ...), so the baked variants are the ones the browser will ask for. Those answers apply only inside the baker; the editor's own viewport keeps rendering with its real GPU during the export.
 - **Export caches.** At the start of every export, `.godot/exported/<hash>` folders that have not been used for 7 days are removed. Each editor build writes its own folder, so these accumulated with every update.
 - **Shader caches.** When the shader cache is initialized, shader group folders from other engine builds are removed. This applies to the editor's `.godot/shader_cache` and to an exported game's `user://shader_cache`, which on the web is stored in the browser's IndexedDB. Switching back and forth between two engine builds on the same project therefore recompiles shaders on each switch.
 

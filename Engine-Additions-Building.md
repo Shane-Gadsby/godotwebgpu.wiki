@@ -20,7 +20,8 @@ Building the editor and the web templates in one run keeps them from the same bu
 | `--skip-install` | Does not install or update prerequisites. They are also skipped when already up to date. |
 | `--skip-web` | Builds the editor and Linux templates only. |
 | `--skip-native-templates` | Skips the Linux templates. |
-| `--skip-wgsl-cli` | Does not rebuild `bin/wgsl_convert_cli`. |
+| `--skip-wgsl-cli` | Does not rebuild `bin/wgsl_convert_cli`. `--skip-tint-cli`, its older name, still works. |
+| `--no-web-raycast` | Builds the web templates without the raycast module (Embree), as upstream does. Occluders then do not cull in web exports. The module is included by default. |
 | `--no-gdscript-braces` | Builds a standard editor and templates without braced GDScript support. |
 | `--skip-editor-plugins`, `--plugins-only` | Skip, or build only, the braced GDScript editor plugins. |
 | `--force-shader-rebake` | Regenerates the engine's built-in precompiled WGSL even if nothing changed. |

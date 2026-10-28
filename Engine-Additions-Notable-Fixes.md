@@ -27,6 +27,19 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | MetaHuman strands | Eyelash strands that taper to zero width wrote NaN into the color buffer at some camera positions, which the depth of field spread into a black hexagon over the face. Reimport `head.dna` to pick up the fix. |
 | MetaHuman skin | Skin pores were 2 to 7 times too large, because the pore map was tiled the same on the face and the body. Reimport `head.dna` to pick up the fix. |
 
+## WebRTC
+
+Found by comparing web and native WebRTC peers running the same scenes. Web and native now behave the same, except that the browser caps a data channel's send queue at about 16 MiB.
+
+| Area | Fix |
+|---|---|
+| `WebRTCMultiplayerPeer` unreliable modes, all platforms | `TRANSFER_MODE_UNRELIABLE` and `TRANSFER_MODE_UNRELIABLE_ORDERED` behaved as reliable on every platform: the packet lifetime was passed to the channel under a misspelled option name, which was ignored. Also an upstream bug. |
+| `WebRTCMultiplayerPeer.add_peer()` | The default `unreliable_lifetime` is 50 ms instead of 1 ms. With the lifetime now taking effect, 1 ms left no time to retransmit a lost packet, and on a lossy connection (wifi, mobile) web peers delivered 13 to 25% of unreliable packets where native peers delivered about 95%. Pass `1` explicitly to keep the old value. |
+| `get_max_packet_size()` of a web data channel | Returned 1200 instead of native's 16384. A failed send now makes `put_packet()` return `FAILED`. |
+| Closing a data channel (web) | Packets that had already arrived were discarded when the remote side closed the channel. They can now still be read, as natively. |
+| Bursts of packets (web) | A burst larger than the receive buffer lost packets; the buffer now grows. |
+| Unset channel options (web) | `get_max_packet_life_time()` and `get_max_retransmits()` returned 0 instead of -1 for an option the channel never set, `get_id()` returned 0 instead of 65535 before the channel opened, and `is_negotiated()` could be wrong. |
+
 ## See also
 
 - [Web Platform Behavior](Engine-Additions-Web-Platform)

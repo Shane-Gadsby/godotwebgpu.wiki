@@ -16,6 +16,7 @@
 - [Internals](Box3D-Internals)
 
 **[Engine Additions](Engine-Additions)**
+- [Exporting with WebGPU](Engine-Additions-WebGPU-Export)
 - [Editor Default Folders](Engine-Additions-Editor-Default-Folders)
 - [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists)
 - [Script Editor Input](Engine-Additions-Script-Editor-Input)

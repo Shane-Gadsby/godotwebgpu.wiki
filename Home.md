@@ -8,7 +8,7 @@ These pages cover what the fork adds to Godot. Everything else works as describe
 | --- | --- |
 | [Braced GDScript](Braced-GDScript) | GDScript with `{ }` blocks in `.gdb` files: syntax, formatting and conversion, editor plugins, exporting |
 | [Box3D Physics](Box3D-Physics) | The default 3D physics engine: project settings, supported features, differences from Jolt, web and threading |
-| [Engine Additions](Engine-Additions) | Editor default folders, drag and drop onto lists, script editor input, web export options, shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure, grain and LUTs, monitoring, autofocus and shake), white balance, the MetaHuman importer, building |
+| [Engine Additions](Engine-Additions) | Exporting with WebGPU and how it differs from native, editor default folders, drag and drop onto lists, script editor input, web export options, shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure, grain and LUTs, monitoring, autofocus and shake), white balance, the MetaHuman importer, building |
 
 ## The WebGPU renderer
 
@@ -23,4 +23,6 @@ The renderer's technical documentation lives in the repository, next to the code
 
 ## Downloads
 
-Editors, export templates and the braced GDScript editor plugins are on the [latest release](https://github.com/Shane-Gadsby/godotwebgpu/releases/latest).
+Editors, export templates and the braced GDScript editor plugins are on the [latest release](https://github.com/Shane-Gadsby/godotwebgpu/releases/latest). Install the `.tpz` from the editor (**Editor > Manage Export Templates > Install from File**), then export with a **Web** preset; see [Exporting with WebGPU](Engine-Additions-WebGPU-Export). The Linux release also has an editor built with `precision=double` for large worlds, without export templates of its own.
+
+The macOS editor is signed ad hoc, not notarized. The first time, open it with **System Settings > Privacy & Security > Open Anyway**, or run `xattr -dr com.apple.quarantine` on the app.

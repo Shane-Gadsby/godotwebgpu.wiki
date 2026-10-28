@@ -11,6 +11,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 
 ## Export
 
+- [Exporting with WebGPU](Engine-Additions-WebGPU-Export): setting up a Forward+ or Mobile web export, browser support, and what differs from native (GPU readback, MSAA, wireframe and other WebGPU limits).
 - [Web Export Options](Engine-Additions-Web-Export-Options): options the fork adds to the Web export preset, including screen orientation, fullscreen on the first tap, per-stage loading screen text and per-family texture packs.
 - [Shader Baking for the Web](Engine-Additions-Shader-Baking): WGSL shaders baked at export time, shipped in a separate shader pack, with automatic variant pruning, a shared conversion cache and automatic cleanup of old export caches.
 
@@ -35,7 +36,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 
 ## Fixes
 
-- [Notable Fixes](Engine-Additions-Notable-Fixes): user-visible bugs fixed in this fork, several of which also affect upstream Godot.
+- [Notable Fixes](Engine-Additions-Notable-Fixes): user-visible bugs fixed in this fork, including WebRTC web/native differences, several of which also affect upstream Godot.
 
 ## See also
 
