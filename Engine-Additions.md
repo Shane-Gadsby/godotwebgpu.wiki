@@ -24,6 +24,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 ## Rendering
 
 - [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, motion blur and rolling shutter, metering modes and auto white balance, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
+- [Micro Shadows](Engine-Additions-Micro-Shadows): directional lights shadowed by the detail in each material's AO and normal maps (`Environment`), every renderer.
 - [Camera White Balance](Engine-Additions-White-Balance): a color temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 
 ## Importers

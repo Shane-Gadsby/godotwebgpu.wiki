@@ -26,6 +26,7 @@
 - [Web Platform](Engine-Additions-Web-Platform)
 - [Web Audio](Engine-Additions-Web-Audio)
 - [MetaHuman Importer](Engine-Additions-MetaHuman-Importer)
+- [Micro Shadows](Engine-Additions-Micro-Shadows)
 - [Camera](Engine-Additions-Camera)
   - [Lens](Engine-Additions-Camera-Lens)
   - [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare)
