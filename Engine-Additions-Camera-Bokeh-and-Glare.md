@@ -56,16 +56,19 @@ For a 16:9 frame cut from the full width of a sensor (a video mode), give the se
 
 **Project Settings > Rendering > Camera > Depth of Field > Depth of Field Physical Max Blur Size** (`rendering/camera/depth_of_field/depth_of_field_physical_max_blur_size`, default **6%**) is the largest blur radius, as a percentage of the image height: 65 pixels at 1080p, 86 at 1440p, 130 at 4K. It applies only to cameras with Physical Blur Size on; other cameras always reach 32 pixels. A bigger blur is clamped to it and looks smaller than it should. The default fits a long lens wide open: a 200 mm lens at f/2.8 focused at 5 m blurs the far background by about 80 pixels at 1440p (5.6% of the height).
 
-What the reach costs depends on the bokeh shape. At 2560 × 1440 on WebGPU (desktop GPU):
+That reach applies to **Box** and **Hexagon**. **Circle**, and a custom aperture (`aperture_enabled`), reach at most **3%** of the image height whatever the setting (a smaller setting still lowers it): their cost grows with the square of the reach, so 6% would cost them four times as much. A larger blur clamps visibly at 3%, so for big background blur with a long lens use Box or Hexagon. With the 200 mm f/2.8 example at 1440p, Hexagon draws all 80 pixels and Circle draws 43 (3% of 1440).
 
-| Shape and quality | 3% | 6% (default) | Upstream (32 pixels) |
-|---|---|---|---|
-| Hexagon Low | 0.35 ms | 0.42 ms | 0.54 ms |
-| Hexagon High | 1.50 ms | 1.54 ms | 1.42 ms |
-| Circle Medium | 7.8 ms | **34.7 ms** | 4.0 ms |
+What it costs at 2560 × 1440 on WebGPU (desktop GPU, default setting):
+
+| Shape and quality | Reach | Cost |
+|---|---|---|
+| Hexagon Low | 6% | 0.38 ms |
+| Hexagon High | 6% | 1.54 ms |
+| Circle Medium | 3% | 7.8 ms |
+| Custom aperture (6 blades), Medium | 3% | 8.4 ms |
+| Upstream Circle Medium (32 pixels) | | 4.0 ms |
 
 - **Box** and **Hexagon** take the same number of samples at any value, spread wider, so they cost about the same. Spread wider, they draw small blurs more coarsely: at 6% each quality draws a small blur about as the next lower quality does at 3%, and **Very Low draws a blur under about 1% of the image height almost sharp**. Use Low or higher (or a smaller value) if small blurs matter.
-- **Circle**, and a custom aperture (`aperture_enabled`), cost the square of the reach: at 6% about 4 times what they cost at 3% and about 9 times upstream. Above 1080p, use Hexagon or Box in real time, a lower Circle quality, or a smaller value.
 
 ### Keeping upstream's look (legacy gather)
 
