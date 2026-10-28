@@ -26,6 +26,7 @@
 - [Web Platform](Engine-Additions-Web-Platform)
 - [Web Audio](Engine-Additions-Web-Audio)
 - [MetaHuman Importer](Engine-Additions-MetaHuman-Importer)
+- [Custom Tonemapper](Engine-Additions-Custom-Tonemapper)
 - [Color Grading](Engine-Additions-Color-Grading)
 - [Light Shafts](Engine-Additions-Light-Shafts)
 - [GTAO](Engine-Additions-GTAO)

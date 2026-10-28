@@ -1,6 +1,6 @@
-A camera decides two things on its own when you let it: how bright to make the picture (auto exposure) and what color the light is (auto white balance). `CameraAttributes` (both `CameraAttributesPractical` and `CameraAttributesPhysical`) lets you choose **where** auto exposure looks, the way a camera's metering modes do, and adds **auto white balance**.
+A camera decides two things on its own when you let it: how bright to make the picture (auto exposure) and what color the light is (auto white balance). `CameraAttributes` (both `CameraAttributesPractical` and `CameraAttributesPhysical`) lets you choose **where** auto exposure looks, the way a camera's metering modes do, and adds **auto white balance** and **local exposure**, which exposes each area of the frame by its own brightness.
 
-Both default to the old behavior (Average metering, auto white balance off). One deliberate exception: Average now really meters the whole frame (see the note under the modes table), so an auto-exposed scene can come out slightly brighter or darker than before. Both run on the GPU every frame and never read anything back, so they cause no stall. They are **Forward+ only** (including web exports on WebGPU), like auto exposure itself.
+All of them default to the old behavior (Average metering, auto white balance and local exposure off). One deliberate exception: Average now really meters the whole frame (see the note under the modes table), so an auto-exposed scene can come out slightly brighter or darker than before. They run on the GPU every frame and never read anything back, so they cause no stall. They are **Forward+ only** (including web exports on WebGPU), like auto exposure itself.
 
 Part of [Camera](Engine-Additions-Camera). The manual white balance is described on [White Balance](Engine-Additions-White-Balance).
 
@@ -84,9 +84,50 @@ attributes.white_balance_auto_min_temperature = 3500.0	# Do not fully neutralize
 attributes.white_balance_temperature = 7000.0	# And bias toward warm, like a camera's "ambience priority" mode.
 ```
 
+## Local exposure
+
+A camera has one exposure for the whole frame. In a room with a sunlit window it has to choose: expose for the room and the window is a white blank, expose for the window and the room goes black. Your eyes do not have that problem. **Local exposure** exposes each part of the frame again by how bright its surroundings are, so the window comes down and the room comes up, while every edge and texture stays where it was.
+
+It works like Unreal Engine's local exposure (Bilateral method). The frame's brightness is split into two layers: the *base*, its large-scale brightness with strong edges kept (window, wall, doorway), and the *detail* on top of it (texture, small shapes). Local exposure pulls the base toward middle gray and leaves the detail alone. Colors are kept: only brightness changes.
+
+On any `CameraAttributes` (Practical or Physical), open the **Local Exposure** group and turn it on:
+
+| Property | Default | Range | Effect |
+|---|---|---|---|
+| `local_exposure_enabled` | `false` | | Turns local exposure on. |
+| `local_exposure_highlight_contrast` | `0.6` | 0 to 1 (or more) | How much of the contrast above middle gray to keep. `1.0` leaves highlights untouched; at `0.5` an area 6 stops above middle gray comes out 3 stops above it. Lower brings windows and skies down. |
+| `local_exposure_shadow_contrast` | `0.8` | 0 to 1 (or more) | The same for areas darker than middle gray. Lower lifts dark rooms. |
+| `local_exposure_detail_strength` | `1.0` | 0 to 2 (or more) | Local detail. `1.0` keeps it; above `1.0` exaggerates texture (the "HDR photo" look); below flattens it. |
+| `local_exposure_middle_gray_bias` | `0.0` EV | -5 to 5 (or beyond) | The brightness local exposure leaves alone, in stops from middle gray. Raise it and the whole frame comes out darker; lower it and brighter. |
+| `local_exposure_blurred_luminance_blend` | `0.6` | 0 to 1 | How much of the base comes from a plain blur instead of the edge-aware grid. `0.0`: the crispest separation, but smooth gradients can show soft bands. `1.0`: smooth, but bright areas leak a halo of extra exposure onto dark surroundings. |
+| `local_exposure_blurred_luminance_kernel_size` | `50.0` % | 1 to 100 | The size of that blur, in percent of the frame's width. |
+
+With both contrasts and the detail strength at `1.0` the frame is unchanged. Everything is relative to the frame, so the result is the same at 720p, 1080p or 4K.
+
+Local exposure applies right after the global exposure, manual or automatic, and before glow, glare, white balance and the tone curve. Auto exposure meters the frame *before* local exposure, so turn local exposure on and then adjust the global exposure as usual. It works with physical light units too.
+
+```gdscript
+var attributes := CameraAttributesPractical.new()
+attributes.auto_exposure_enabled = true
+attributes.local_exposure_enabled = true
+attributes.local_exposure_highlight_contrast = 0.5	# Windows and sky down.
+attributes.local_exposure_shadow_contrast = 0.7	# Interior up.
+$Camera3D.attributes = attributes
+```
+
+From the server: `RenderingServer.camera_attributes_set_local_exposure(rid, true, 0.5, 0.7, 1.0, 0.0)` and `RenderingServer.camera_attributes_set_local_exposure_blurred_luminance(rid, 0.6, 50.0)`.
+
+**Tips:**
+
+- Start with the highlight contrast: most scenes need only that. Below about `0.4` the image starts to look flat and "tonemapped".
+- A dark or bright rim along a strong edge (a window frame): lower the blurred luminance blend.
+- Soft steps on smooth gradients (a sky, a lit wall): raise it.
+
 ## Cost
 
-About 0.05 ms of GPU time per feature at 1080p on a desktop GPU, on top of auto exposure itself.
+Metering modes and auto white balance: about 0.05 ms of GPU time each at 1080p on a desktop GPU, on top of auto exposure itself.
+
+Local exposure: two small compute passes over a grid of about 30 x 16 x 33 cells, plus two texture reads per pixel in the tonemap pass: about 0.17 ms per frame at 1080p on an RTX 4080 SUPER, in a web export. Nothing while off.
 
 ## Renderer support
 
@@ -95,8 +136,13 @@ About 0.05 ms of GPU time per feature at 1080p on a desktop GPU, on top of auto 
 | Metering modes | yes | no (no auto exposure) | no (no auto exposure) | yes |
 | Log-average metering | yes | no (no auto exposure) | no (no auto exposure) | yes |
 | Auto white balance | yes | no: the manual white balance applies alone | no: the manual white balance applies alone | yes |
+| Local exposure | yes¹ | no² | no³ | yes, same result as native |
 
-The editor shows a warning when you turn them on in Mobile or Compatibility.
+¹ Not applied to XR (multiview) rendering.
+² Mobile's render buffer clips light at 2.0, so there are no highlights to bring down.
+³ Compatibility tonemaps while it renders the scene, so there is no step before the tone curve to do it in.
+
+The editor shows a warning when you turn them on in Mobile or Compatibility, and the setting is ignored there.
 
 ## Limitations
 

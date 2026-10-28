@@ -124,11 +124,11 @@ The red-orange glow film shows around highlights: light reflects off the back of
 | `halation_enabled` | `false` | Turns it on. |
 | `halation_strength` | `1.0` | `1.0` sends 8% of the light into the halo, as film without its anti-halation backing (CineStill-like). |
 | `halation_radius` | `1.0` | Scales the halo. At `1.0` it is the physical size, about 0.2 mm on the film, so a larger `sensor_format` has a tighter halo. Practical assumes a 24 mm tall frame. |
-| `halation_high_quality` | `false` | Builds the glare at full resolution instead of half, so halos smaller than the half-resolution blur keep their size: at 720p the radius-1 halo measures 3.4 px against the physical 3.4 px (3.95 px without it), radius 0.5 measures 1.9 px against 1.7 px (3.95 px without it, the floor). Costs a full-resolution blur and a 4x larger glare chain while halation is on (about 0.2 ms more at 1080p on a desktop GPU). Forward+ and web only; Mobile's chain is already sharp enough at radius 1. |
+| `halation_high_quality` | `false` | Builds the glare at full resolution instead of half, which lowers the smallest halo the renderer can draw from about 4 px to about 1.9 px (see [Glare sizes](#glare-sizes)). It matters for small halos at low resolutions: at 720p the physical radius-1 halo (3.4 px) is drawn at its size instead of about 4 px. Costs a full-resolution blur and a 4x larger glare chain while halation is on (about 0.2 ms more at 1080p on a desktop GPU). Forward+ and web only; Mobile's chain already reaches about 2 px. |
 
 Pairs well with film grain (`grain_type` Film) for a film look; see [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs).
 
-**Limits:** Forward+ cannot draw a halo narrower than about 1% of the frame height (Mobile about 0.4%), so radius `1.0` shows at about twice its physical size.
+**Limits:** a halo smaller than the renderer's smallest one is drawn at that size; see [Glare sizes](#glare-sizes).
 
 ## Lens flare
 
@@ -169,15 +169,31 @@ On `Environment`:
 
 ![Halation, diffusion filter, veiling glare](images/camera/halation_diffusion_veiling.png)
 
+## Glare sizes
+
+Halation, the diffusion filter and the lens flare's ghosts each blur the light by a size given relative to the frame height, so they look the same at 720p and at 4K. They are within a few percent of their modeled size at every resolution, in Forward+, Mobile and on the web.
+
+The smallest halo a renderer can draw is the sharpest level of its glare chain. A smaller one (a low `halation_radius`, or a large `sensor_format`) is drawn at that size:
+
+| Renderer | Smallest halo (Gaussian sigma) |
+|---|---|
+| Forward+, web | about 4 px |
+| Forward+, web, with `halation_high_quality` | about 1.9 px |
+| Mobile | about 2 px |
+
+The physical halo (`halation_radius` `1.0` on a 24 mm tall frame) is 0.47% of the frame height: 3.4 px at 720p, 5 px at 1080p, 10 px at 2160p. So from 1080p up, radius `1.0` is above the standard floor and `halation_high_quality` changes nothing for it; at 720p and below, or below radius `1.0`, it does.
+
+Projects made before 2026-10-28 may see halation, the diffusion filter and the flare ghosts up to about 10% larger at 1080p and above: they used to come out too small there, and were correct only at 720p. On Mobile, large halos and diffusion also now sit centered on their light instead of a few pixels below and to the right of it. Starburst and veiling glare are unchanged, and scenes without glare render exactly as before.
+
 ## Cost
 
-The aperture, cat's eye and tilt-shift add to the depth of field pass. Any of the glare effects (starburst, halation, lens flare, veiling glare, diffusion) builds one shared half-resolution blur chain (quarter resolution on Mobile) for that frame; with `halation_high_quality` the chain starts at full resolution instead (Forward+), and every glare effect of that camera reads it; their sizes stay the same. each effect then reads it in the tonemap pass. The starburst is the costly one. On Mobile, glare turns off the single-pass post-processing.
+The aperture, cat's eye and tilt-shift add to the depth of field pass. Any of the glare effects (starburst, halation, lens flare, veiling glare, diffusion) builds one shared half-resolution blur chain (quarter resolution on Mobile) for that frame; with `halation_high_quality` the chain starts at full resolution instead (Forward+), and every glare effect of that camera reads it; their sizes stay the same. Each effect then reads it in the tonemap pass: halation, the diffusion filter and the flare read two levels of the chain and blend them to get the exact size (up to 48 reads per pixel for the flare). The starburst is the costly one. On Mobile, glare turns off the single-pass post-processing.
 
-On an RTX 4080 SUPER at 1920x1080, halation costs about 0.08 ms of GPU time with the standard chain and 0.26 ms with `halation_high_quality`.
+On an RTX 4080 SUPER at 1920x1080, halation costs about 0.08 ms of GPU time with the standard chain and 0.26 ms with `halation_high_quality` (measured before the two-level reads; not yet re-measured).
 
 ## On the web
 
-Everything above runs in the WebGPU export and measures the same as native Vulkan. The starburst's spikes are slightly brighter and the halation slightly tighter in Chrome, whose texture filtering differs a little.
+Everything above runs in the WebGPU export and measures the same as native Vulkan. The starburst's spikes are slightly brighter in Chrome, whose texture filtering differs a little. Halo sizes measure within a few percent of native.
 
 ## See also
 

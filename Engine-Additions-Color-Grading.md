@@ -6,6 +6,8 @@ Before this, the only way to grade in Godot was to grade a screenshot in another
 
 Grading is **display-referred**: it works on the image after the tonemapper, sRGB-encoded, where the Adjustments' brightness, contrast and saturation already work. Whenever a grading property changes, every control is baked into one 33×33×33 3D lookup table, which the renderer applies where it applies the color correction LUT. So grading costs the same however many controls you use: one texture lookup per pixel.
 
+To change the tone curve itself (midtone contrast, how shadows and highlights roll off) rather than grade the image after it, use the [Custom Tonemapper](Engine-Additions-Custom-Tonemapper).
+
 Color grading works in Forward+, Mobile and Compatibility, natively and on the web (WebGPU). It is off by default, and a scene without it renders exactly as before.
 
 ## Properties
@@ -99,3 +101,4 @@ One 3D texture lookup per pixel (the one the color correction LUT uses) and 288 
 
 - [Engine Additions](Engine-Additions)
 - [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs), for camera LUTs from a `.cube` file
+- [Custom Tonemapper](Engine-Additions-Custom-Tonemapper), the tone curve the grade follows

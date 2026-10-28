@@ -23,7 +23,8 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 
 ## Rendering
 
-- [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, the Panini projection, motion blur and rolling shutter, metering modes and auto white balance, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
+- [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, the Panini projection, motion blur and rolling shutter, metering modes, auto white balance and local exposure, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
+- [Custom Tonemapper](Engine-Additions-Custom-Tonemapper): a tone curve shaped by slope, toe, shoulder, black clip and white clip on `Environment`, with Unreal Engine's Film parameters and defaults, every renderer.
 - [Color Grading](Engine-Additions-Color-Grading): lift, gamma and gain, shadows/midtones/highlights, a channel mixer, split toning, color filter, hue shift, vibrance and curves on `Environment`, every renderer.
 - [Light Shafts](Engine-Additions-Light-Shafts): screen-space "god rays" from a `DirectionalLight3D` sun, set on `Environment`, every renderer.
 - [GTAO](Engine-Additions-GTAO): Ground Truth Ambient Occlusion as a second SSAO method, closer to ray traced occlusion than ASSAO (Forward+ and the web).

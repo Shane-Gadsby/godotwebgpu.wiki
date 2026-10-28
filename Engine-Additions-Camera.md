@@ -7,7 +7,7 @@ Every feature is **off by default**. A project that does not turn one on renders
 - [Lens](Engine-Additions-Camera-Lens): sensor formats, vignetting, distortion, chromatic aberration, anamorphic lenses, ND filters and T-stops, diffraction, focus breathing, the Panini projection.
 - [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare): aperture blades, cat's eye bokeh, tilt-shift, starburst, halation, and the Environment's lens flare, veiling glare and diffusion filter.
 - [Motion Blur and Rolling Shutter](Engine-Additions-Camera-Motion): blur from the shutter angle or shutter speed, and a CMOS sensor's row-by-row readout.
-- [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (center-weighted, spot, highlight-weighted) and auto white balance.
+- [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (center-weighted, spot, highlight-weighted), auto white balance and local exposure.
 - [White Balance](Engine-Additions-White-Balance): the manual color temperature and tint.
 - [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs): film grain and digital sensor noise driven by the ISO, and camera LUTs with display or camera-log input and a `.cube` importer.
 - [Finishing and Monitoring](Engine-Additions-Camera-Finishing-and-Monitoring): in-camera noise reduction and sharpening, then zebras, focus peaking, false color and a histogram.
@@ -35,6 +35,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Lens flare, veiling glare, diffusion filter | `Environment` | yes | yes³ | no | yes |
 | Motion blur, rolling shutter | `CameraAttributes` | yes | no | no | yes |
 | Metering modes, auto white balance | `CameraAttributes` | yes | no | no | yes |
+| Local exposure | `CameraAttributes` | yes | no | no | yes |
 | Manual white balance | `CameraAttributes` | yes | yes | yes | yes |
 | Film grain and sensor noise | `CameraAttributes` | yes | yes | yes | yes |
 | Camera LUT | `CameraAttributes` | yes | yes⁴ | yes | yes |
@@ -48,7 +49,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 ³ Mobile's frame clips highlights at about twice display white, so very bright sources make weaker glare than in Forward+.
 ⁴ Camera-log LUTs lose the brightest highlights on Mobile, for the same reason.
 
-When a feature is not supported, the image is simply unchanged, with no error. For metering modes and auto white balance the editor also shows a warning.
+When a feature is not supported, the image is simply unchanged, with no error. For metering modes, auto white balance and local exposure the editor also shows a warning.
 
 Compatibility has no glare because it tonemaps inside its scene shader: its post-processing only ever sees light clipped near white, without the bright highlights glare is made from. Several effects (lens effects, grain, LUT) make Compatibility run its post-processing pass, which costs a full-screen pass.
 
@@ -66,8 +67,8 @@ Use Physical when you want believable results from photographic settings, Practi
 A camera image is built in this order, and the effects apply in the same order here:
 
 1. **Optics**, on the light before it reaches the sensor: depth of field with the aperture shape, cat's eye and tilt-shift; motion blur and rolling shutter; then the Panini projection, distortion, chromatic aberration and diffraction; starburst, halation, lens flare, veiling glare and the diffusion filter; vignetting.
-2. **Sensor**: auto exposure metering, then white balance (manual and auto), then grain or sensor noise. All of this happens in linear scene light, before the tone curve.
-3. **Tone curve and LUT**: the Environment's tonemapper, then the camera's LUT (a camera-log LUT replaces the tonemapper instead), then the Environment's adjustments and its own color correction LUT.
+2. **Sensor**: auto exposure metering, then local exposure, then white balance (manual and auto), then grain or sensor noise. All of this happens in linear scene light, before the tone curve. Local exposure is the one effect applied out of this order: right after the exposure, before the glare effects of step 1, so the light they add keeps its own brightness.
+3. **Tone curve and LUT**: the Environment's tonemapper (a fixed curve, or the [Custom Tonemapper](Engine-Additions-Custom-Tonemapper)), then the camera's LUT (a camera-log LUT replaces the tonemapper instead), then the Environment's adjustments and its own color correction LUT.
 4. **In-camera finishing**: noise reduction, then sharpening, on the display image, at output resolution.
 5. **Monitoring overlays**: zebras, focus peaking, false color and the histogram, measured on the finished image and drawn last, under the 2D UI.
 

@@ -14,6 +14,8 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | Progressive web app manifest | The `display` value could be read out of range. |
 | `AudioServer.set_bus_layout()` | With sample playback, read freed bus data while rebuilding the buses, and resolved sends to later buses as invalid. |
 | `AudioStreamPolyphonic` | Sample streams ignored `pitch_scale`, and `is_stream_playing()` stayed `true` after a sample stream ended on its own. |
+| RGBA4444 and RGB565 image textures | Failed to load on WebGPU, which has no packed 16-bit texture formats ("Format 'B4G4R4A4_Unorm_Pack16' does not support usage as sampling texture"). They are now converted to RGBA8 when loaded. |
+| Texture view swizzles | WebGPU texture views cannot reorder or replace color channels, and the engine dropped such a swizzle silently, so the texture read differently from native. Engine textures that relied on one now have their data converted instead. What still asks for one gets a warning, once per format and swizzle, in the browser console: a `Texture2DRD` over an R8 or RG8 texture (grayscale natively, as L8 or LA8; on the web an R8 texture reads as red and an RG8 one as red and green), and a `RenderingDevice` texture view created with a swizzle in its `RDTextureView`. Do the swizzle in the shader instead. One difference remains: the `ViewportTexture` of an opaque viewport (no `transparent_bg`) reads alpha 1 natively, but on the web it carries the alpha the scene wrote, which is 1 unless the project lowers it (a clear color with alpha below 1, or a blend mode that changes alpha). |
 
 ## All platforms
 
@@ -28,6 +30,7 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | MetaHuman strands | Eyelash strands that taper to zero width wrote NaN into the color buffer at some camera positions, which the depth of field spread into a black hexagon over the face. Reimport `head.dna` to pick up the fix. |
 | MetaHuman skin | Skin pores were 2 to 7 times too large, because the pore map was tiled the same on the face and the body. Reimport `head.dna` to pick up the fix. |
 | Mobile depth of field with `CameraAttributesPhysical` | The Mobile renderer never passed the physical camera's focus model to its depth of field, so a physical camera had no depth-of-field blur on Mobile at all. It now blurs as in Forward+ (circle of confusion about 3% wider than Forward+'s on a defocused edge). Mobile scenes using `CameraAttributesPhysical` with a wide aperture now show blur where they showed none. |
+
 ## WebRTC
 
 Found by comparing web and native WebRTC peers running the same scenes. Web and native now behave the same, except that the browser caps a data channel's send queue at about 16 MiB.
