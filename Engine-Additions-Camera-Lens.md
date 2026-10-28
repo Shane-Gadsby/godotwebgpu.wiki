@@ -1,4 +1,4 @@
-A real lens is not a perfect pinhole: it darkens the corners, bends straight lines, fringes edges with color and, at small apertures, softens the whole image. `CameraAttributes` can do all of this, and `CameraAttributesPhysical` derives it from the camera you describe (sensor, focal length, aperture, focus distance) instead of from free sliders.
+A real lens is not a perfect pinhole: it darkens the corners, bends straight lines, fringes edges with color and, at small apertures, softens the whole image. Wide first-person views can also use the Panini projection, which keeps the sides of a wide field of view in proportion. `CameraAttributes` can do all of this, and `CameraAttributesPhysical` derives it from the camera you describe (sensor, focal length, aperture, focus distance) instead of from free sliders.
 
 Every effect is off by default. They act on the light before it reaches the sensor, so they come before white balance, grain, the tonemapper and the camera LUT. Sizes are relative to the frame, so the look is the same at any resolution.
 
@@ -69,6 +69,30 @@ On `CameraAttributesPhysical`: `diffraction_enabled` (default `false`) and `diff
 
 At small apertures, diffraction spreads every point into a soft disk whose size grows with the f-number (and with close focus). The blur is relative to the sensor, so it behaves as on a real camera: on a 24-megapixel full-frame sensor it shows past about f/11, but at 1080p, whose pixels are far larger, only past f/32 or so. Small sensors show it sooner. Raise `diffraction_strength` to exaggerate it.
 
+## Panini projection
+
+On both classes.
+
+| Property | Default | Range | Effect |
+|---|---|---|---|
+| `panini_enabled` | `false` | | Shows the image through the Panini projection instead of the ordinary (rectilinear) one. |
+| `panini_distance` | `1.0` | 0 to 1 | `0.0` is the ordinary projection, `1.0` the standard Panini projection; in between, a blend. |
+| `panini_vertical_compression` | `1.0` | 0 to 1 | `1.0`: the projection as published; things on the horizon keep their proportions, and horizontal lines away from the horizon bow toward it. `0.0`: horizontal lines stay straight, but things at the sides look a little tall. |
+
+A wide field of view (90 degrees and more, common in first-person games) stretches everything at the sides of an ordinary perspective image sideways. The Panini projection (Sharpless, Ballestrem and Thomas, 2010) keeps vertical lines and lines through the center straight while showing the sides in their real proportions, so a 120-degree view looks natural.
+
+The image is zoomed in just enough that no border shows. The horizontal field of view stays the camera's; the vertical one narrows (at 120 degrees horizontal with `panini_distance` 1.0, the center shows about two thirds of the height it did). Raise the camera's `fov` to get it back. The center is magnified by the same amount, so it is a little softer.
+
+`Camera3D.unproject_position()`, `project_ray_normal()`, `project_local_ray_normal()` and `project_position()` follow the projection, so mouse picking and HUD markers placed over 3D objects stay on them. They use the camera's own attributes, or the `WorldEnvironment`'s when the camera has none.
+
+```gdscript
+var attributes := CameraAttributesPractical.new()
+attributes.panini_enabled = true	# Standard Panini, distance 1.0.
+$Camera3D.attributes = attributes
+$Camera3D.keep_aspect = Camera3D.KEEP_WIDTH
+$Camera3D.fov = 120.0	# Horizontal: the Panini projection keeps all of it.
+```
+
 ## Example: anamorphic
 
 ```gdscript
@@ -89,7 +113,7 @@ Set the window or viewport to a wide aspect (2.39:1) for the full anamorphic fra
 
 ## Cost
 
-Vignetting, distortion and chromatic aberration are a few instructions in the tonemap pass. Diffraction costs 25 texture reads per pixel (75 with chromatic aberration) while it is visible, and nothing when it is far below a pixel. On Mobile, any lens effect turns off the single-pass post-processing, as glow does; on Compatibility, it turns on the post-processing pass.
+Vignetting, distortion, chromatic aberration and the Panini projection are a few instructions in the tonemap pass. Diffraction costs 25 texture reads per pixel (75 with chromatic aberration) while it is visible, and nothing when it is far below a pixel. On Mobile, any lens effect turns off the single-pass post-processing, as glow does; on Compatibility, it turns on the post-processing pass.
 
 ## Renderer support
 
@@ -97,11 +121,15 @@ Vignetting, distortion and chromatic aberration are a few instructions in the to
 |---|---|---|---|---|
 | Sensor, focus breathing, anamorphic field of view, ND, T-stops | yes | yes | yes | yes |
 | Vignetting, distortion, chromatic aberration, diffraction | yes | yes | yes | yes |
+| Panini projection | yes | yes | yes | yes |
 
 ## Limitations
 
 - Effects applied before the tonemap pass (depth of field, screen-space reflections, SMAA's input, compositor effects) see the undistorted image, as they would a camera's raw sensor data. FXAA follows the lens. Glow follows the distortion, but the glow map (lens dirt) stays in screen space, and Soft Light glow is added after tonemapping and is not vignetted.
 - In Compatibility the diffraction blur measures about 5% narrower than in Forward+ and Mobile.
+- The Panini projection applies only to a perspective camera rendering one view: not to orthogonal cameras, and not in XR. A frustum camera with an offset is projected around the center of its frame.
+- `Camera3D.get_frustum()` and `is_position_in_frustum()` still describe the rendered (wider) frustum, which contains everything the projected image shows. The camera's screen functions follow the Panini projection but not lens distortion.
+- Like distortion, effects before the tonemap pass (depth of field, SSR, compositor effects) work on the unprojected image; their screen-space sizes are those of the rendered image.
 - Not yet tested with MSAA, XR or scaled 3D resolution.
 
 ## See also

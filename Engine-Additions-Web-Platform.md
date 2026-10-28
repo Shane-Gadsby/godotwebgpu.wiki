@@ -20,7 +20,7 @@ Some routine messages that were warnings are now verbose-only, such as the note 
 
 ## Canvas scaling
 
-The default HTML shell renders the canvas at the project's configured resolution and scales it to fill as much of the browser window as possible while keeping its aspect ratio, centered and letterboxed. The scaling uses a CSS transform, so mouse and touch positions stay correct. The default shell sets the canvas resize policy to **Project** for this, regardless of `html/canvas_resize_policy`; a custom shell is not affected.
+The default HTML shell renders the canvas at the project's configured resolution and scales it to fill as much of the browser window as possible while keeping its aspect ratio, centered and letterboxed. The scaling uses a CSS transform, so mouse and touch positions stay correct. The default shell sets the canvas resize policy to **Project** for this, regardless of `html/canvas_resize_policy`; a custom shell is not affected. It refits whenever the canvas changes size, including after `DisplayServer.window_set_size()` and when an embedding page's fullscreen ends.
 
 ## Loading progress
 

@@ -8,7 +8,7 @@ These pages cover what the fork adds to Godot. Everything else works as describe
 | --- | --- |
 | [Braced GDScript](Braced-GDScript) | GDScript with `{ }` blocks in `.gdb` files: syntax, formatting and conversion, editor plugins, exporting |
 | [Box3D Physics](Box3D-Physics) | The default 3D physics engine: project settings, supported features, differences from Jolt, web and threading |
-| [Engine Additions](Engine-Additions) | Exporting with WebGPU and how it differs from native, editor default folders, drag and drop onto lists, script editor input, web export options, shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure, grain and LUTs, monitoring, autofocus and shake), white balance, the MetaHuman importer, building |
+| [Engine Additions](Engine-Additions) | Exporting with WebGPU and how it differs from native, editor default folders, drag and drop onto lists, script editor input, web export options (including a Start button screen and fullscreen from the embedding page), shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure, grain and LUTs, monitoring, autofocus and shake, the Panini projection), white balance, color grading, light shafts, GTAO, micro shadows, the MetaHuman importer, building |
 
 ## The WebGPU renderer
 

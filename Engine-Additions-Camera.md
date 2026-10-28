@@ -4,7 +4,7 @@ Every feature is **off by default**. A project that does not turn one on renders
 
 ## Pages
 
-- [Lens](Engine-Additions-Camera-Lens): sensor formats, vignetting, distortion, chromatic aberration, anamorphic lenses, ND filters and T-stops, diffraction, focus breathing.
+- [Lens](Engine-Additions-Camera-Lens): sensor formats, vignetting, distortion, chromatic aberration, anamorphic lenses, ND filters and T-stops, diffraction, focus breathing, the Panini projection.
 - [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare): aperture blades, cat's eye bokeh, tilt-shift, starburst, halation, and the Environment's lens flare, veiling glare and diffusion filter.
 - [Motion Blur and Rolling Shutter](Engine-Additions-Camera-Motion): blur from the shutter angle or shutter speed, and a CMOS sensor's row-by-row readout.
 - [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (center-weighted, spot, highlight-weighted) and auto white balance.
@@ -27,6 +27,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | ND filter, T-stops | `CameraAttributesPhysical` | yes¹ | yes¹ | yes¹ | yes¹ |
 | Vignetting, distortion, chromatic aberration | `CameraAttributes` | yes | yes | yes | yes |
 | Diffraction | `CameraAttributesPhysical` | yes | yes | yes | yes |
+| Panini projection | `CameraAttributes` | yes | yes | yes | yes |
 | Aperture blades, cat's eye bokeh | `CameraAttributes` | yes | yes² | no (no depth of field) | yes |
 | Tilt-shift | `CameraAttributesPhysical` | yes | yes | no (no depth of field) | yes |
 | Longitudinal chromatic aberration | `CameraAttributes` | yes | yes | no (no depth of field) | yes |
@@ -64,7 +65,7 @@ Use Physical when you want believable results from photographic settings, Practi
 
 A camera image is built in this order, and the effects apply in the same order here:
 
-1. **Optics**, on the light before it reaches the sensor: depth of field with the aperture shape, cat's eye and tilt-shift; motion blur and rolling shutter; then distortion, chromatic aberration and diffraction; starburst, halation, lens flare, veiling glare and the diffusion filter; vignetting.
+1. **Optics**, on the light before it reaches the sensor: depth of field with the aperture shape, cat's eye and tilt-shift; motion blur and rolling shutter; then the Panini projection, distortion, chromatic aberration and diffraction; starburst, halation, lens flare, veiling glare and the diffusion filter; vignetting.
 2. **Sensor**: auto exposure metering, then white balance (manual and auto), then grain or sensor noise. All of this happens in linear scene light, before the tone curve.
 3. **Tone curve and LUT**: the Environment's tonemapper, then the camera's LUT (a camera-log LUT replaces the tonemapper instead), then the Environment's adjustments and its own color correction LUT.
 4. **In-camera finishing**: noise reduction, then sharpening, on the display image, at output resolution.

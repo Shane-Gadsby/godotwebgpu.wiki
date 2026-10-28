@@ -7,6 +7,7 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 | `PrimitiveMesh.surface_get_arrays()` | Returned arrays with every vertex at the origin on WebGPU, because it read the mesh back from the GPU and web readbacks are asynchronous. The arrays are now generated on the CPU, on every platform. Affects `BoxMesh`, `SphereMesh`, `CapsuleMesh` and the other primitive meshes. |
 | `GradientTexture1D.get_image()`, `GradientTexture2D.get_image()` | Returned an empty image on WebGPU. The image is now generated from the gradient. |
 | `CompressedTexture2D.get_image()` | Returned an empty image on WebGPU. The image is now loaded from the imported file. |
+| `DisplayServer.window_set_size()` | Resized only the `<canvas>`, and with threads not even that: the root window never emitted `size_changed`, the viewport and the UI kept the old size, and the WebGPU surface was not reconfigured. It now resizes the game as a browser resize does. |
 | Mouse capture | No longer logs an unhandled promise rejection when the browser refuses pointer lock. |
 | Warnings | Engine warnings appeared as errors in the browser console. See [Web Platform Behavior](Engine-Additions-Web-Platform). |
 | Sample audio playback | Many differences from native playback. See [Web Audio](Engine-Additions-Web-Audio). |

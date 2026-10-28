@@ -1,5 +1,7 @@
 Options this fork adds to the Web export preset, and options whose behavior it changes.
 
+The start screen and fullscreen from the embedding page are off by default; an export that leaves them off loads and behaves as before.
+
 ## New options
 
 | Option | Type | Default | Effect |
@@ -9,6 +11,23 @@ Options this fork adds to the Web export preset, and options whose behavior it c
 | `html/fullscreen_on_first_tap` | bool | `true` | On phones and tablets, the first tap on the canvas puts the page in fullscreen. See [Orientation and fullscreen](#orientation-and-fullscreen). |
 | `rendering/occlusion_culling` | bool | `true` | Uses occlusion culling as the project sets it. Off turns `rendering/occlusion_culling/use_occlusion_culling` off for this export, saving its CPU cost in scenes where little is hidden; a script that sets `Viewport.use_occlusion_culling` itself still enables it. The web templates include the raycast module (Embree) either way, unlike stock Godot's, so the download does not change. |
 | `html/orientation` | Enum | Project Setting | The screen orientation on phones and tablets. See [Orientation and fullscreen](#orientation-and-fullscreen). |
+| `html/start_button/enabled` | bool | `false` | Opens the page on a start screen; the engine does not start until the player presses Start. See [Start screen](#start-screen). |
+| `html/start_button/text` | String | `Start` | The button's text. Shown only with `html/start_button/enabled`, as are all the start button options below. |
+| `html/start_button/background_color` | Color | `#3a3a3a` | The button's background. |
+| `html/start_button/text_color` | Color | `#ffffff` | The button's text, and its keyboard focus ring. |
+| `html/start_button/custom_state_colors` | bool | `false` | Uses `hover_color` and `pressed_color` instead of darker shades of the background. |
+| `html/start_button/hover_color` | Color | `#313131` | The background while the pointer is over the button. Shown only with `custom_state_colors`. |
+| `html/start_button/pressed_color` | Color | `#292929` | The background while the button is pressed. Shown only with `custom_state_colors`. |
+| `html/start_button/border_color` | Color | `#ffffff` | The button's border. |
+| `html/start_button/border_width` | int | `0` | The border's width in CSS pixels; `0` draws none. |
+| `html/start_button/border_radius` | int | `8` | The corners' radius in CSS pixels. |
+| `html/start_button/font_family` | String | `'Noto Sans', 'Droid Sans', Arial, sans-serif` | A CSS `font-family` list. |
+| `html/start_button/font_size` | int | `24` | The text size in CSS pixels. |
+| `html/start_button/padding` | Vector2i | `(48, 12)` | Space around the text in CSS pixels: `x` left and right, `y` above and below. |
+| `html/start_button/preload` | bool | `true` | Downloads the game while the start screen waits, so after the press only the engine's own startup is left. See [Downloading behind the start screen](#downloading-behind-the-start-screen). |
+| `html/start_button/preload_progress` | bool | `true` | Shows that download's progress under the button: "Downloading 48%", then "Ready". Shown only with `html/start_button/preload`. |
+| `html/embed_fullscreen/enabled` | bool | `false` | Lets a page that embeds the game in an iframe, also on another site, put it in fullscreen with its own button. The game sees a normal `WINDOW_MODE_FULLSCREEN` at full resolution. See [Fullscreen from the embedding page](#fullscreen-from-the-embedding-page). |
+| `html/embed_fullscreen/allowed_origins` | String | `""` | The pages allowed to do that: comma-separated origins such as `https://lms.example.edu, https://site.example.com` (scheme, host and port, no path). Empty accepts any page. Shown only with `html/embed_fullscreen/enabled`. |
 | `loading_screen/<stage>/text` | String | per stage | The text the loading screen shows for a stage. See [Loading screen](#loading-screen). |
 | `loading_screen/<stage>/show_text` | bool | `true` | Whether the stage's text is shown. |
 | `loading_screen/<stage>/show_spinner` | bool | per stage | Whether the spinner is shown during the stage. |
@@ -35,6 +54,97 @@ With `html/fullscreen_on_first_tap`, the canvas enters fullscreen on the first t
 > **Note:** A feature-tag override such as `display/window/handheld/orientation.web_android` takes precedence over `html/orientation` at run time.
 
 `progressive_web_app/orientation` is hidden. A preset that set it to Landscape or Portrait and leaves `html/orientation` at **Project Setting** still exports that orientation.
+
+## Start screen
+
+With `html/start_button/enabled`, the exported page opens like itch.io's "Run game": the boot splash with a Start button under it. The engine does not start until the player presses it: its WebAssembly is not compiled, and no GPU device or audio context is created, so a page that embeds the game costs a visitor little until they choose to play. Pressing the button runs the usual startup, with the same loading screen, stages and progress bar.
+
+The press is a user gesture inside the page, so the game's audio can start without waiting for another click.
+
+The button is a real HTML button. <kbd>Tab</kbd> reaches it and shows a focus ring in the text color, and <kbd>Enter</kbd> or <kbd>Space</kbd> presses it. It is not focused when the page loads, because inside an iframe that would scroll the parent page down to the game. A browser that lacks something the export needs, such as WebGPU, shows the error straight away instead of the button.
+
+The pointer turns into a hand over the button. The background turns 15% darker under the pointer and 30% darker while the button is pressed; tick `custom_state_colors` to choose those two colors yourself.
+
+### Downloading behind the start screen
+
+With `html/start_button/preload` (on by default), the page downloads what the game needs while the start screen waits: the engine, the main pack, the baked shader packs and the one texture pack this browser will load. After the press, only the engine's own startup is left. The engine itself still runs only on the press. The texture pack is chosen from the GPU adapter's features, which give the same answer as the device the engine creates later.
+
+A press before the download finishes carries on with it: nothing is downloaded twice, and the loading bar continues from what has already arrived. A file that fails to download is fetched again when the player presses Start. With `preload_progress`, a line under the button says "Downloading 48%", then "Ready".
+
+When the browser is in Save-Data mode (the player asked their browser to save data), the download waits for the press, as without the option.
+
+The download has to run in the game's own page. Browsers keep a separate HTTP cache for each site that embeds a page, so a parent page that fetches the same files would not speed up a cross-origin iframe of the game. If you embed the game, leave the downloading to the exported page.
+
+### Start screen in a custom shell
+
+The settings reach the shell as `startButton` in `$GODOT_CONFIG`, so a custom shell reads them as `GODOT_CONFIG.startButton`:
+
+| Key | Value |
+|---|---|
+| `enabled` | `true` or `false` |
+| `text` | The button's text |
+| `backgroundColor`, `hoverColor`, `pressedColor`, `textColor`, `borderColor` | CSS hex colors, `#rrggbb`, or `#rrggbbaa` when the color has transparency. `hoverColor` and `pressedColor` are already darkened from the background unless the preset sets its own. |
+| `borderWidth`, `borderRadius`, `fontSize`, `paddingHorizontal`, `paddingVertical` | Numbers, in CSS pixels |
+| `fontFamily` | A CSS `font-family` list |
+| `preload` | `true` when the page should download the game while it waits (`false` unless `enabled` is `true`) |
+| `preloadProgress` | `true` when the page should show that download's progress (`false` unless `preload` is `true`) |
+
+The engine does not act on these keys itself: a custom shell that ignores them starts the game straight away, as before.
+
+A custom shell starts the download with `engine.prefetch(onProgress)`, which fetches the files `engine.startGame()` will need and nothing else: no WebAssembly compile, no GPU device. `onProgress(loaded, total)` reports bytes, as `EngineConfig.onProgress` does (a total of 0 means unknown). The returned promise resolves once every download has finished, to `true` when they all arrived or `false` when one failed (that file is then fetched again by `startGame()`); it never rejects. A later `startGame()`, on the same `Engine` or a new one, reuses every download, finished or still under way. `Engine.pickTexturePack(texturePacks, adapterOrDevice)` returns the texture pack the engine will load, if a shell needs to know it.
+
+```js
+const engine = new Engine(GODOT_CONFIG);
+const status = document.getElementById('status');
+const startButton = document.getElementById('start');
+engine.prefetch((loaded, total) => {
+	status.textContent = total ? `Downloading ${Math.round(100 * loaded / total)}%` : 'Downloading...';
+}).then(() => { status.textContent = 'Ready'; });
+startButton.addEventListener('click', () => engine.startGame());
+```
+
+## Fullscreen from the embedding page
+
+A game is often embedded in a page on another site: a course platform, a portfolio, a game portal. That page usually wants its own Fullscreen button, but the browser does not let it put the game's canvas in fullscreen, because a click in the page does not count as a click inside an iframe from another site. The page can put the whole iframe in fullscreen, but without help the game does not know: it stays at its windowed size, scaled up and blurry, and `DisplayServer.window_get_mode()` still says windowed.
+
+With `html/embed_fullscreen/enabled`, the game and the page talk through `postMessage`:
+
+| Direction | Message | Meaning |
+|---|---|---|
+| page → game | `{type: 'godot:fullscreen', on: true \| false}` | The iframe entered or left fullscreen. Send it on every `fullscreenchange`, and in answer to `godot:ready`. |
+| game → page | `{type: 'godot:ready'}` | The engine is running and listening. A fullscreen that started on the start screen or while loading is picked up through the answer. |
+| game → page | `{type: 'godot:exit-fullscreen'}` | The game called `DisplayServer.window_set_mode(WINDOW_MODE_WINDOWED)` while the page holds the fullscreen. Only the page can leave it; the game's mode changes once the page reports that it left. |
+| game → page | `{type: 'godot:request-fullscreen'}` | The game called `window_set_mode(WINDOW_MODE_FULLSCREEN)`. The page puts the iframe in fullscreen, so its own button stays in step. If the page does not answer within a second, the game puts its canvas in fullscreen itself, as without the option. |
+
+While the page holds the fullscreen, the game behaves exactly as in its own fullscreen: `window_get_mode()` returns `WINDOW_MODE_FULLSCREEN`, the canvas is drawn at the screen's full resolution, and the root window emits `size_changed`, so the UI lays out at the new size. When the page leaves fullscreen (its button, or Esc), the game goes back to its windowed size. The game's own fullscreen keeps working.
+
+The game only listens to its parent window, and only to the origins in `html/embed_fullscreen/allowed_origins` when that is set. Without the option, nothing changes and no message listener is added. A custom shell needs nothing for it: the engine reads the settings itself, from `embedFullscreen` (`{enabled, allowedOrigins}`) in `$GODOT_CONFIG`.
+
+The embedding page, with `GAME-HOST` replaced by where the game is hosted:
+
+```html
+<iframe id="game" src="https://GAME-HOST/index.html" allow="fullscreen"></iframe>
+<button id="game-fullscreen">Fullscreen</button>
+<script>
+const GAME_ORIGIN = 'https://GAME-HOST';
+const frame = document.getElementById('game');
+document.getElementById('game-fullscreen').addEventListener('click', () => {
+	document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen().catch(() => {});
+});
+function sendState() {
+	frame.contentWindow.postMessage({ type: 'godot:fullscreen', on: document.fullscreenElement === frame }, GAME_ORIGIN);
+}
+document.addEventListener('fullscreenchange', sendState);
+window.addEventListener('message', (event) => {
+	if (event.source !== frame.contentWindow || !event.data) return;
+	if (event.data.type === 'godot:ready') sendState();
+	else if (event.data.type === 'godot:exit-fullscreen' && document.fullscreenElement) document.exitFullscreen();
+	else if (event.data.type === 'godot:request-fullscreen' && !document.fullscreenElement) frame.requestFullscreen().catch(() => {});
+});
+</script>
+```
+
+The `allow="fullscreen"` on the iframe is needed for both the page's fullscreen and the game's own.
 
 ## Loading screen
 

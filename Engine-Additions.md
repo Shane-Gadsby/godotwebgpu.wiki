@@ -12,7 +12,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 ## Export
 
 - [Exporting with WebGPU](Engine-Additions-WebGPU-Export): setting up a Forward+ or Mobile web export, browser support, and what differs from native (GPU readback, MSAA, wireframe and other WebGPU limits).
-- [Web Export Options](Engine-Additions-Web-Export-Options): options the fork adds to the Web export preset, including screen orientation, fullscreen on the first tap, per-stage loading screen text and per-family texture packs.
+- [Web Export Options](Engine-Additions-Web-Export-Options): options the fork adds to the Web export preset, including a Start button screen that downloads the game while it waits, fullscreen driven by the embedding page, screen orientation, fullscreen on the first tap, per-stage loading screen text and per-family texture packs.
 - [Shader Baking for the Web](Engine-Additions-Shader-Baking): WGSL shaders baked at export time, shipped in a separate shader pack, with automatic variant pruning, a shared conversion cache and automatic cleanup of old export caches.
 
 ## Web runtime
@@ -23,7 +23,10 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 
 ## Rendering
 
-- [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, motion blur and rolling shutter, metering modes and auto white balance, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
+- [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, the Panini projection, motion blur and rolling shutter, metering modes and auto white balance, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
+- [Color Grading](Engine-Additions-Color-Grading): lift, gamma and gain, shadows/midtones/highlights, a channel mixer, split toning, color filter, hue shift, vibrance and curves on `Environment`, every renderer.
+- [Light Shafts](Engine-Additions-Light-Shafts): screen-space "god rays" from a `DirectionalLight3D` sun, set on `Environment`, every renderer.
+- [GTAO](Engine-Additions-GTAO): Ground Truth Ambient Occlusion as a second SSAO method, closer to ray traced occlusion than ASSAO (Forward+ and the web).
 - [Micro Shadows](Engine-Additions-Micro-Shadows): directional lights shadowed by the detail in each material's AO and normal maps (`Environment`), every renderer.
 - [Camera White Balance](Engine-Additions-White-Balance): a color temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 
