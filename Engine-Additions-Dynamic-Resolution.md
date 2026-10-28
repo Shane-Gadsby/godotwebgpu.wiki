@@ -16,7 +16,8 @@ rarely moves: in tests, 0 changes in 30-45 s windows with GPU timing.
 A scale change no longer resets anything visible:
 - auto exposure carries on, with no flash;
 - FSR 2 keeps its history, because its context is made once at the largest size the controller can pick;
-- TAA resamples its history into the new size.
+- TAA resamples its history into the new size;
+- SSIL and SSR keep the last frame they read, resampled into the new size, so neither shows a frame without indirect light or reflections.
 
 ## How to turn it on
 
@@ -42,6 +43,7 @@ use with `get_scaling_3d_effective_scale()`.
 | `scaling_3d_dynamic_target_fps` | `rendering/scaling_3d/dynamic_target_fps` | 60 | The frame rate to hold. |
 | `scaling_3d_dynamic_min_scale` | `rendering/scaling_3d/dynamic_min_scale` | 0.5 | Never render below this scale. |
 | `scaling_3d_dynamic_max_scale` | `rendering/scaling_3d/dynamic_max_scale` | 1.0 | Never render above this scale. Above 1.0 supersamples when there is room (Bilinear only; other modes stop at 1.0). |
+| `scaling_3d_dynamic_step` | `rendering/scaling_3d/dynamic_step` | 0.05 | The size of each change (0.01-0.25). Scales are multiples of it. A step up is one step; a step down goes straight to the scale that fits, rounded down to a multiple. Smaller follows the load more closely, with more but less visible changes. Larger changes less often, and each change shows more. |
 | `scaling_3d_dynamic_remember` | `rendering/scaling_3d/dynamic_remember` | off | Save the settled scale and start from it next time (see below). |
 
 These are read-only:
@@ -60,11 +62,21 @@ every frame.
 ## Remembering the scale between runs
 
 With `scaling_3d_dynamic_remember` on, the scale is saved when the viewport becomes `STABLE` and the next run starts
-from it. It goes in `user://scaling_3d_dynamic.cfg`, keyed by renderer, GPU and viewport path.
+from it. It goes in `user://scaling_3d_dynamic.cfg`, keyed by renderer, GPU, viewport path and window mode. Windowed
+(also maximized), fullscreen and exclusive fullscreen each keep their own scale, because they are different pixel
+counts and often different refresh rates. The mode is that of the window on the display that shows the viewport: for
+a SubViewport, even one inside an embedded Window, it is the game's real window. When the mode changes while the game
+runs, the scale saved for the new mode is put back.
+
+On the web, a page can only go fullscreen after a click or key press, so a game starts from the windowed scale and
+switches when the page goes fullscreen.
+
+Files saved before window modes were part of the key still work: the first mode that starts takes the saved scale,
+once, and the file is rewritten with the mode.
 
 `user://` is per machine. On the web it is per browser, because it lives in the browser's IndexedDB.
 
-To start over, delete the file, or the viewport's key in it. Your own "Auto" button can do the same.
+To start over, delete the file, or the viewport's keys in it (they look like `/root@windowed` and `/root@fullscreen`). Your own "Auto" button can do the same.
 
 To save it yourself instead, read `get_scaling_3d_effective_scale()` when the state is `STABLE`. Next run, set
 `scaling_3d_scale` to the saved value before you turn `scaling_3d_dynamic` on.
