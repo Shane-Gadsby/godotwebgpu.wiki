@@ -46,17 +46,21 @@ The script prints the time each step took when it finishes. It also prints how l
 
 ## Emscripten
 
-The web templates are built with Emscripten 6.0.9 (`EMSDK_VERSION` overrides it in `build-linux.sh`).
+The web templates are built with Emscripten 6.0.12 (`EMSDK_VERSION` overrides it in `build-linux.sh`). `platform/web/detect.py` refuses a build with both threads and GDExtension support (`threads=yes dlink_enabled=yes`) below that version.
 
-Builds with GDExtension support (`dlink_enabled=yes`) need two patches to the Emscripten toolchain itself, kept in `misc/emsdk_patches/`. Without them, an export with both thread support and GDExtension support does not start, and loads with errors when it does. Apply them with:
+No patch to the Emscripten toolchain is needed on 6.0.12. Up to 6.0.9, an export with both thread support and GDExtension support did not start without one. That patch is retired but kept in `misc/emsdk_patches/`, because nobody knows why 6.0.12 stopped needing it, so a later Emscripten could bring the crash back. The symptom is a worker throwing `Cannot set properties of undefined (setting '<addr>')` and a page that never finishes loading.
+
+The build scripts and the CI workflows still run the patch tool, which does nothing on 6.0.12:
 
 ```bash
-./misc/emsdk_patches/apply.sh --apply    # idempotent
-./misc/emsdk_patches/apply.sh --status   # what is applied
+./misc/emsdk_patches/apply.sh --status   # what this toolchain needs
+./misc/emsdk_patches/apply.sh --apply    # applies what is needed; idempotent
 ./misc/emsdk_patches/apply.sh --revert   # restore the original toolchain
 ```
 
-`emsdk install` overwrites the toolchain, so the patches must be applied again after every toolchain install. The build scripts and the CI workflows apply them automatically. Applying or reverting a patch makes the next build relink the templates.
+To bring the patch back, delete the `fixed_upstream_in` line from its entry in `misc/emsdk_patches/emsdk_patch.py`; the build scripts and CI then apply it again. `emsdk install` overwrites the toolchain, so a patch has to be applied again after every toolchain install, which they do too. Applying or reverting a patch makes the next build relink the templates. `misc/emsdk_patches/README.md` has the details.
+
+After changing the Emscripten version, run `./webgpu_tests/local_ci.sh`. Its WebRTC `threads_dlink` variant is the only test that boots an export with both threads and GDExtension support.
 
 ## AccessKit
 

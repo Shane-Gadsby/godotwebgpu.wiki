@@ -31,6 +31,7 @@
 - [Light Shafts](Engine-Additions-Light-Shafts)
 - [GTAO](Engine-Additions-GTAO)
 - [Micro Shadows](Engine-Additions-Micro-Shadows)
+- [Light Flicker and Specular Size](Engine-Additions-Light-Flicker-and-Specular-Size)
 - [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution)
 - [Camera](Engine-Additions-Camera)
   - [Lens](Engine-Additions-Camera-Lens)

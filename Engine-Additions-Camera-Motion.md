@@ -12,7 +12,7 @@ The blur's length is how far something moves on screen while the shutter is open
 
 | Setting | Exposure time | Example at 60 FPS |
 |---|---|---|
-| `motion_blur_shutter_angle` (both classes) | angle / 360 of each frame | 180 degrees (the cinema standard): half a frame's motion |
+| `exposure_shutter_angle` (both classes) | angle / 360 of each frame | 180 degrees (the cinema standard): half a frame's motion |
 | `CameraAttributesPhysical.exposure_shutter_speed`, used while `motion_blur_use_shutter_speed` is on (the default) | 1 / shutter speed seconds | 1/50 s: 1.2 frames' worth of motion; 1/2000 s: almost none |
 
 A shutter angle gives the same look at any frame rate. A shutter speed behaves like a real camera: the blur is speed times exposure time, whatever the frame rate, so 1/50 s blurs half as much (per frame) at 120 FPS as at 60. Camera motion (pans, dollies, shake) and moving objects both blur, each by its own speed, and the sky blurs with the camera's rotation. An object the camera follows stays sharp while the background streaks.
@@ -20,7 +20,7 @@ A shutter angle gives the same look at any frame rate. A shutter speed behaves l
 | Property | Default | Effect |
 |---|---|---|
 | `motion_blur_enabled` | `false` | Turns it on. Off, nothing is computed. |
-| `motion_blur_shutter_angle` | `180.0` | 1-360 degrees. Smaller angles give the crisp, staccato motion of action and sports footage. Hidden on Physical while it uses the shutter speed. |
+| `exposure_shutter_angle` | `180.0` | 1-360 degrees. Smaller angles give the crisp, staccato motion of action and sports footage. Hidden on Physical while it uses the shutter speed. |
 | `motion_blur_strength` | `1.0` | Multiplier on the blur length; `1.0` is what the exposure gives. |
 | `motion_blur_max_length` | `0.05` | The longest blur, as a fraction of the frame height. Very fast motion, cuts and teleports are clamped to it. Larger values cost more. |
 | `motion_blur_visible_in_editor` | `false` | Shows the blur in the editor too (see below). |
@@ -37,6 +37,21 @@ Quality is a project setting, **Rendering > Camera > Motion Blur > Motion Blur Q
 | `rolling_shutter_visible_in_editor` | `false` | Shows the skew in the editor too (see below). |
 
 The middle row shows the frame's moment, so the frame stays centered; rows above it are earlier and rows below it later. With motion blur on too, each row is blurred around its own moment.
+
+## Camera frame rate and shutter angle
+
+By default the shutter angle is a share of the rendered frame, so the exposure follows the game's frame rate. Give the camera a frame rate of its own and it follows the camera instead: 180 degrees at 24 fps is 1/48 s on any display.
+
+| Property | Default | Effect |
+|---|---|---|
+| `frame_rate` | `0.0` | The camera's frame rate in frames per second, for example `23.976`, `24`, `25`, `29.97`, `30`, `48`, `50`, `59.94`, `60` or `120`. `0` uses the render rate. It also caps the exposure time and the rolling shutter's readout at one camera frame. |
+| `frame_rate_hold` | `false` | With a `frame_rate`, the viewport shows a new image once per camera frame and holds it in between, as footage plays on a faster display: 24 fps on a 60 Hz screen judders. The game keeps running at its own rate, and motion blur stays speed times exposure time. Everything that viewport draws is held, 2D included, so draw a UI in another viewport. Not applied in the editor. |
+| `exposure_shutter_angle` | `180.0` | The share of each frame the shutter is open, in degrees. It sets the exposure time of motion blur and of [flickering lights](Engine-Additions-Light-Flicker-and-Specular-Size). |
+| `CameraAttributesPhysical.exposure_shutter_mode` | `SHUTTER_MODE_SPEED` | Which setting gives the exposure time. `SHUTTER_MODE_SPEED` uses `exposure_shutter_speed`. `SHUTTER_MODE_ANGLE` uses angle / 360 / `frame_rate` seconds (24 fps when `frame_rate` is `0`), which then sets the brightness under physical light units as well as the blur, and `exposure_shutter_speed` shows the speed that amounts to, read-only. |
+
+`motion_blur_shutter_angle` is deprecated. Scenes that use it still load, and it is no longer saved.
+
+The frame rate, the hold and the shutter modes work in Forward+, Mobile and Compatibility. They are tested natively on all three; web exports run the same engine code but have no test of their own.
 
 ## In the editor
 
@@ -57,7 +72,7 @@ $Camera3D.attributes = attributes
 # A film look at any frame rate instead:
 var film := CameraAttributesPractical.new()
 film.motion_blur_enabled = true
-film.motion_blur_shutter_angle = 180.0
+film.exposure_shutter_angle = 180.0
 ```
 
 ## Accuracy

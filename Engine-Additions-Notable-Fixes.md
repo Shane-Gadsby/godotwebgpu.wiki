@@ -4,6 +4,7 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 
 | Area | Fix |
 |---|---|
+| MultiMesh edited after `multimesh_set_buffer()` | Changing one instance of a `MultiMesh` whose data came from `multimesh_set_buffer()` lost its other instances, because the engine read them back from the GPU and a web readback has no data yet. The engine now keeps the last buffer, without copying it unless your array changes. |
 | `PrimitiveMesh.surface_get_arrays()` | Returned arrays with every vertex at the origin on WebGPU, because it read the mesh back from the GPU and web readbacks are asynchronous. The arrays are now generated on the CPU, on every platform. Affects `BoxMesh`, `SphereMesh`, `CapsuleMesh` and the other primitive meshes. |
 | `GradientTexture1D.get_image()`, `GradientTexture2D.get_image()` | Returned an empty image on WebGPU. The image is now generated from the gradient. |
 | `CompressedTexture2D.get_image()` | Returned an empty image on WebGPU. The image is now loaded from the imported file. |
@@ -26,6 +27,7 @@ User-visible bugs this fork fixes, outside the WebGPU renderer itself.
 
 | Area | Fix |
 |---|---|
+| MP3 length and seeking | `AudioStreamMP3.get_length()` counted the encoder delay and padding that playback skips, so a sound ended and looped early, by 49 ms in the file that showed it. Length and `seek()` now leave them out. |
 | Audio at exit | Sounds still playing or fading out when the game quit leaked their playback and stream ("ObjectDB instances were leaked at exit"). |
 | Audio stream setters | Several `AudioStreamWAV`, `AudioStreamOggVorbis` and `AudioStreamMP3` setters did not emit `changed`. |
 | Headless export | `--headless --export-release` could crash while the editor shut down after the export. |

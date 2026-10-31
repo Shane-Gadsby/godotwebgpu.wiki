@@ -29,6 +29,7 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 - [Light Shafts](Engine-Additions-Light-Shafts): screen-space "god rays" from a `DirectionalLight3D` sun, set on `Environment`, every renderer.
 - [GTAO](Engine-Additions-GTAO): Ground Truth Ambient Occlusion as a second SSAO method, closer to ray traced occlusion than ASSAO (Forward+ and the web).
 - [Micro Shadows](Engine-Additions-Micro-Shadows): directional lights shadowed by the detail in each material's AO and normal maps (`Environment`), every renderer.
+- [Light Flicker and Specular Size](Engine-Additions-Light-Flicker-and-Specular-Size): lamps that pulse on AC mains as a camera sees them, with rolling-shutter bands, and a highlight the size of the light on omni and spot lights.
 - [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution): holds a frame rate by lowering and raising the 3D render scale, measured by GPU time (native and WebGPU) or frame time, and leaves it alone when the CPU is the limit.
 - [Camera White Balance](Engine-Additions-White-Balance): a color temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 

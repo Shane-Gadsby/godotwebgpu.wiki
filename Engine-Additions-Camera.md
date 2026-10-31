@@ -55,6 +55,8 @@ When a feature is not supported, the image is simply unchanged, with no error. F
 
 Compatibility has no glare because it tonemaps inside its scene shader: its post-processing only ever sees light clipped near white, without the bright highlights glare is made from. Several effects (lens effects, grain, LUT) make Compatibility run its post-processing pass, which costs a full-screen pass.
 
+A camera that uses none of these pays nothing for them: passes that are off do not run, and the camera effects are compiled out of the tonemap pass.
+
 ## Physical or Practical
 
 Both classes have every `CameraAttributes` feature. The difference is where the numbers come from:
