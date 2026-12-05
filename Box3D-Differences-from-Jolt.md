@@ -1,4 +1,4 @@
-Behavior differences you may notice when moving a project from Jolt Physics or GodotPhysics3D to Box3D, and why they exist.
+Behaviour differences you may notice when moving a project from Jolt Physics or GodotPhysics3D to Box3D, and why they exist.
 
 Box3D implements the same `PhysicsServer3D` interface, so scenes and scripts run unchanged. The differences below come from what Box3D itself provides. For the complete per-feature list, see [Box3D Feature Support](Box3D-Feature-Support).
 
@@ -26,7 +26,7 @@ A concave, height map or world boundary shape also cannot be used as the query s
 
 Box3D resolves contacts with a soft-step solver tuned by `simulation/contact_hertz`, `contact_damping_ratio` and `contact_speed`, and lets bodies rest almost exactly in contact. Jolt keeps a small penetration and a collision margin. A sphere of radius 0.5 dropped onto a `WorldBoundaryShape3D` at y = 0 rests at:
 
-| Engine | Resting height of the sphere center |
+| Engine | Resting height of the sphere centre |
 |---|---|
 | Box3D | 0.4999 |
 | GodotPhysics3D | 0.4900 |
@@ -69,7 +69,7 @@ Box3D has its own settings under `physics/box3d_physics_3d/`. Jolt's settings un
 
 ## Structural reasons
 
-These are internal, but explain some of the behavior above:
+These are internal, but explain some of the behaviour above:
 
 - **Shapes belong to one body.** A Box3D shape is created on a single body with its local transform baked into its geometry. The module therefore builds a separate Box3D shape for every (body, Godot shape) pair. Changing a shape's transform or a body's scale rebuilds all of that body's Box3D shapes, deferred until the next physics step or space query. Changing a shape resource's data rebuilds every body using it right away.
 - **Layer and mask filtering is done in a callback.** Box3D's own filter is symmetric (both sides must accept each other), while Godot's is one-directional (either side may accept). Every shape passes Box3D's filter and a custom filter callback applies Godot's rules, including area monitoring and collision exceptions. The result is the same as in Jolt and GodotPhysics3D.

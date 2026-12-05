@@ -12,7 +12,7 @@ In the inspector, under **Autofocus**:
 |---|---|---|
 | `autofocus_mode` | Manual | `AUTOFOCUS_MODE_MANUAL` (off), `AUTOFOCUS_MODE_SINGLE` (AF-S: focuses each time you call `autofocus_trigger()`, then holds) or `AUTOFOCUS_MODE_CONTINUOUS` (AF-C: keeps the subject in focus every frame). |
 | `autofocus_target` | empty | A `Node3D` to track. Its distance along the camera's view axis is the focus distance. Takes priority over the points. |
-| `autofocus_points` | `(0.5, 0.5)` | When there is no target: screen points (0 to 1, Y down, `(0.5, 0.5)` is the center) where the camera measures distance with a physics ray. With several points, the nearest hit wins, like zone autofocus. |
+| `autofocus_points` | `(0.5, 0.5)` | When there is no target: screen points (0 to 1, Y down, `(0.5, 0.5)` is the centre) where the camera measures distance with a physics ray. With several points, the nearest hit wins, like zone autofocus. |
 | `autofocus_collision_mask` | `1` | The physics layers the rays see. Use it to keep glass, triggers or the player's own body from taking focus. |
 | `autofocus_time_constant` | `0.1` | How fast focus moves, in seconds: the remaining error drops to 37% each time constant, 95% after three, at any frame rate. Focus moves evenly in diopters (1 / distance), so 1 m to 2 m takes as long as 2 m to infinity. |
 | `autofocus_hunting` | `0.0` | `0.0` approaches smoothly (phase-detect style). Above 0, the lens overshoots by that fraction and settles back, the "hunting" of contrast-detect autofocus. |
@@ -56,9 +56,9 @@ The node's own transform does not change, so gameplay code, parenting and physic
 | `shake_enabled` | `false` | Turns it on. |
 | `shake_preset` | Custom | Fills in every setting below for a typical way of holding or mounting a camera (see Presets). |
 | `shake_rotation_amplitude` | `Vector3(0.3, 0.3, 0.15)` | Pitch, yaw and roll, in degrees RMS. |
-| `shake_rotation_frequency` | `Vector3(2, 2, 1.5)` | Center frequency per axis, in Hz. Each axis is noise spread from half to twice its frequency. |
+| `shake_rotation_frequency` | `Vector3(2, 2, 1.5)` | Centre frequency per axis, in Hz. Each axis is noise spread from half to twice its frequency. |
 | `shake_position_amplitude` | `Vector3(0.002, 0.002, 0.001)` | Along the camera's local X, Y and Z, in meters RMS. |
-| `shake_position_frequency` | `Vector3(1.5, 1.5, 1.5)` | Center frequency per local axis, in Hz. |
+| `shake_position_frequency` | `Vector3(1.5, 1.5, 1.5)` | Centre frequency per local axis, in Hz. |
 | `shake_breathing_amplitude` | `0.15` | Slow pitch sway from breathing, in degrees RMS. |
 | `shake_breathing_frequency` | `0.25` | Breathing rate in Hz (0.25 Hz = 15 breaths a minute). |
 | `shake_stabilization` | `0.0` | Image stabilization, `0.0` to `1.0`: removes that fraction of the shake above about 0.5 Hz, and less of the slower sway, like optical or in-body stabilization. |
@@ -86,7 +86,7 @@ Rotation is pitch / yaw / roll in degrees RMS, position right / up / back in met
 | Tripod in Wind | 0.03, 0.03, 0.01 @ 10 | 0.0002, 0.0002, 0.0001 @ 10 | none | 0 | No operator; a tripod vibrating at its resonance in a light breeze. Shows mostly on long lenses |
 | Vehicle Mount | 0.3, 0.1, 0.3 @ 1.2, 8, 1 | 0.003, 0.01, 0.003 @ 1, 1.2, 1.2 | none | 0 | A camera hard-mounted on a car: body bounce, pitch and roll at the suspension's ride frequency, a yaw buzz from the wheels |
 
-Each preset's recorded shake over two minutes matches its table values: RMS within 5% (breathing within 12%) and band centers within 10% on every axis.
+Each preset's recorded shake over two minutes matches its table values: RMS within 5% (breathing within 12%) and band centres within 10% on every axis.
 
 ```gdscript
 $Camera3D.shake_enabled = true

@@ -25,7 +25,7 @@ In web exports Box3D always runs a single worker, whatever `worker_threads` says
 
 When the template is built with WebAssembly SIMD (`wasm_simd=yes`, the default), Box3D is compiled with `-msimd128 -msse2`, which maps its SSE2 code path to WebAssembly SIMD. With `wasm_simd=no` it is compiled with `BOX3D_DISABLE_SIMD`.
 
-**Status:** the module compiles for `wasm32` and is linked into the web export templates. No automated test in this repository runs a 3D physics scene in a browser yet, so web behavior is unverified beyond the build.
+**Status:** the module compiles for `wasm32` and is linked into the web export templates. No automated test in this repository runs a 3D physics scene in a browser yet, so web behaviour is unverified beyond the build.
 
 ## See also
 

@@ -19,11 +19,11 @@ What gets inserted depends on the type of the slot (the array's element type, th
 | `NodePath` | Not accepted | The path relative to the edited node, if the node type is allowed |
 | Untyped (`Variant`) | The loaded resource | A `NodePath` relative to the edited node |
 
-File hints' extension filters are honored: a file that does not match the filter is not accepted. The relative `NodePath` is computed from the node the inspector is editing, or from the edited scene's root.
+File hints' extension filters are honoured: a file that does not match the filter is not accepted. The relative `NodePath` is computed from the node the inspector is editing, or from the edited scene's root.
 
 ## Where you can drop
 
-| UI | Behavior |
+| UI | Behaviour |
 |---|---|
 | Array properties (`EditorPropertyArray`) | Every array type in the table above, including untyped arrays, `Array[String]` and `PackedStringArray`. Drop on the header, the **Add** button, or the expanded list. |
 | Dictionary properties | Each item becomes an entry. When the keys are untyped, `String`, `StringName` or `int` and the values accept the items, the items become values: keyed by the item's name (made unique as "Name 2", "Name 3", ...) or, for `int` keys, by the next free integer. When the values hold plain data (not objects, node paths or untyped values), the items become keys with default values instead. |

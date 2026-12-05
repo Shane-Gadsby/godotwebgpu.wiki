@@ -18,20 +18,20 @@ Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDSc
 ## Web runtime
 
 - [Threaded Rendering on the Web](Engine-Additions-Threaded-Rendering-on-the-Web): thread-enabled exports render on a dedicated thread that owns the canvas and the WebGPU device.
-- [Web Platform Behavior](Engine-Additions-Web-Platform): a warning channel in the browser console, Screen Wake Lock, orientation lock, canvas scaling, a loading bar that covers engine startup.
+- [Web Platform Behaviour](Engine-Additions-Web-Platform): a warning channel in the browser console, Screen Wake Lock, orientation lock, canvas scaling, a loading bar that covers engine startup.
 - [Web Audio](Engine-Additions-Web-Audio): Sample playback (the web default) brought in line with `AudioServer`, and warnings for what it cannot do.
 
 ## Rendering
 
 - [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, the Panini projection, motion blur and rolling shutter, metering modes, auto white balance and local exposure, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
 - [Custom Tonemapper](Engine-Additions-Custom-Tonemapper): a tone curve shaped by slope, toe, shoulder, black clip and white clip on `Environment`, with Unreal Engine's Film parameters and defaults, every renderer.
-- [Color Grading](Engine-Additions-Color-Grading): lift, gamma and gain, shadows/midtones/highlights, a channel mixer, split toning, color filter, hue shift, vibrance and curves on `Environment`, every renderer.
+- [Color Grading](Engine-Additions-Color-Grading): lift, gamma and gain, shadows/midtones/highlights, a channel mixer, split toning, colour filter, hue shift, vibrance and curves on `Environment`, every renderer.
 - [Light Shafts](Engine-Additions-Light-Shafts): screen-space "god rays" from a `DirectionalLight3D` sun, set on `Environment`, every renderer.
 - [GTAO](Engine-Additions-GTAO): Ground Truth Ambient Occlusion as a second SSAO method, closer to ray traced occlusion than ASSAO (Forward+ and the web).
 - [Micro Shadows](Engine-Additions-Micro-Shadows): directional lights shadowed by the detail in each material's AO and normal maps (`Environment`), every renderer.
 - [Light Flicker and Specular Size](Engine-Additions-Light-Flicker-and-Specular-Size): lamps that pulse on AC mains as a camera sees them, with rolling-shutter bands, and a highlight the size of the light on omni and spot lights.
 - [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution): holds a frame rate by lowering and raising the 3D render scale, measured by GPU time (native and WebGPU) or frame time, and leaves it alone when the CPU is the limit.
-- [Camera White Balance](Engine-Additions-White-Balance): a color temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
+- [Camera White Balance](Engine-Additions-White-Balance): a colour temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 
 ## Importers
 

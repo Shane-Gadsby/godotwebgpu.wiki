@@ -1,6 +1,6 @@
 How the Box3D physics module is put together, for contributors changing it.
 
-The module lives in `modules/box3d_physics/` and the vendored engine in `thirdparty/box3d/`. The module follows the layout of `modules/jolt_physics/`, and the Jolt module is the first place to look when deciding how a Godot behavior should be reproduced. Compare any behavior change against Jolt and GodotPhysics3D with a scratch project rather than trusting one engine.
+The module lives in `modules/box3d_physics/` and the vendored engine in `thirdparty/box3d/`. The module follows the layout of `modules/jolt_physics/`, and the Jolt module is the first place to look when deciding how a Godot behaviour should be reproduced. Compare any behaviour change against Jolt and GodotPhysics3D with a scratch project rather than trusting one engine.
 
 ## Layout
 
@@ -96,7 +96,7 @@ There is no automated test tier for the module. Changes are validated with headl
    bin/godot.linuxbsd.editor.x86_64 --headless --path <project> -s test.gd
    ```
 
-Results should match within the differences described in [Box3D Differences from Jolt](Box3D-Differences-from-Jolt). Areas worth covering for any non-trivial change: rigid, kinematic and static bodies, every shape type, area monitoring and overrides, contact reporting, `CharacterBody3D` on floors, slopes and moving platforms, the space queries, joints with limits and motors, CCD, custom integrators, axis locks, `run_on_separate_thread`, and a randomized create/destroy/modify stress test. Build `precision=double` as well when touching type conversions in `misc/box3d_common.h`.
+Results should match within the differences described in [Box3D Differences from Jolt](Box3D-Differences-from-Jolt). Areas worth covering for any non-trivial change: rigid, kinematic and static bodies, every shape type, area monitoring and overrides, contact reporting, `CharacterBody3D` on floors, slopes and moving platforms, the space queries, joints with limits and motors, CCD, custom integrators, axis locks, `run_on_separate_thread`, and a randomised create/destroy/modify stress test. Build `precision=double` as well when touching type conversions in `misc/box3d_common.h`.
 
 ## See also
 

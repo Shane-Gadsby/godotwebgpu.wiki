@@ -65,7 +65,7 @@ A shader stage that could not be converted is reported as a warning naming the s
 Two caches used to grow without limit and are now pruned automatically:
 
 - **Export caches.** At the start of every export, `.godot/exported/<hash>` folders that have not been used for 7 days are removed. Each editor build writes its own folder, so these accumulated with every update.
-- **Shader caches.** When the shader cache is initialized, shader group folders from other engine builds are removed. This applies to the editor's `.godot/shader_cache` and to an exported game's `user://shader_cache`, which on the web is stored in the browser's IndexedDB. Switching back and forth between two engine builds on the same project therefore recompiles shaders on each switch.
+- **Shader caches.** When the shader cache is initialised, shader group folders from other engine builds are removed. This applies to the editor's `.godot/shader_cache` and to an exported game's `user://shader_cache`, which on the web is stored in the browser's IndexedDB. Switching back and forth between two engine builds on the same project therefore recompiles shaders on each switch.
 
 ## See also
 

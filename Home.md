@@ -8,7 +8,7 @@ These pages cover what the fork adds to Godot. Everything else works as describe
 | --- | --- |
 | [Braced GDScript](Braced-GDScript) | GDScript with `{ }` blocks in `.gdb` files: syntax, formatting and conversion, editor plugins, exporting |
 | [Box3D Physics](Box3D-Physics) | The default 3D physics engine: project settings, supported features, differences from Jolt, web and threading |
-| [Engine Additions](Engine-Additions) | Exporting with WebGPU and how it differs from native, editor default folders, drag and drop onto lists, script editor input, web export options (including a Start button screen and fullscreen from the embedding page), shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure and local exposure, grain and LUTs, monitoring, autofocus and shake, the Panini projection), white balance, a custom tonemapper, color grading, light shafts, GTAO, micro shadows, dynamic 3D resolution, the MetaHuman importer, building |
+| [Engine Additions](Engine-Additions) | Exporting with WebGPU and how it differs from native, editor default folders, drag and drop onto lists, script editor input, web export options (including a Start button screen and fullscreen from the embedding page), shader baking, threaded rendering on the web, web audio, camera features (lens, glare, motion blur, exposure and local exposure, grain and LUTs, monitoring, autofocus and shake, the Panini projection), white balance, a custom tonemapper, colour grading, light shafts, GTAO, micro shadows, dynamic 3D resolution, the MetaHuman importer, building |
 
 ## The WebGPU renderer
 
@@ -16,7 +16,7 @@ The renderer's technical documentation lives in the repository, next to the code
 
 - [Architecture and design](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/ARCHITECTURE_AND_DESIGN.md)
 - [Technical reference](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/TECHNICAL_REFERENCE.md)
-- [Performance and optimization](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/PERFORMANCE_AND_OPTIMIZATION.md)
+- [Performance and optimisation](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/PERFORMANCE_AND_OPTIMIZATION.md)
 - [Correctness and compatibility](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/CORRECTNESS_AND_COMPATIBILITY.md)
 - [FAQ](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_site/FAQ.md)
 - [Test tiers](https://github.com/Shane-Gadsby/godotwebgpu/blob/main/webgpu_tests/README.md)

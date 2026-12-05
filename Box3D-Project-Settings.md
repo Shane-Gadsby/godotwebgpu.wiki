@@ -55,7 +55,7 @@ The settings are read at startup and again whenever project settings change, but
 
 ## Settings from other engines
 
-`physics/3d/run_on_separate_thread` is honored by Box3D (the class reference for that setting says it only affects GodotPhysics3D, which is out of date). The Jolt settings under `physics/jolt_physics_3d/` have no effect on Box3D, even where a Box3D setting has the same name. The values are not copied when a project switches engine.
+`physics/3d/run_on_separate_thread` is honoured by Box3D (the class reference for that setting says it only affects GodotPhysics3D, which is out of date). The Jolt settings under `physics/jolt_physics_3d/` have no effect on Box3D, even where a Box3D setting has the same name. The values are not copied when a project switches engine.
 
 The space parameters that `PhysicsServer3D.space_set_param()` accepts (contact recycle radius, max separation, allowed penetration, default bias, sleep thresholds, sleep time, solver iterations) have no per-space equivalent in Box3D. Setting one to a non-default value prints an unsupported-feature warning; use the settings on this page instead.
 

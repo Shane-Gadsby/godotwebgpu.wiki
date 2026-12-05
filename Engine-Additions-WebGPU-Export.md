@@ -41,11 +41,11 @@ The page asks the browser for its high-performance GPU and requests as many samp
 | HDR output | The canvas is 8-bit sRGB. |
 | XR, variable rate shading | Not available. |
 | Lost GPU device | The page must be reloaded. |
-| Sampler border color | Not supported. A texture with repeat disabled clamps to its edge. |
+| Sampler border colour | Not supported. A texture with repeat disabled clamps to its edge. |
 | Alpha to one | Ignored. |
 | Stencil | Front and back faces share the front face's compare and write masks, with a one-time warning. |
 | Textures per shader stage | A shader that indexes more texture array elements than the stage's limit (48 sampled textures on most GPUs) sees element 0 for the rest, with a one-time warning naming the shader. |
-| 16-bit normalized textures | `R16`, `RG16` and `RGBA16` unorm and snorm formats are not supported; the engine uses its usual fallbacks. |
+| 16-bit normalised textures | `R16`, `RG16` and `RGBA16` unorm and snorm formats are not supported; the engine uses its usual fallbacks. |
 | Audio | Sounds use **Sample** playback by default, as in upstream web exports. See [Web Audio](Engine-Additions-Web-Audio). |
 
 The fork's Forward+ test matrix renders each feature on WebGPU and on native Vulkan from the same scene and compares the frames; the [README](https://github.com/Shane-Gadsby/godotwebgpu#rendering-features) lists the features and the results.
@@ -67,5 +67,5 @@ The first, empty result is expected and is reported only with `--verbose`. Proje
 
 - [Web Export Options](Engine-Additions-Web-Export-Options)
 - [Shader Baking for the Web](Engine-Additions-Shader-Baking)
-- [Web Platform Behavior](Engine-Additions-Web-Platform)
+- [Web Platform Behaviour](Engine-Additions-Web-Platform)
 - [Engine Additions](Engine-Additions)

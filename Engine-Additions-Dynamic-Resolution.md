@@ -63,7 +63,7 @@ every frame.
 
 With `scaling_3d_dynamic_remember` on, the scale is saved when the viewport becomes `STABLE` and the next run starts
 from it. It goes in `user://scaling_3d_dynamic.cfg`, keyed by renderer, GPU, viewport path and window mode. Windowed
-(also maximized), fullscreen and exclusive fullscreen each keep their own scale, because they are different pixel
+(also maximised), fullscreen and exclusive fullscreen each keep their own scale, because they are different pixel
 counts and often different refresh rates. The mode is that of the window on the display that shows the viewport: for
 a SubViewport, even one inside an embedded Window, it is the game's real window. When the mode changes while the game
 runs, the scale saved for the new mode is put back.

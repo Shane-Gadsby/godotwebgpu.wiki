@@ -36,7 +36,7 @@ Quality is a project setting, **Rendering > Camera > Motion Blur > Motion Blur Q
 | `rolling_shutter_readout_time` | `20.0` | Milliseconds from the top row to the bottom row. Stills and video cameras with CMOS sensors take 5-30 ms (phones at the slow end, cinema sensors with fast readout at the short end); a global shutter is `0`. |
 | `rolling_shutter_visible_in_editor` | `false` | Shows the skew in the editor too (see below). |
 
-The middle row shows the frame's moment, so the frame stays centered; rows above it are earlier and rows below it later. With motion blur on too, each row is blurred around its own moment.
+The middle row shows the frame's moment, so the frame stays centred; rows above it are earlier and rows below it later. With motion blur on too, each row is blurred around its own moment.
 
 ## Camera frame rate and shutter angle
 

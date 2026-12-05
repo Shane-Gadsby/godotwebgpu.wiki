@@ -401,11 +401,11 @@ left out:
 | Spelling | Reason |
 | --- | --- |
 | `let`, `function`, `this` | Second names for `var`, `func` and `self`. `let` and `this` are valid identifiers in `.gd` files, so converting would have to rename them. |
-| `?.`, `??` | New semantics that the analyzer and VM do not have. Rewriting them would evaluate the left side twice. |
+| `?.`, `??` | New semantics that the analyser and VM do not have. Rewriting them would evaluate the left side twice. |
 | `===`, `!==` | GDScript has no loose equality for them to differ from. |
 | `++`, `--` | They would need invented statement or expression semantics. Use `+= 1`. |
 | `for (init; cond; step)` | No matching construct. Rewriting it as `while` changes how `continue` behaves. |
-| `switch` / `case` | `match` does not fall through; the same keywords with different behavior would mislead. |
+| `switch` / `case` | `match` does not fall through; the same keywords with different behaviour would mislead. |
 | Template strings `` `${x}` `` | The tokenizer would have to produce nested expressions. |
 | Braces around a whole file | The file is the class; there is no header for them to follow. |
 | `{` on the line after a header | Ambiguous with a dictionary at the start of a line. |

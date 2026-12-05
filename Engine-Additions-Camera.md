@@ -7,10 +7,10 @@ Every feature is **off by default**. A project that does not turn one on renders
 - [Lens](Engine-Additions-Camera-Lens): sensor formats, vignetting, distortion, chromatic aberration, anamorphic lenses, ND filters and T-stops, diffraction, focus breathing, the Panini projection.
 - [Bokeh and Glare](Engine-Additions-Camera-Bokeh-and-Glare): depth of field at the size a real lens makes, aperture blades, cat's eye bokeh, tilt-shift, starburst, halation, and the Environment's lens flare, veiling glare and diffusion filter.
 - [Motion Blur and Rolling Shutter](Engine-Additions-Camera-Motion): blur from the shutter angle or shutter speed, and a CMOS sensor's row-by-row readout.
-- [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (center-weighted, spot, highlight-weighted), auto white balance and local exposure.
-- [White Balance](Engine-Additions-White-Balance): the manual color temperature and tint, and lights (`Light3D.light_temperature_enabled`) and colors (`Color.from_temperature()`) that match it.
+- [Exposure Automation](Engine-Additions-Camera-Exposure): auto exposure metering modes (centre-weighted, spot, highlight-weighted), auto white balance and local exposure.
+- [White Balance](Engine-Additions-White-Balance): the manual colour temperature and tint, and lights (`Light3D.light_temperature_enabled`) and colours (`Color.from_temperature()`) that match it.
 - [Film Grain and LUTs](Engine-Additions-Camera-Film-Grain-and-LUTs): film grain and digital sensor noise driven by the ISO, and camera LUTs with display or camera-log input and a `.cube` importer.
-- [Finishing and Monitoring](Engine-Additions-Camera-Finishing-and-Monitoring): in-camera noise reduction and sharpening, then zebras, focus peaking, false color and a histogram that scripts can read.
+- [Finishing and Monitoring](Engine-Additions-Camera-Finishing-and-Monitoring): in-camera noise reduction and sharpening, then zebras, focus peaking, false colour and a histogram that scripts can read.
 - [Autofocus and Handheld Shake](Engine-Additions-Camera3D-Autofocus-and-Shake): `Camera3D` autofocus modes, handheld shake with presets, and image stabilization.
 
 ## Where to set things
@@ -42,7 +42,7 @@ A `CameraAttributes` resource on a `Camera3D` (its **Attributes** property) appl
 | Film grain and sensor noise | `CameraAttributes` | yes | yes | yes | yes |
 | Camera LUT | `CameraAttributes` | yes | yes⁴ | yes | yes |
 | Noise reduction, sharpening | `CameraAttributes` | yes | yes | yes | yes |
-| Zebras, focus peaking, false color | `Camera3D` | yes | yes | yes | yes |
+| Zebras, focus peaking, false colour | `Camera3D` | yes | yes | yes | yes |
 | Histogram, and reading it from a script | `Camera3D` | yes | yes | no | yes |
 | Autofocus, handheld shake | `Camera3D` | yes | yes | yes | yes |
 
@@ -72,11 +72,11 @@ A camera image is built in this order, and the effects apply in the same order h
 
 1. **Optics**, on the light before it reaches the sensor: depth of field with the aperture shape, cat's eye and tilt-shift; motion blur and rolling shutter; then the Panini projection, distortion, chromatic aberration and diffraction; starburst, halation, lens flare, veiling glare and the diffusion filter; vignetting.
 2. **Sensor**: auto exposure metering, then local exposure, then white balance (manual and auto), then grain or sensor noise. All of this happens in linear scene light, before the tone curve. Local exposure is the one effect applied out of this order: right after the exposure, before the glare effects of step 1, so the light they add keeps its own brightness.
-3. **Tone curve and LUT**: the Environment's tonemapper (a fixed curve, or the [Custom Tonemapper](Engine-Additions-Custom-Tonemapper)), then the camera's LUT (a camera-log LUT replaces the tonemapper instead), then the Environment's adjustments and its own color correction LUT.
+3. **Tone curve and LUT**: the Environment's tonemapper (a fixed curve, or the [Custom Tonemapper](Engine-Additions-Custom-Tonemapper)), then the camera's LUT (a camera-log LUT replaces the tonemapper instead), then the Environment's adjustments and its own colour correction LUT.
 4. **In-camera finishing**: noise reduction, then sharpening, on the display image, at output resolution.
-5. **Monitoring overlays**: zebras, focus peaking, false color and the histogram, measured on the finished image and drawn last, under the 2D UI.
+5. **Monitoring overlays**: zebras, focus peaking, false colour and the histogram, measured on the finished image and drawn last, under the 2D UI.
 
-So noise reduction sees and smooths the grain, a LUT colors the grain as film stock colors its own, and zebras measure exactly what the viewer sees.
+So noise reduction sees and smooths the grain, a LUT colours the grain as film stock colours its own, and zebras measure exactly what the viewer sees.
 
 ## Example: a documentary camera
 

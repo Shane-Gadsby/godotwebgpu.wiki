@@ -27,5 +27,5 @@ Thread-enabled exports need the page to be served with the cross-origin isolatio
 ## See also
 
 - [Web Export Options](Engine-Additions-Web-Export-Options)
-- [Web Platform Behavior](Engine-Additions-Web-Platform)
+- [Web Platform Behaviour](Engine-Additions-Web-Platform)
 - [Engine Additions](Engine-Additions)

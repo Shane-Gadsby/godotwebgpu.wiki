@@ -6,7 +6,7 @@ Which Godot 3D physics features Box3D supports, and how each one is mapped onto 
 
 | Feature | Status | Notes |
 |---|---|---|
-| `RigidBody3D` | Supported | Mass, inertia, center of mass, gravity scale, friction, bounce, sleeping, axis locks, `lock_rotation`, freeze modes. |
+| `RigidBody3D` | Supported | Mass, inertia, centre of mass, gravity scale, friction, bounce, sleeping, axis locks, `lock_rotation`, freeze modes. |
 | `StaticBody3D` | Supported | Constant linear velocity works (conveyor belts). Constant angular velocity is not supported, see below. |
 | `AnimatableBody3D` and kinematic bodies | Supported | Moved to the target transform with Box3D's kinematic target, so they push rigid bodies with the right velocity. |
 | `CharacterBody3D` | Supported | Uses `body_test_motion`, which the module implements itself. Floor detection, slopes and moving platforms are covered by the validation scenes. |
@@ -100,7 +100,7 @@ Each loss prints a warning (*6DOF motors and springs*, *6DOF angular limits*, *6
 | `physics/3d/run_on_separate_thread` | Supported | |
 | Multiple spaces (`World3D`, `SubViewport` with `own_world_3d`) | Supported | Box3D allows at most 128 worlds at a time, so at most 128 spaces. |
 | `space_set_param()` | Not supported | No per-space equivalent; values other than the defaults print a warning. Use [Box3D Project Settings](Box3D-Project-Settings). |
-| Debug contacts (**Debug > Visible Collision Shapes** contact points) | Not supported | Collision shapes are still drawn; contact points are not. Warning: *Debug contact visualization*. |
+| Debug contacts (**Debug > Visible Collision Shapes** contact points) | Not supported | Collision shapes are still drawn; contact points are not. Warning: *Debug contact visualisation*. |
 | `precision=double` builds | Supported | |
 
 ## Unsupported-feature warnings

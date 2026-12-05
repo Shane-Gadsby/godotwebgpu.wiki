@@ -4,23 +4,23 @@ Part of [Camera](Engine-Additions-Camera).
 
 ## Film grain and sensor noise
 
-Grain is modeled on real film stocks and sensors at the ISO you set, and it looks equally grainy at any resolution: a lower resolution shows weaker, coarser noise per pixel, as a smaller print of the same negative does. A new pattern is drawn every frame.
+Grain is modelled on real film stocks and sensors at the ISO you set, and it looks equally grainy at any resolution: a lower resolution shows weaker, coarser noise per pixel, as a smaller print of the same negative does. A new pattern is drawn every frame.
 
 | Property | Default | Effect |
 |---|---|---|
 | `grain_enabled` | `false` | Turns grain on. |
 | `grain_type` | Film | `GRAIN_TYPE_FILM`, `GRAIN_TYPE_FILM_MONOCHROME` or `GRAIN_TYPE_DIGITAL` (see below). |
 | `exposure_sensitivity` | `100.0` | The ISO: film speed or sensor gain. Higher values give coarser, stronger grain or noise. |
-| `grain_intensity` | `1.0` | Multiplier on the amplitude. `1.0` is the modeled amount at that ISO; `0.0` disables grain. |
+| `grain_intensity` | `1.0` | Multiplier on the amplitude. `1.0` is the modelled amount at that ISO; `0.0` disables grain. |
 | `grain_size` | `1.0` | Multiplier on the grain size (for Digital, the noise's structure). Larger grain keeps its contrast, so it is also more visible. |
 
 `exposure_sensitivity` also sets the exposure when **Physical Light Units** are on. Without them it only drives the grain, and the inspector shows it while grain is enabled. So without physical light units you can raise the ISO for grain without changing the brightness.
 
 ### Grain types
 
-- **Film** (default, the most realistic for a filmic look): color negative film. Its granularity follows Kodak's published figures across film speeds (about 8 at ISO 100, 11 at ISO 400, 18 at ISO 3200), and it grows with the negative's density, so grain is strongest in the midtones and fades in deep shadows and, once tonemapped, in the highlights. Each dye layer grains partly on its own, giving the grain a little color.
-- **Film Monochrome:** the same model for black-and-white film, with no color in the grain.
-- **Digital:** sensor noise from a full-frame sensor: photon shot noise plus read noise, which dominates the shadows, per color channel. As on a real camera it is invisible at low ISO and shows from about ISO 1600. With auto exposure on, auto exposure acts as sensor gain (auto ISO): a dark scene brightened by auto exposure gets noisier.
+- **Film** (default, the most realistic for a filmic look): colour negative film. Its granularity follows Kodak's published figures across film speeds (about 8 at ISO 100, 11 at ISO 400, 18 at ISO 3200), and it grows with the negative's density, so grain is strongest in the midtones and fades in deep shadows and, once tonemapped, in the highlights. Each dye layer grains partly on its own, giving the grain a little colour.
+- **Film Monochrome:** the same model for black-and-white film, with no colour in the grain.
+- **Digital:** sensor noise from a full-frame sensor: photon shot noise plus read noise, which dominates the shadows, per colour channel. As on a real camera it is invisible at low ISO and shows from about ISO 1600. With auto exposure on, auto exposure acts as sensor gain (auto ISO): a dark scene brightened by auto exposure gets noisier.
 
 With `CameraAttributesPhysical` the grain size follows the sensor (`sensor_format`): a smaller sensor shows coarser grain relative to the frame, as smaller film formats do. `CameraAttributesPractical` assumes a 36x24 mm frame.
 
@@ -47,7 +47,7 @@ $Camera3D.attributes = attributes
 
 ## Camera LUTs
 
-A LUT (look-up table) maps every color to another, the way cameras apply a LUT to their monitoring or recorded image and grading tools apply a "look".
+A LUT (look-up table) maps every colour to another, the way cameras apply a LUT to their monitoring or recorded image and grading tools apply a "look".
 
 | Property | Default | Effect |
 |---|---|---|
@@ -59,7 +59,7 @@ A LUT (look-up table) maps every color to another, the way cameras apply a LUT t
 ### Display or camera log input
 
 - **Display** (`LUT_INPUT_DISPLAY`): for creative or "look" LUTs made for Rec.709/sRGB images. The LUT takes the tonemapped image and returns the final one, so the Environment's tonemapper still shapes the highlights first.
-- **Camera log** (`LUT_INPUT_ARRI_LOGC3`, `LUT_INPUT_SONY_SLOG3`, `LUT_INPUT_PANASONIC_VLOG`, `LUT_INPUT_CANON_LOG3`, `LUT_INPUT_RED_LOG3G10`, `LUT_INPUT_ACESCCT`): for LUTs made for a camera's log footage, such as a manufacturer's "log to Rec.709" LUT or a film emulation built for log. The scene is converted to that camera's gamut and log curve, and the LUT turns it into the displayed image: it **replaces** the tonemapper, and `Environment.tonemap_mode` is not used. Set the exposure so middle gray lands where the camera expects it, as you would on set.
+- **Camera log** (`LUT_INPUT_ARRI_LOGC3`, `LUT_INPUT_SONY_SLOG3`, `LUT_INPUT_PANASONIC_VLOG`, `LUT_INPUT_CANON_LOG3`, `LUT_INPUT_RED_LOG3G10`, `LUT_INPUT_ACESCCT`): for LUTs made for a camera's log footage, such as a manufacturer's "log to Rec.709" LUT or a film emulation built for log. The scene is converted to that camera's gamut and log curve, and the LUT turns it into the displayed image: it **replaces** the tonemapper, and `Environment.tonemap_mode` is not used. Set the exposure so middle grey lands where the camera expects it, as you would on set.
 
 | Input | Encoding |
 |---|---|

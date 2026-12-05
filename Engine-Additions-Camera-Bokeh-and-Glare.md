@@ -1,4 +1,4 @@
-A lens does more to light than focus it. Its aperture gives out-of-focus highlights a shape, its barrel clips them toward the frame's edges, a tilted lens tilts the plane of focus, its blades diffract bright points into starbursts, and stray light inside the lens and the film makes flare, veiling glare and halation. Each of these is modeled from the camera's physical settings where possible, with a strength slider on top.
+A lens does more to light than focus it. Its aperture gives out-of-focus highlights a shape, its barrel clips them towards the frame's edges, a tilted lens tilts the plane of focus, its blades diffract bright points into starbursts, and stray light inside the lens and the film makes flare, veiling glare and halation. Each of these is modelled from the camera's physical settings where possible, with a strength slider on top.
 
 All of them are off by default.
 
@@ -20,13 +20,13 @@ Part of [Camera](Engine-Additions-Camera).
 ¹ Works with both `CameraAttributesPractical` and `CameraAttributesPhysical`. (Before 2026-10-28, Mobile's depth of field ignored `CameraAttributesPhysical`, so a physical camera had no blur at all on Mobile; it now matches Forward+.)
 ² Mobile stores the frame in a format that clips highlights at about twice display white, so very bright sources make weaker glare than in Forward+.
 ³ Compatibility tonemaps in its scene shader: its post-processing only sees light clipped near white, without the highlights glare is made of.
-⁴ Mobile blends the sharp and the blurred image with one amount for all three colors, so with `CameraAttributesPhysical` the in-focus area is blended very slightly toward the half-resolution blur.
+⁴ Mobile blends the sharp and the blurred image with one amount for all three colours, so with `CameraAttributesPhysical` the in-focus area is blended very slightly towards the half-resolution blur.
 
 The aperture, cat's eye and tilt-shift change the depth of field, so they need depth of field to be on (blur on a Practical camera, or a Physical camera with a wide enough aperture).
 
 ## Depth of field at the lens's size
 
-By default a `CameraAttributesPhysical` camera blurs a fixed number of pixels, as in upstream Godot: the lens's blur circle in millimeters, divided by 5, is used as a fraction of a 64-pixel radius. The sensor size and the render resolution do not enter it, so a small sensor shows no more blur than a full-frame one with the same lens, and the image gets sharper as the resolution goes up.
+By default a `CameraAttributesPhysical` camera blurs a fixed number of pixels, as in upstream Godot: the lens's blur circle in millimetres, divided by 5, is used as a fraction of a 64-pixel radius. The sensor size and the render resolution do not enter it, so a small sensor shows no more blur than a full-frame one with the same lens, and the image gets sharper as the resolution goes up.
 
 Turn on **Depth of Field > Physical Blur Size** (`dof_physical_blur_size`, default `false`) and the blur is the size a real lens makes. A point at distance *d* blurs into a circle of diameter
 
@@ -117,7 +117,7 @@ A vintage 50 mm f/1.4 with 6 straight blades: `aperture_blade_count = 6`, `apert
 
 ## Cat's eye bokeh
 
-Toward the frame's edges the lens barrel cuts off part of the aperture, so bokeh become lemon shaped, squeezed along the line to the center. As on a real fast lens it is strongest wide open and gone about two stops down.
+Towards the frame's edges the lens barrel cuts off part of the aperture, so bokeh become lemon shaped, squeezed along the line to the centre. As on a real fast lens it is strongest wide open and gone about two stops down.
 
 | Property | Default | Effect |
 |---|---|---|
@@ -148,7 +148,7 @@ The plane's angle follows from the tilt, the focal length and `frustum_focus_dis
 
 ## Longitudinal chromatic aberration (bokeh fringing)
 
-A lens focuses each color at a slightly different distance. In a normal (achromatic) camera lens red and blue focus together a little behind green, so out-of-focus edges get colored fringes: **green behind the plane of focus, magenta ("purple") in front of it**, the bokeh fringing fast lenses are known for. It is drawn by the depth of field, so it only appears where the image is out of focus, and it shrinks as you stop down.
+A lens focuses each colour at a slightly different distance. In a normal (achromatic) camera lens red and blue focus together a little behind green, so out-of-focus edges get coloured fringes: **green behind the plane of focus, magenta ("purple") in front of it**, the bokeh fringing fast lenses are known for. It is drawn by the depth of field, so it only appears where the image is out of focus, and it shrinks as you stop down.
 
 | Property | Default | Effect |
 |---|---|---|
@@ -192,7 +192,7 @@ Example, a street light at night: `exposure_aperture = 16`, `aperture_blade_coun
 
 ## Halation
 
-The red-orange glow film shows around highlights: light reflects off the back of the film base and exposes the emulsion again, mostly its red layer. Light is moved into the halo, not added, so flat areas keep their color.
+The red-orange glow film shows around highlights: light reflects off the back of the film base and exposes the emulsion again, mostly its red layer. Light is moved into the halo, not added, so flat areas keep their colour.
 
 | Property | Default | Effect |
 |---|---|---|
@@ -207,7 +207,7 @@ Pairs well with film grain (`grain_type` Film) for a film look; see [Film Grain 
 
 ## Lens flare
 
-Bright light makes ghosts: reflections between lens surfaces that land mirrored through the frame's center, each scaled, defocused and tinted by its coating, and a halo ring. Flare is computed from the image, so it follows every bright thing in the frame: lights, emissive materials, the sky's sun.
+Bright light makes ghosts: reflections between lens surfaces that land mirrored through the frame's centre, each scaled, defocused and tinted by its coating, and a halo ring. Flare is computed from the image, so it follows every bright thing in the frame: lights, emissive materials, the sky's sun.
 
 On `Environment`:
 
@@ -218,7 +218,7 @@ On `Environment`:
 | `lens_flare_intensity` | `1.0` | Light in each ghost. `1.0` is 0.1% of the source per ghost, an older single-coated lens; modern multicoating is about a tenth of that. |
 | `lens_flare_ghost_count` | `4` | Number of ghosts, up to 8. |
 | `lens_flare_halo_intensity` | `1.0` | Light in the halo ring, on the same scale as the intensity. |
-| `lens_flare_chromatic_aberration` | `1.0` | Fringes the ghosts red and blue; `1.0` is a 2% size difference per color. |
+| `lens_flare_chromatic_aberration` | `1.0` | Fringes the ghosts red and blue; `1.0` is a 2% size difference per colour. |
 
 Example: `lens_flare_enabled = true`, `lens_flare_intensity = 10.0`, `lens_flare_ghost_count = 6`, `lens_flare_halo_intensity = 3.0`.
 
@@ -226,7 +226,7 @@ Example: `lens_flare_enabled = true`, `lens_flare_intensity = 10.0`, `lens_flare
 
 ## Veiling glare
 
-Light scattered inside the lens spreads over the whole frame and lifts its blacks by a fraction of the frame's average brightness: the washed-out shadows of a shot toward a bright window.
+Light scattered inside the lens spreads over the whole frame and lifts its blacks by a fraction of the frame's average brightness: the washed-out shadows of a shot towards a bright window.
 
 On `Environment`: `veiling_glare_enabled` (default `false`) and `veiling_glare_strength` (default `1.0`, which spreads 2% of the light, a modern lens; old or uncoated lenses reach `5`-`10`).
 
@@ -246,7 +246,7 @@ On `Environment`:
 
 ## Glare sizes
 
-Halation, the diffusion filter and the lens flare's ghosts each blur the light by a size given relative to the frame height, so they look the same at 720p and at 4K. They are within a few percent of their modeled size at every resolution, in Forward+, Mobile and on the web.
+Halation, the diffusion filter and the lens flare's ghosts each blur the light by a size given relative to the frame height, so they look the same at 720p and at 4K. They are within a few percent of their modelled size at every resolution, in Forward+, Mobile and on the web.
 
 The smallest halo a renderer can draw is the sharpest level of its glare chain. A smaller one (a low `halation_radius`, or a large `sensor_format`) is drawn at that size:
 
@@ -258,7 +258,7 @@ The smallest halo a renderer can draw is the sharpest level of its glare chain. 
 
 The physical halo (`halation_radius` `1.0` on a 24 mm tall frame) is 0.47% of the frame height: 3.4 px at 720p, 5 px at 1080p, 10 px at 2160p. So from 1080p up, radius `1.0` is above the standard floor and `halation_high_quality` changes nothing for it; at 720p and below, or below radius `1.0`, it does.
 
-Projects made before 2026-10-28 may see halation, the diffusion filter and the flare ghosts up to about 10% larger at 1080p and above: they used to come out too small there, and were correct only at 720p. On Mobile, large halos and diffusion also now sit centered on their light instead of a few pixels below and to the right of it. Starburst and veiling glare are unchanged, and scenes without glare render exactly as before.
+Projects made before 2026-10-28 may see halation, the diffusion filter and the flare ghosts up to about 10% larger at 1080p and above: they used to come out too small there, and were correct only at 720p. On Mobile, large halos and diffusion also now sit centred on their light instead of a few pixels below and to the right of it. Starburst and veiling glare are unchanged, and scenes without glare render exactly as before.
 
 ## Cost
 

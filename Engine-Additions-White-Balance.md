@@ -1,4 +1,4 @@
-A white balance setting on `CameraAttributesPractical` and `CameraAttributesPhysical`: a color temperature in Kelvin and a green-magenta tint, with the meaning they have on a real camera. Lights and colors can be given a temperature on the same scale, so they match it: see [Lights that match the white balance](#lights-that-match-the-white-balance).
+A white balance setting on `CameraAttributesPractical` and `CameraAttributesPhysical`: a colour temperature in Kelvin and a green-magenta tint, with the meaning they have on a real camera. Lights and colours can be given a temperature on the same scale, so they match it: see [Lights that match the white balance](#lights-that-match-the-white-balance).
 
 ## Overview
 
@@ -23,12 +23,12 @@ As with exposure, a `CameraAttributes` on a `Camera3D` overrides the one on the 
 
 ## Lights that match the white balance
 
-The white balance, light temperatures and `Color.from_temperature()` share one model of the color of a blackbody: the Planckian locus as approximated by Krystek (1985), the same one Filament uses. A light at a temperature, under a white balance of that temperature, renders like a 6500 K light under the default white balance. So a set lit with 3200 K tungsten lights looks right with the camera at 3200 K, and the daylight through the window turns blue, as it does on a real camera.
+The white balance, light temperatures and `Color.from_temperature()` share one model of the colour of a blackbody: the Planckian locus as approximated by Krystek (1985), the same one Filament uses. A light at a temperature, under a white balance of that temperature, renders like a 6500 K light under the default white balance. So a set lit with 3200 K tungsten lights looks right with the camera at 3200 K, and the daylight through the window turns blue, as it does on a real camera.
 
 There are two ways to give something a temperature:
 
-- **`Light3D.light_temperature_enabled`** (**Temperature Enabled** in the light's Light section, off by default). Turn it on and `light_temperature` tints the light, with or without physical light units. The tint keeps the light's luminance constant: changing the temperature changes the color, never the brightness, so your exposure stays right when you swap a 5600 K light for a 3200 K one. Leave `light_color` white for the pure blackbody color; any other `light_color` is multiplied in on top.
-- **`Color.from_temperature(kelvin)`** returns the same color, linear, for anything that is not a light: an emissive material, a swatch in your UI, a "color of this light" readout. Convert it with `.linear_to_srgb()` before assigning it to a color property, since most of them (including `light_color` and `BaseMaterial3D.emission`) are sRGB-encoded.
+- **`Light3D.light_temperature_enabled`** (**Temperature Enabled** in the light's Light section, off by default). Turn it on and `light_temperature` tints the light, with or without physical light units. The tint keeps the light's luminance constant: changing the temperature changes the colour, never the brightness, so your exposure stays right when you swap a 5600 K light for a 3200 K one. Leave `light_color` white for the pure blackbody colour; any other `light_color` is multiplied in on top.
+- **`Color.from_temperature(kelvin)`** returns the same colour, linear, for anything that is not a light: an emissive material, a swatch in your UI, a "color of this light" readout. Convert it with `.linear_to_srgb()` before assigning it to a colour property, since most of them (including `light_color` and `BaseMaterial3D.emission`) are sRGB-encoded.
 
 ```gdscript
 # A tungsten key light and a daylight fill, camera balanced for tungsten.
@@ -44,9 +44,9 @@ $Bulb.material_override.emission = Color.from_temperature(3200.0).linear_to_srgb
 
 ### `Color.from_temperature()`
 
-`Color.from_temperature(kelvin, normalization = Color.TEMPERATURE_NORMALIZATION_LUMINANCE)` is a static method. The normalization decides how bright the color is:
+`Color.from_temperature(kelvin, normalization = Color.TEMPERATURE_NORMALIZATION_LUMINANCE)` is a static method. The normalisation decides how bright the colour is:
 
-| Normalization | Result |
+| Normalisation | Result |
 |---|---|
 | `TEMPERATURE_NORMALIZATION_LUMINANCE` (default) | Rec. 709 luminance `1.0`, so the brightness never changes with the temperature. Channels may exceed `1.0` (red at low temperatures, blue at high ones). This is what `light_temperature_enabled` uses. |
 | `TEMPERATURE_NORMALIZATION_MAX_CHANNEL` | The brightest channel is `1.0`, so temperatures far from 6500 K are darker. This is what a light uses with physical light units and `light_temperature_enabled` off. |
@@ -57,10 +57,10 @@ The temperature is clamped to 1000-15000 K, the range of the approximation. Chan
 
 `light_temperature` used to do nothing unless **Physical Light Units** (`rendering/lights_and_shadows/use_physical_light_units`) was on, and the inspector hid it otherwise.
 
-- **Off** (default): exactly as before. Without physical light units the temperature is ignored; with them it tints the light normalized to its brightest channel, so temperatures far from 6500 K make the light darker.
-- **On**: the temperature tints the light with or without physical light units, at constant luminance. With physical light units this switches that light to the constant-luminance tint, so its lumens or lux no longer depend on its color.
+- **Off** (default): exactly as before. Without physical light units the temperature is ignored; with them it tints the light normalised to its brightest channel, so temperatures far from 6500 K make the light darker.
+- **On**: the temperature tints the light with or without physical light units, at constant luminance. With physical light units this switches that light to the constant-luminance tint, so its lumens or lux no longer depend on its colour.
 
-Existing projects render unchanged. `Light3D.get_correlated_color()`, the light's editor gizmo and LightmapGI bakes follow the setting; VoxelGI and SDFGI use the color the light renders with. It works in Forward+, Mobile, Compatibility and on the web: the tint is applied to the light's color on the CPU, so every renderer sees the same light.
+Existing projects render unchanged. `Light3D.get_correlated_color()`, the light's editor gizmo and LightmapGI bakes follow the setting; VoxelGI and SDFGI use the colour the light renders with. It works in Forward+, Mobile, Compatibility and on the web: the tint is applied to the light's colour on the CPU, so every renderer sees the same light.
 
 ### 6500 K is not exactly white
 
@@ -68,22 +68,22 @@ The D65 white point lies slightly off the blackbody curve, so a 6500 K light is 
 
 ## How it works
 
-- The light's color is taken on the Planckian (black body) locus at the given temperature, in CIE 1960 UCS, with the Krystek approximation `Light3D` uses. The tint moves it perpendicular to the locus by `tint / 3000` Duv, so the full range of ±150 spans ±0.05 Duv, the extent Unreal Engine's `WhiteTint` has at ±1.
+- The light's colour is taken on the Planckian (black body) locus at the given temperature, in CIE 1960 UCS, with the Krystek approximation `Light3D` uses. The tint moves it perpendicular to the locus by `tint / 3000` Duv, so the full range of ±150 spans ±0.05 Duv, the extent Unreal Engine's `WhiteTint` has at ±1.
 - A von Kries chromatic adaptation in Bradford cone space maps that white onto the white of the same model at 6500 K and tint 0. Using the model's own 6500 K, rather than D65, is what makes the default exactly neutral.
-- The CPU computes the three cone gains when the property changes. The tonemapper applies them in linear scene-referred color: after exposure, FXAA and the glow that is added before tonemapping, before the tonemapper itself. So white balance happens before the tonemapping curve, the way a camera balances the sensor's raw data before rendering the picture.
+- The CPU computes the three cone gains when the property changes. The tonemapper applies them in linear scene-referred colour: after exposure, FXAA and the glow that is added before tonemapping, before the tonemapper itself. So white balance happens before the tonemapping curve, the way a camera balances the sensor's raw data before rendering the picture.
 - At exactly 6500 K and tint 0 the step is skipped, so the default costs nothing and the image is identical to one without the feature.
 
-Unreal applies its post-process white balance at the same point (CAT02 rather than Bradford, which differ little in this range); Blender's color management offers the same two controls.
+Unreal applies its post-process white balance at the same point (CAT02 rather than Bradford, which differ little in this range); Blender's colour management offers the same two controls.
 
 ## Limitations
 
-- Values far from 6500 K (below about 2500 K) push saturated colors out of the sRGB gamut; they are clamped to zero before tonemapping.
+- Values far from 6500 K (below about 2500 K) push saturated colours out of the sRGB gamut; they are clamped to zero before tonemapping.
 - In Compatibility, the background of a `BG_CANVAS` environment is not white balanced (it is copied with the exposure only), unlike in Forward+ and Mobile.
 - Auto exposure measures the scene before white balance, as before.
 
 ## Auto white balance
 
-On Forward+ (and the web), `white_balance_auto` estimates the light's color from the frame and corrects it, with these manual settings applied on top as a bias. See [Exposure Automation](Engine-Additions-Camera-Exposure).
+On Forward+ (and the web), `white_balance_auto` estimates the light's colour from the frame and corrects it, with these manual settings applied on top as a bias. See [Exposure Automation](Engine-Additions-Camera-Exposure).
 
 ## See also
 

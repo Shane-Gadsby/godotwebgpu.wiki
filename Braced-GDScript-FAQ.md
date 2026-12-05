@@ -3,7 +3,7 @@ Answers to common questions about braced GDScript (`.gdb`).
 ### Is this a new language?
 
 No. A `.gdb` file is loaded by the same GDScript implementation as a `.gd` file; only the tokenizer reads it
-differently. The parser, analyzer, warnings, bytecode and debugger are shared, and so is every limitation of GDScript.
+differently. The parser, analyser, warnings, bytecode and debugger are shared, and so is every limitation of GDScript.
 
 ### Does it change performance?
 

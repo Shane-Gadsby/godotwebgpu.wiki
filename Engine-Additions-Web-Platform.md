@@ -10,7 +10,7 @@ Some routine messages that were warnings are now verbose-only, such as the note 
 
 ## Keeping the screen on
 
-`display/window/energy_saving/keep_screen_on` (default `true`) is now honored on the web, as it is on desktop platforms. The engine takes a Screen Wake Lock at startup, requests it again whenever the page becomes visible (browsers release it when the page is hidden), and releases it on exit. `DisplayServer.screen_set_keep_on()` and `DisplayServer.screen_is_kept_on()` work at run time.
+`display/window/energy_saving/keep_screen_on` (default `true`) is now honoured on the web, as it is on desktop platforms. The engine takes a Screen Wake Lock at startup, requests it again whenever the page becomes visible (browsers release it when the page is hidden), and releases it on exit. `DisplayServer.screen_set_keep_on()` and `DisplayServer.screen_is_kept_on()` work at run time.
 
 `DisplayServer.has_feature(DisplayServer.FEATURE_KEEP_SCREEN_ON)` is `true` where the browser supports the Wake Lock API. Browsers do not offer it to pages served over plain HTTP, other than from `localhost`.
 
@@ -20,7 +20,7 @@ Some routine messages that were warnings are now verbose-only, such as the note 
 
 ## Canvas scaling
 
-The default HTML shell renders the canvas at the project's configured resolution and scales it to fill as much of the browser window as possible while keeping its aspect ratio, centered and letterboxed. The scaling uses a CSS transform, so mouse and touch positions stay correct. The default shell sets the canvas resize policy to **Project** for this, regardless of `html/canvas_resize_policy`; a custom shell is not affected. It refits whenever the canvas changes size, including after `DisplayServer.window_set_size()` and when an embedding page's fullscreen ends.
+The default HTML shell renders the canvas at the project's configured resolution and scales it to fill as much of the browser window as possible while keeping its aspect ratio, centred and letterboxed. The scaling uses a CSS transform, so mouse and touch positions stay correct. The default shell sets the canvas resize policy to **Project** for this, regardless of `html/canvas_resize_policy`; a custom shell is not affected. It refits whenever the canvas changes size, including after `DisplayServer.window_set_size()` and when an embedding page's fullscreen ends.
 
 ## Loading progress
 
@@ -66,7 +66,7 @@ Both forms behave the same:
 - The image is what was drawn in the frame you called it, even from `_ready()`, so there is no need to await `RenderingServer.frame_post_draw` first.
 - The image is `null` only if the texture is invalid, is freed before the pixels arrive, or the read fails. A black frame comes back as a black image.
 - Several requests finish in the order you made them.
-- The copy is made when a frame is drawn. If nothing is drawn (for example, the window is minimized with low processor usage mode on), the callback waits for the next frame that is.
+- The copy is made when a frame is drawn. If nothing is drawn (for example, the window is minimised with low processor usage mode on), the callback waits for the next frame that is.
 - Textures whose pixels are not on the GPU return what `get_image()` returns.
 
 In a debug export, a synchronous `get_image()` or `RenderingServer.texture_2d_get()` that returns `null` because the pixels have not come back from the GPU yet prints a warning in the browser console (`console.warn`), once per texture, naming the asynchronous methods. The same goes for a script's synchronous `RenderingDevice.texture_get_data()` and `buffer_get_data()`, which return an empty array until the data has arrived, once per texture or buffer, pointing at `texture_get_data_async()` and `buffer_get_data_async()`. `Mesh.surface_get_arrays()` on an ArrayMesh or ImmediateMesh, `MultiMesh.buffer` and `GPUParticles3D.capture_aabb()` read the GPU the same way, so on the web their first call returns an empty array (or an empty AABB); debug exports warn once for mesh arrays. Call again on a later frame, or use the asynchronous methods. Release exports print nothing.

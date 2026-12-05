@@ -1,4 +1,4 @@
-Two halves: what a camera does to its image before recording it (noise reduction and sharpening, on `CameraAttributes`), and what its monitor draws over the image to help you expose and focus (zebras, focus peaking, false color and a histogram, on `Camera3D`).
+Two halves: what a camera does to its image before recording it (noise reduction and sharpening, on `CameraAttributes`), and what its monitor draws over the image to help you expose and focus (zebras, focus peaking, false colour and a histogram, on `Camera3D`).
 
 Part of [Camera](Engine-Additions-Camera).
 
@@ -12,9 +12,9 @@ These run after tonemapping, on the display image at output resolution, so they 
 |---|---|---|
 | `noise_reduction_enabled` | `false` | Turns it on. |
 | `noise_reduction_strength` | `1.0` | How hard it smooths, typically `0` to `4`. |
-| `noise_reduction_chroma_only` | `false` | Reduces only color noise and keeps luma detail. |
+| `noise_reduction_chroma_only` | `false` | Reduces only colour noise and keeps luma detail. |
 
-An edge-preserving filter: small fluctuations are averaged away, large steps (edges) are kept. At `1.0`, fluctuations up to about 4% of full scale (10 8-bit code values) are averaged over about 1.5 pixels of a 1080-line frame; at `4.0`, fine texture smears over 3 pixels, the waxy look of a phone at high ISO. Color noise is reduced twice as hard as luma noise, as cameras do. **Chroma Only** leaves luma alone, which keeps texture and removes the colored speckle of high-ISO digital noise. Sizes are relative to the frame, so it looks the same at every resolution.
+An edge-preserving filter: small fluctuations are averaged away, large steps (edges) are kept. At `1.0`, fluctuations up to about 4% of full scale (10 8-bit code values) are averaged over about 1.5 pixels of a 1080-line frame; at `4.0`, fine texture smears over 3 pixels, the waxy look of a phone at high ISO. Color noise is reduced twice as hard as luma noise, as cameras do. **Chroma Only** leaves luma alone, which keeps texture and removes the coloured speckle of high-ISO digital noise. Sizes are relative to the frame, so it looks the same at every resolution.
 
 An ISO 6400 night look:
 
@@ -37,7 +37,7 @@ $Camera3D.attributes = attributes
 | `sharpening_radius` | `1.0` | Blur radius in pixels of a 1080-line frame, scaled with the output, so it looks the same at every resolution. |
 | `sharpening_halo` | `0.25` | `0.0` to `1.0`: how far past its 3x3 neighborhood's range an edge may overshoot. `0.0` gives no halos at all, `1.0` a plain unsharp mask. |
 
-An unsharp mask on luma only, so no color fringes appear, with a ringing limit like AMD's contrast adaptive sharpening. Small radii (0.5-1) give crisp detail; large radii (3-5) give local contrast. Keep the halo low to avoid the bright and dark outlines of an over-sharpened video camera, or raise it for exactly that look.
+An unsharp mask on luma only, so no colour fringes appear, with a ringing limit like AMD's contrast adaptive sharpening. Small radii (0.5-1) give crisp detail; large radii (3-5) give local contrast. Keep the halo low to avoid the bright and dark outlines of an over-sharpened video camera, or raise it for exactly that look.
 
 ### Cost and limits
 
@@ -64,12 +64,12 @@ Diagonal stripes, crawling as on a camera, over the parts of the image above a v
 |---|---|---|
 | `monitoring_zebras_enabled` | `false` | Stripes over everything at or above the level. |
 | `monitoring_zebras_level` | `95.0` | Level in IRE. 95 marks highlights about to clip. |
-| `monitoring_zebras_color` | black | Stripe color. |
+| `monitoring_zebras_color` | black | Stripe colour. |
 | `monitoring_zebras_second_enabled` | `false` | A second zebra, stripes running the other way, over a window of ±5 IRE around its level: the classic skin-exposure check. |
-| `monitoring_zebras_second_level` | `70.0` | Center of the second zebra's window, in IRE. 70 is a common skin-tone target. |
-| `monitoring_zebras_second_color` | white | The second zebra's stripe color. |
+| `monitoring_zebras_second_level` | `70.0` | Centre of the second zebra's window, in IRE. 70 is a common skin-tone target. |
+| `monitoring_zebras_second_color` | white | The second zebra's stripe colour. |
 
-The colors are display colors: what you pick is what the monitor shows, like the focus peaking color. Where both zebras mark the same pixel, the first zebra's color wins. Pick colors that stand out from your scene: black stripes vanish in a dark-toned look, white ones in a bright one.
+The colours are display colours: what you pick is what the monitor shows, like the focus peaking colour. Where both zebras mark the same pixel, the first zebra's colour wins. Pick colours that stand out from your scene: black stripes vanish in a dark-toned look, white ones in a bright one.
 
 ```gdscript
 $Camera3D.monitoring_zebras_enabled = true
@@ -83,26 +83,26 @@ $Camera3D.monitoring_zebras_second_color = Color(0, 0.5, 1)	# Skin window in blu
 | Property | Default | Effect |
 |---|---|---|
 | `monitoring_focus_peaking_enabled` | `false` | Paints in-focus edges. |
-| `monitoring_focus_peaking_color` | red | The color edges are painted in. |
+| `monitoring_focus_peaking_color` | red | The colour edges are painted in. |
 | `monitoring_focus_peaking_sensitivity` | `0.5` | `0.0` (only the strongest edges, a 40% luma step within a pixel) to `1.0` (edges of 3%). |
 
 It works on the image's sharpness, as camera peaking does, so it shows what depth of field leaves sharp. Very low-contrast surfaces show no peaking even in focus.
 
-### False color
+### False colour
 
-`monitoring_false_color_enabled` (default `false`) replaces the image with an exposure map, using the ARRI ALEXA false color table:
+`monitoring_false_color_enabled` (default `false`) replaces the image with an exposure map, using the ARRI ALEXA false colour table:
 
-| IRE | Color | Meaning |
+| IRE | Colour | Meaning |
 |---|---|---|
 | 0-2.5 | purple | black clipping |
 | 2.5-4 | blue | just above black |
-| 38-42 | green | 18% middle gray |
-| 52-56 | pink | one stop over middle gray (light skin) |
+| 38-42 | green | 18% middle grey |
+| 52-56 | pink | one stop over middle grey (light skin) |
 | 97-99 | yellow | just below clipping |
 | 99-100 | red | clipped |
-| other | gray | the image's own luma |
+| other | grey | the image's own luma |
 
-![False color on a gray ramp](images/camera/false_color_ramp.png)
+![False colour on a grey ramp](images/camera/false_color_ramp.png)
 
 ### Histogram
 
@@ -152,7 +152,7 @@ func _on_histogram():
 	# ... redraw the panel
 ```
 
-**What is counted.** The display-encoded image (the values as they are shown, nonlinear), after tonemapping, the LUT, noise reduction and sharpening, and **before** the monitoring overlays: zebras, false color, focus peaking and the histogram itself never change the counts. Bin `i` counts the pixels whose value rounds to `i / 255`. Luma is Rec. 709 Y' of the display-encoded R'G'B'. Every channel adds up to the width times the height of the viewport's 3D render, so dividing by it gives a fraction of the frame.
+**What is counted.** The display-encoded image (the values as they are shown, nonlinear), after tonemapping, the LUT, noise reduction and sharpening, and **before** the monitoring overlays: zebras, false colour, focus peaking and the histogram itself never change the counts. Bin `i` counts the pixels whose value rounds to `i / 255`. Luma is Rec. 709 Y' of the display-encoded R'G'B'. Every channel adds up to the width times the height of the viewport's 3D render, so dividing by it gives a fraction of the frame.
 
 **When it runs.** The readback runs on demand: it starts the first time a script calls `get_monitoring_histogram()` or connects to `monitoring_histogram_updated`, and then runs while the histogram is enabled, whether or not it is drawn and whether or not **Visible in Output** is on (that option still only decides what is drawn in the running project). A project that only draws the histogram, or only in the editor, reads nothing back. With drawing off, the image is counted only on the frames a readback is due, so at `0.25` s the counting costs a small compute pass four times a second.
 
@@ -164,7 +164,7 @@ From `RenderingServer`: `camera_set_monitoring_histogram_readback(camera, enable
 
 ### Saving the picture without the overlays
 
-The overlays are drawn into the camera's image, so a screenshot of the viewport shows the zebras, false color, focus peaking and histogram. To save or show the picture the camera *records* while its monitor shows the overlays, ask the camera for its **clean frame**:
+The overlays are drawn into the camera's image, so a screenshot of the viewport shows the zebras, false colour, focus peaking and histogram. To save or show the picture the camera *records* while its monitor shows the overlays, ask the camera for its **clean frame**:
 
 | `Camera3D` | Default | Effect |
 |---|---|---|
@@ -184,7 +184,7 @@ func save_photo():
 
 Turning it on and reading it in the same function works: the read is of the frame drawn at the end of the current frame. Without `await`, use `get_image_async(callback)` and turn it off in the callback (see [Reading pixels back from the GPU](Engine-Additions-Web-Platform#reading-pixels-back-from-the-gpu)). The texture can also be drawn directly, in a `TextureRect` for example, as a clean feed beside the monitor.
 
-**What is in it.** The finished 3D image: exposure, depth of field, white balance, grain, tonemapping, the LUT, and the noise reduction and sharpening above. **Not** in it: zebras, false color, focus peaking, the drawn histogram, and any 2D drawn over the viewport. It is exactly what the viewport's own texture shows with the overlays off, at the same size and in the same format.
+**What is in it.** The finished 3D image: exposure, depth of field, white balance, grain, tonemapping, the LUT, and the noise reduction and sharpening above. **Not** in it: zebras, false colour, focus peaking, the drawn histogram, and any 2D drawn over the viewport. It is exactly what the viewport's own texture shows with the overlays off, at the same size and in the same format.
 
 **What it costs.** Nothing while off. While on, one texture the size of the viewport (about 8 MB at 1080p) and one copy per rendered frame, whether or not an overlay is on. Turn it on only while you need it; turning it off frees the texture (a script that kept it then reads `null` from it). It works whatever **Visible in Output** says.
 
@@ -198,7 +198,7 @@ Nothing at all in a running project while **Visible in Output** is off, unless a
 
 | | Forward+ | Mobile | Compatibility | Web (WebGPU) |
 |---|---|---|---|---|
-| Zebras, focus peaking, false color | yes | yes | yes | yes |
+| Zebras, focus peaking, false colour | yes | yes | yes | yes |
 | Histogram, and reading it from a script | yes | yes | no (needs compute shaders; `get_monitoring_histogram()` returns an empty array) | yes |
 | Clean frame without the overlays | yes | yes | yes | yes |
 

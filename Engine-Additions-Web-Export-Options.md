@@ -1,4 +1,4 @@
-Options this fork adds to the Web export preset, and options whose behavior it changes.
+Options this fork adds to the Web export preset, and options whose behaviour it changes.
 
 The start screen and fullscreen from the embedding page are off by default; an export that leaves them off loads and behaves as before.
 
@@ -32,7 +32,7 @@ The start screen and fullscreen from the embedding page are off by default; an e
 | `html/start_button/preload_text/progress_text` | String | `Downloading {percent}%` | That message; every `{percent}` becomes the percentage. Shown only with `preload_text/progress`. |
 | `html/start_button/preload_text/ready` | bool | `true` | Shows `ready_text` once the game has downloaded. |
 | `html/start_button/preload_text/ready_text` | String | `Ready` | That message. Shown only with `preload_text/ready`. |
-| `html/start_button/preload_text/color` | Color | `#c4c4c4` | The line's text color, drawn at full opacity, so it shows exactly as picked. |
+| `html/start_button/preload_text/color` | Color | `#c4c4c4` | The line's text colour, drawn at full opacity, so it shows exactly as picked. |
 | `html/start_button/preload_text/font_family` | String | `'Noto Sans', 'Droid Sans', Arial, sans-serif` | The line's CSS `font-family` list. |
 | `html/start_button/preload_text/font_size` | float | `14.4` | The line's font size, in CSS pixels. |
 | `html/embed_fullscreen/enabled` | bool | `false` | Lets a page that embeds the game in an iframe, also on another site, put it in fullscreen with its own button. The game sees a normal `WINDOW_MODE_FULLSCREEN` at full resolution. See [Fullscreen from the embedding page](#fullscreen-from-the-embedding-page). |
@@ -70,9 +70,9 @@ With `html/start_button/enabled`, the exported page opens like itch.io's "Run ga
 
 The press is a user gesture inside the page, so the game's audio can start without waiting for another click.
 
-The button is a real HTML button. <kbd>Tab</kbd> reaches it and shows a focus ring in the text color, and <kbd>Enter</kbd> or <kbd>Space</kbd> presses it. It is not focused when the page loads, because inside an iframe that would scroll the parent page down to the game. A browser that lacks something the export needs, such as WebGPU, shows the error straight away instead of the button.
+The button is a real HTML button. <kbd>Tab</kbd> reaches it and shows a focus ring in the text colour, and <kbd>Enter</kbd> or <kbd>Space</kbd> presses it. It is not focused when the page loads, because inside an iframe that would scroll the parent page down to the game. A browser that lacks something the export needs, such as WebGPU, shows the error straight away instead of the button.
 
-The pointer turns into a hand over the button. The background turns 15% darker under the pointer and 30% darker while the button is pressed; tick `custom_state_colors` to choose those two colors yourself.
+The pointer turns into a hand over the button. The background turns 15% darker under the pointer and 30% darker while the button is pressed; tick `custom_state_colors` to choose those two colours yourself.
 
 ### Downloading behind the start screen
 
@@ -98,9 +98,9 @@ In `progress_text`, every `{percent}` is replaced by the whole percentage downlo
 
 The export writes the size of each file into the page, so the percentage usually appears within a frame and the `downloading` message is rarely seen. A custom shell's config without `fileSizes` has no total and shows the `downloading` message until the game is ready.
 
-`preload_text/color` sets the line's text color, `preload_text/font_family` its font (a CSS `font-family` list, such as `'Courier New', monospace`; a font the player's browser does not have falls back to the next one in the list) and `preload_text/font_size` its size in CSS pixels. The line keeps its height for its font size, so a bigger size makes the line taller and moves the button up a little to keep both centered. The line is drawn at full opacity, so the color you pick is the color on screen, and keeps the default shell's text shadow. The messages are inserted as plain text, so `<b>` shows up as typed and does not make anything bold.
+`preload_text/color` sets the line's text colour, `preload_text/font_family` its font (a CSS `font-family` list, such as `'Courier New', monospace`; a font the player's browser does not have falls back to the next one in the list) and `preload_text/font_size` its size in CSS pixels. The line keeps its height for its font size, so a bigger size makes the line taller and moves the button up a little to keep both centred. The line is drawn at full opacity, so the colour you pick is the colour on screen, and keeps the default shell's text shadow. The messages are inserted as plain text, so `<b>` shows up as typed and does not make anything bold.
 
-The defaults give the same start screen as before these options existed: the line used to be `#e0e0e0` at 85% opacity, which over the default boot splash background is `#c4c4c4`, the default color now, in the same 14.4 px (0.9rem) font. Over another boot splash background color the old line took on 15% of that background, so there the default line differs slightly from the old one (two or three levels per channel on a dark background); pick the color you want to see. A preset saved before full opacity has `#e0e0e0` stored as its color and now shows that color exactly, a little brighter than before; set the color to `#c4c4c4` to get the old look back.
+The defaults give the same start screen as before these options existed: the line used to be `#e0e0e0` at 85% opacity, which over the default boot splash background is `#c4c4c4`, the default colour now, in the same 14.4 px (0.9rem) font. Over another boot splash background colour the old line took on 15% of that background, so there the default line differs slightly from the old one (two or three levels per channel on a dark background); pick the colour you want to see. A preset saved before full opacity has `#e0e0e0` stored as its colour and now shows that colour exactly, a little brighter than before; set the colour to `#c4c4c4` to get the old look back.
 
 ### Start screen in a custom shell
 
@@ -110,12 +110,12 @@ The settings reach the shell as `startButton` in `$GODOT_CONFIG`, so a custom sh
 |---|---|
 | `enabled` | `true` or `false` |
 | `text` | The button's text |
-| `backgroundColor`, `hoverColor`, `pressedColor`, `textColor`, `borderColor` | CSS hex colors, `#rrggbb`, or `#rrggbbaa` when the color has transparency. `hoverColor` and `pressedColor` are already darkened from the background unless the preset sets its own. |
+| `backgroundColor`, `hoverColor`, `pressedColor`, `textColor`, `borderColor` | CSS hex colours, `#rrggbb`, or `#rrggbbaa` when the colour has transparency. `hoverColor` and `pressedColor` are already darkened from the background unless the preset sets its own. |
 | `borderWidth`, `borderRadius`, `fontSize`, `paddingHorizontal`, `paddingVertical` | Numbers, in CSS pixels |
 | `fontFamily` | A CSS `font-family` list |
 | `preload` | `true` when the page should download the game while it waits (`false` unless `enabled` is `true`) |
 | `preloadProgress` | `true` when the page should show that download's progress (`false` unless `preload` is `true`) |
-| `preloadText` | `{ downloading, progress, ready, color, fontFamily, fontSize }`: the line's three messages as the shell should show them (an empty string is a message switched off; `progress` still contains `{percent}`), its CSS hex color, its CSS `font-family` list and its font size in CSS pixels (a number) |
+| `preloadText` | `{ downloading, progress, ready, color, fontFamily, fontSize }`: the line's three messages as the shell should show them (an empty string is a message switched off; `progress` still contains `{percent}`), its CSS hex colour, its CSS `font-family` list and its font size in CSS pixels (a number) |
 
 The engine does not act on these keys itself: a custom shell that ignores them starts the game straight away, as before.
 
@@ -214,7 +214,7 @@ The progress bar under the stage text has its own options under **Loading Screen
 | `background_color` | `#efefef` | The bar's unfilled part. |
 | `fill_color` | `#0075ff` | The bar's filled part. |
 
-The three colors are shown in the export dialog only while `enabled` is ticked. Their defaults are the colors Chrome draws a plain progress bar with. While all three stay at their defaults, the bar is not styled at all, so each browser keeps its own look, and exports made before these options existed look the same. Change any of the three and the bar is drawn with all three in every browser: rounded, 1 rem high, with a sweeping block of the fill color while the download size is not yet known. A color with transparency is passed on with its alpha.
+The three colours are shown in the export dialog only while `enabled` is ticked. Their defaults are the colours Chrome draws a plain progress bar with. While all three stay at their defaults, the bar is not styled at all, so each browser keeps its own look, and exports made before these options existed look the same. Change any of the three and the bar is drawn with all three in every browser: rounded, 1 rem high, with a sweeping block of the fill colour while the download size is not yet known. A colour with transparency is passed on with its alpha.
 
 ### Custom shells
 
@@ -225,8 +225,8 @@ The progress bar settings come in a placeholder of their own, `$GODOT_PROGRESS_B
 | Key | Value |
 |---|---|
 | `enabled` | `true` or `false` |
-| `borderColor`, `backgroundColor`, `fillColor` | CSS hex colors, `#rrggbb`, or `#rrggbbaa` when the color has transparency |
-| `customColors` | `true` when any of the three colors differs from its default |
+| `borderColor`, `backgroundColor`, `fillColor` | CSS hex colours, `#rrggbb`, or `#rrggbbaa` when the colour has transparency |
+| `customColors` | `true` when any of the three colours differs from its default |
 
 For example: `{"enabled":true,"borderColor":"#b2b2b2","backgroundColor":"#efefef","fillColor":"#0075ff","customColors":false}`. A custom shell that does not use either placeholder keeps working.
 
@@ -256,11 +256,11 @@ The Web exporter reports these in addition to upstream's:
 | Setting | Default | Effect |
 |---|---|---|
 | `rendering/renderer/rendering_method.web` | The project's `rendering/renderer/rendering_method` | Forward+ and Mobile export for WebGPU, Compatibility for WebGL. Upstream defaults this override to `gl_compatibility`. |
-| `display/window/energy_saving/keep_screen_on` | `true` | Now honored on the web through the Screen Wake Lock API. See [Web Platform Behavior](Engine-Additions-Web-Platform). |
+| `display/window/energy_saving/keep_screen_on` | `true` | Now honoured on the web through the Screen Wake Lock API. See [Web Platform Behaviour](Engine-Additions-Web-Platform). |
 
 ## See also
 
 - [Shader Baking for the Web](Engine-Additions-Shader-Baking)
 - [Threaded Rendering on the Web](Engine-Additions-Threaded-Rendering-on-the-Web)
-- [Web Platform Behavior](Engine-Additions-Web-Platform)
+- [Web Platform Behaviour](Engine-Additions-Web-Platform)
 - [Engine Additions](Engine-Additions)

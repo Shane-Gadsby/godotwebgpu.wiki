@@ -2,9 +2,9 @@ How braced GDScript is implemented, where the code is, and how to test and maint
 
 ## Overview
 
-`.gdb` is not a second language. The GDScript resource loader recognizes `.gdb` and `.gdbc` next to `.gd` and `.gdc`
+`.gdb` is not a second language. The GDScript resource loader recognises `.gdb` and `.gdbc` next to `.gd` and `.gdc`
 (`gdscript_resource_format.cpp`), so a `.gdb` file loads as a `GDScript` resource and goes through the same parser,
-analyzer and compiler. Two helpers decide what is braced:
+analyser and compiler. Two helpers decide what is braced:
 
 - `GDScriptTokenizer::is_braced_path()` (`gdscript_tokenizer_braces.cpp`): the extension is `gdb`, in any case. It
   returns `false` in a build without brace mode. It selects the tokenizer mode.
@@ -63,12 +63,12 @@ When a line break follows a block header (`_brace_is_block_head()`: `if`, `elif`
 `static`, `class`, `match`) and the next character is `{`, the tokenizer reports the error there and drops the line
 break, so the rest of the file still parses without a cascade of errors.
 
-## Parser and analyzer hooks
+## Parser and analyser hooks
 
 - **Ternary.** `c ? a : b` is `GDScriptParser::parse_question_mark()`, in the rule table at `PREC_TERNARY`. It is active
   only when `braced_syntax` is set (from the script path); otherwise `?` is the usual error. It builds the same node as
   `a if c else b`.
-- **Void-call arrows.** The analyzer accepts a braced lambda that returns a call to a `void` function, so
+- **Void-call arrows.** The analyser accepts a braced lambda that returns a call to a `void` function, so
   `() => print("x")` is valid (`gdscript_analyzer.cpp`, the `// GDB` comment in return handling).
 - **Records for the converter.** The parser can record a block log (`set_block_log()`: each block's `:` and its end),
   the positions of `?` and the arrow returns. The converter uses them.
@@ -120,7 +120,7 @@ Every change to an upstream file carries a `// GDB` comment, so a merge can find
 git grep -n "// GDB" -- '*.cpp' '*.h'
 ```
 
-Most are in `modules/gdscript/` (tokenizer, parser, analyzer, resource format, binary tokens, language server, editor,
+Most are in `modules/gdscript/` (tokenizer, parser, analyser, resource format, binary tokens, language server, editor,
 tests). Outside it: `main/main.cpp` (command-line options), `editor/script/` (script editor, create dialog),
 `editor/docks/filesystem_dock.*` (public `rename_file()`), `editor/settings/editor_settings.cpp` (Reformat Code On
 Save, `.gdb` in the Find in Files extensions), `editor/asset_library/editor_asset_installer.cpp` (icon),

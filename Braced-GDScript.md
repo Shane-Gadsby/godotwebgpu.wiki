@@ -1,6 +1,6 @@
 GDScript written with `{ }` blocks instead of indentation, in `.gdb` files.
 
-Braced GDScript is the same language as GDScript: the same keywords, types, classes, signals, annotations, analyzer,
+Braced GDScript is the same language as GDScript: the same keywords, types, classes, signals, annotations, analyser,
 bytecode and debugger. Only the way blocks are written changes, plus a few spellings borrowed from JavaScript-style
 languages: `//` and `/* */` comments, `else if`, the ternary `c ? a : b` and arrow lambdas `(x) => x * 2`.
 

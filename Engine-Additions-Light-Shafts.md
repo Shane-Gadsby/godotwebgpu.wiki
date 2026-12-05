@@ -1,8 +1,8 @@
-Screen-space light shafts ("god rays"): when the sun is behind trees, a window frame or a cloud edge, the bright sky around it streaks toward the viewer, and whatever hides the sky cuts dark gaps into the streaks.
+Screen-space light shafts ("god rays"): when the sun is behind trees, a window frame or a cloud edge, the bright sky around it streaks towards the viewer, and whatever hides the sky cuts dark gaps into the streaks.
 
 ## Overview
 
-The effect blurs the bright sky around the sun toward the sun's position on screen. Leaves, beams and buildings that hide the sky block it, so they cast the dark gaps between the shafts. It is much cheaper than volumetric fog and works in every renderer, but it only scatters light that is visible on screen.
+The effect blurs the bright sky around the sun towards the sun's position on screen. Leaves, beams and buildings that hide the sky block it, so they cast the dark gaps between the shafts. It is much cheaper than volumetric fog and works in every renderer, but it only scatters light that is visible on screen.
 
 Light shafts work in Forward+, Mobile and Compatibility, natively and on the web (WebGPU). They are off by default, and a scene without them renders exactly as before.
 
@@ -23,7 +23,7 @@ In the **Light Shafts** group of the `Environment` inspector:
 | `light_shafts_intensity` | float | `1.0` | 0 to 16 (or more) | Brightness of the shafts. At `1.0`, a pixel looking straight at the sun gets as much light again as the sky there. |
 | `light_shafts_threshold` | float | `1.0` | 0 to 16 (or more) | Only sky brighter than this casts shafts (linear scene light before exposure and tonemapping, like glow's HDR threshold). Raise it to keep the shafts to the sun and its glare; lower it to let the whole sky cast them. |
 | `light_shafts_decay` | float | `2.0` | 0.01 to 16 (or more) | How fast the shafts fade with distance. `1 / decay` is their mean length as a fraction of the frame height: `2.0` gives shafts about half the screen long, `0.5` shafts that cross the whole frame. |
-| `light_shafts_tint` | Color | white | | Multiplies the shafts' color, which is otherwise the color of the sky that casts them. |
+| `light_shafts_tint` | Color | white | | Multiplies the shafts' colour, which is otherwise the colour of the sky that casts them. |
 
 The quality is a project setting, **Rendering > Environment > Light Shafts > Quality** (`rendering/environment/light_shafts/quality`): Low (16 samples per pixel), Medium (32, the default) or High (64). The shafts look the same at every quality; lower qualities are slightly noisier and cheaper.
 
@@ -51,7 +51,7 @@ The sky must be bright near the sun for anything to scatter: a `ProceduralSkyMat
 It is the radial blur of Kenny Mitchell, "Volumetric Light Scattering as a Post-Process" (GPU Gems 3, chapter 13), reformulated so the result does not depend on the sample count or the resolution:
 
 1. **Mask**, at a quarter of the frame's width and height: sky pixels (nothing drawn there) brighter than the threshold.
-2. **Radial blur**: each pixel takes the mean of the mask along the line toward the sun, weighting each point by `exp(-decay * distance)`, distances in frame heights. Each sample is itself averaged along the line, so a small, bright sun is never missed between samples.
+2. **Radial blur**: each pixel takes the mean of the mask along the line towards the sun, weighting each point by `exp(-decay * distance)`, distances in frame heights. Each sample is itself averaged along the line, so a small, bright sun is never missed between samples.
 3. **Composite**: the result, times intensity and tint, is added to the scene's light before depth of field, motion blur, auto exposure, glow and tonemapping, so the camera effects treat it as real light.
 
 ## Renderer support

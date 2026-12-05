@@ -17,7 +17,7 @@ When the folder has a `CharacterAssemblyManifest.json`, it supplies the clothing
 
 The importer has been tested with a single MetaHuman export. Its rig evaluation uses OpenRigLogic, Epic's open-source (MIT) DNA reader and rig evaluator.
 
-> **Note:** MetaHuman characters are subject to Epic's license terms. Read them before shipping a character in a project made with another engine.
+> **Note:** MetaHuman characters are subject to Epic's licence terms. Read them before shipping a character in a project made with another engine.
 
 ## Import options
 
