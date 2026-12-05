@@ -31,7 +31,7 @@ Which Godot 3D physics features Box3D supports, and how each one is mapped onto 
 | `BoxShape3D` | Supported | Box3D hull. |
 | `CylinderShape3D` | Approximated | Prism with `collisions/cylinder_hull_sides` sides (32 by default) inscribed in the cylinder, so the curved surface is very slightly smaller. |
 | `ConvexPolygonShape3D` | Supported | Box3D hull, at most 128 vertices, 128 faces and 128 edges. Flat or collinear point sets get a thickness of 0.01 m on each side (warning *Flat convex polygon shape*). Point sets that still fail print *Convex polygon shape hull*. |
-| `ConcavePolygonShape3D` | Partial | Box3D triangle mesh. Only collides on static bodies (see below). One-sided: `backface_collision` is not supported (warning *Back-face collision on concave polygon shapes*). |
+| `ConcavePolygonShape3D` | Partial | Box3D triangle mesh. Only collides on static bodies (see below). With `backface_collision` on, both sides of each triangle collide, as on Jolt. |
 | `HeightMapShape3D` | Approximated | Triangulated into a Box3D triangle mesh. Holes (NaN heights) are supported. Only collides on static bodies. |
 | `WorldBoundaryShape3D` | Approximated | A box `limits/world_boundary_shape_size` wide (2000 m by default) and up to 200 m thick, lying under the plane. Objects outside that box fall off. |
 | `SeparationRayShape3D` | Supported | Used only by motion queries (`CharacterBody3D`), as in Godot. No Box3D shape is built for it. |

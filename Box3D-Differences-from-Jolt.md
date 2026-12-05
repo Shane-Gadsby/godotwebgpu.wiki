@@ -10,7 +10,6 @@ Box3D implements the same `PhysicsServer3D` interface, so scenes and scripts run
 | `Generic6DOFJoint3D` limits | Any combination | Any combination | Mapped to a weld, ball or prismatic joint when the locked axes allow; otherwise not created |
 | 6DOF motors | Linear and angular | Angular only | Ignored, with a warning |
 | 6DOF springs | Supported | Not implemented | Ignored, with a warning |
-| Back-face collision on `ConcavePolygonShape3D` | Supported | Supported | Front faces only |
 | Debug contact points | Drawn | Drawn | Not drawn |
 | `CylinderShape3D` | True cylinder | True cylinder | 32-sided prism |
 | `WorldBoundaryShape3D` | Infinite plane | Infinite plane | 2000 m box |
