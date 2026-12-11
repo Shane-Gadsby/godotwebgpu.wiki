@@ -21,6 +21,7 @@
 - [Editor](HTML-CSS-UI-Editor)
 - [Performance](HTML-CSS-UI-Performance)
 - [Jam Cheatsheet](HTML-CSS-UI-Jam-Cheatsheet)
+- [Class Reference](HTML-CSS-UI-Class-Reference)
 
 **[Engine Additions](Engine-Additions)**
 - [Exporting with WebGPU](Engine-Additions-WebGPU-Export)
