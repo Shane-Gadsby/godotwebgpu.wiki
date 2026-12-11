@@ -1,0 +1,84 @@
+What a page costs to style, lay out and paint, what is incremental, and how to keep a screen cheap.
+
+## The numbers
+
+Measured natively on the module's perf test, a game screen of a HUD, a ten-column inventory grid and a list of rows:
+
+| Work | Time |
+| --- | --- |
+| Style and layout of the whole page, 1,219 elements, from scratch | 6.5 ms |
+| Style and layout after a localised edit (a class toggled, a text changed, a bar's width set) | 0.007 to 0.04 ms |
+
+The first is the cost of opening a screen, or of a change that touches everything (a viewport resize, a stylesheet reload).
+The second is the cost of what a game does every frame: update a health bar, flash a slot, change a counter. Those cost
+microseconds, so you can drive a HUD from script without thinking about it.
+
+The web template grows by 271 KB brotli (2.7 percent) for the wasm, and a project that has no `HtmlView` pays nothing at run
+time.
+
+## How a frame goes
+
+`HtmlView` runs four stages, and each runs only when something changed:
+
+```
+DOM changes --> style --> layout --> paint --> canvas items
+```
+
+- **Style** recomputes only the elements whose rules, classes, attributes or inherited values changed. Selector matching uses
+  an ancestor Bloom filter, and elements whose cascade picks the same declarations under the same parent style share one
+  computed style, so a long list of alike rows is cheap.
+- **Layout** is incremental where it can be confined: a change is laid out again inside the nearest enclosing box that has
+  a fixed pixel width and height (a block, flex or grid container in the normal flow), because nothing outside such a box
+  can see a change inside it. A change that could leak out, or that is not under any fixed-size box, lays out the whole
+  page. That is why fixed-size panels, slots and bars make edits cheap.
+- **Paint** produces a display list that is turned into canvas items, so culling, batching and the renderer's own cost are
+  those of ordinary 2D nodes.
+- Transitions and animations run on the style values they change and cost only the stages that value touches: `opacity` and
+  `transform` need no layout.
+
+Incremental style and incremental layout are tested to give exactly the result of a full pass
+(`--test --test-case="*[HtmlUI][Perf]*"`), so they are an optimisation you cannot see, not a different layout.
+
+## Keeping it cheap
+
+- **Change what changed.** Update the page when game state changes, not every frame. A `set_style("width", ...)` on a bar
+  costs microseconds; rebuilding a list with `inner_html` every frame costs a full layout of that list.
+- **Prefer classes to inline styles** for the look, and `transform` and `opacity` for movement and fades. Animating `width`,
+  `margin` or `top` lays out on every frame; animating `transform` does not.
+- **Fixed sizes make edits local.** Put a fixed `width` and `height` on the panels, slots and bars that change, so a change
+  inside one is laid out inside it and nothing else. An element that sizes to its content inside a content-sized parent can
+  send the change up the whole chain (see below).
+- **Do not create thousands of rows.** A list of a few hundred rows is fine. For more, keep a window of visible rows and
+  rewrite their text as the list scrolls, or page it.
+- **Cache `HtmlElement` handles** in `_ready()` rather than calling `query_selector()` per update.
+- **Avoid reading layout straight after writing it.** `get_bounding_rect()` after a change forces layout at that point.
+  Batch the writes, call `update_now()` once, then read.
+- **Big shadows and gradients are paint cost, not layout cost.** Dozens of large blurred `box-shadow`s on a Mobile or web
+  target are drawn like any other 2D shader work; keep them to the elements that need them.
+- **Fonts:** one `@font-face` per weight you use. Every distinct family, weight and size is shaped and cached once.
+
+## On the web
+
+The module runs the same code in the wasm build, in the no-threads, threaded and separate render thread exports. Style and
+layout run on the main thread with the game's scripts; paint submits canvas items, which the render thread (when separate)
+draws. On a phone, the costs above are several times larger, so the same rules count for more: fixed sizes, few elements
+changing at once, `transform` for movement.
+
+## Layout accuracy
+
+A faster layout would be worth little if it were wrong, so the other number to know is the parity one. Every box of 288
+fixture pages (block, inline, flex, grid, positioning, floats, forms and whole game screens) is compared with Chrome 159's
+`getBoundingClientRect()`, text fragments included, and all 288 match within 0.5 px. The harness is
+`modules/html_ui/tests/parity/run.sh`.
+
+## Still to come
+
+- Incremental layout under auto-sized ancestors. An edit inside an ancestor whose size depends on its content lays out the
+  ancestor chain; making that as local as the fixed-size case is open.
+- Style sharing across more siblings than it covers today.
+
+## See also
+
+- [HTML + CSS UI](HTML-CSS-UI)
+- [HTML + CSS UI Scripting](HTML-CSS-UI-Scripting)
+- [HTML + CSS UI CSS Support](HTML-CSS-UI-CSS-Support)

@@ -1,6 +1,6 @@
 Features this fork adds to the Godot engine and editor, apart from the WebGPU renderer itself.
 
-Braced GDScript and Box3D have their own sections: [Braced GDScript](Braced-GDScript), [Box3D Physics](Box3D-Physics).
+Braced GDScript, Box3D and the HTML and CSS UI have their own sections: [Braced GDScript](Braced-GDScript), [Box3D Physics](Box3D-Physics), [HTML and CSS UI](HTML-CSS-UI).
 
 ## Editor
 

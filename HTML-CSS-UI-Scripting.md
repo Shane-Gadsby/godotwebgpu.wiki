@@ -1,0 +1,341 @@
+How GDScript reads and changes an HTML UI: the `HtmlView`, the `HtmlElement` handles it gives you, and the events that
+come back.
+
+Names and behaviour follow the browser DOM where there is an equivalent, so DOM documentation answers most questions.
+Method names are `snake_case`, as in the rest of Godot.
+
+## HtmlView
+
+`HtmlView` is a `Control`.
+
+| Member | Meaning |
+| --- | --- |
+| `document: HtmlDocument` | The page. Set it in the inspector or from script |
+| `stylesheets: Array[CssStyleSheet]` | Extra author stylesheets, applied after the ones the page links |
+| `user_agent_stylesheet: bool` | Default `true`: the built-in defaults (headings are bold, buttons look like buttons) |
+| `focus_on_click: bool` | Default `true`: clicking a focusable element focuses it |
+| `mouse_passthrough_empty: bool` | Default `true`: a point over nothing but a transparent root or body lets the mouse through to what is under the view, so a HUD does not block the game |
+| `load_html_string(html, base_path = "")` | Load a page from a string. `base_path` is what relative links resolve against |
+| `add_stylesheet_string(css)` | Add a stylesheet from a string |
+| `clear_stylesheet_strings()` | Remove the ones added that way |
+| `get_document_element()`, `get_body()` | The `<html>` and `<body>` elements |
+| `get_element_by_id(id)` | An element, or `null` |
+| `query_selector(selectors)` | The first match, or `null` |
+| `query_selector_all(selectors)` | All matches, as `Array[HtmlElement]` |
+| `create_element(tag)` | A new element, not yet in the page. Add it with `append_child()` |
+| `get_computed_style(element, property)` | The resolved value as a string, as `getComputedStyle` gives it |
+| `focus_next_element(backward = false)` | Move focus like Tab (Shift+Tab with `true`) |
+| `move_focus(direction)` | Move focus spatially: the nearest focusable element up, down, left or right (`HtmlView.DIR_UP`, ...) |
+| `update_now()` | Run style and layout now instead of at the end of the frame |
+| `dump_layout()` | A `Dictionary` of every box, for tests |
+| signal `html_event(event)` | Every dispatched event, after it has gone through the page, unless it was stopped |
+
+Style and layout run lazily: they happen once per frame, if something changed. Changing the page from script is cheap,
+and ten changes in a frame cost one layout. The exception is anything that reads layout straight after a change, such as
+`get_bounding_rect()`, `focus()` or `scroll_into_view()` on an element you have only just created. Call
+`update_now()` first.
+
+```gdscript
+extends HtmlView
+
+func _ready() -> void:
+	update_now()
+	get_element_by_id("play").focus()
+```
+
+## HtmlElement
+
+An `HtmlElement` is a small handle: the view, the element's id inside it, and a generation counter. It is not the
+element itself, which has some consequences:
+
+- You may keep a handle as long as you like. When the element is removed from the page the handle becomes invalid;
+  `is_valid()` tells you. Calling other methods on an invalid handle prints an error and does nothing, it never crashes.
+- Two handles for the same element are two different objects, so `a == b` is `false`. Compare something the elements
+  share, such as an `id` or a `data-` attribute, or ask `a.matches("#save")`.
+- Handles are `RefCounted`. Store them in variables, arrays and dictionaries freely.
+
+### Reading and writing
+
+| Member | Meaning |
+| --- | --- |
+| `get_tag_name()`, `get_id()` | `"button"`, `"play"` |
+| `get_attribute(name)`, `set_attribute(name, value)` | Attributes as strings. `get_attribute` returns `""` when missing |
+| `has_attribute(name)`, `remove_attribute(name)` | |
+| `add_class(c)`, `remove_class(c)`, `has_class(c)` | The class list |
+| `toggle_class(c, force = null)` | Flip a class. Pass `true` or `false` to set it instead: `el.toggle_class("on", enabled)` |
+| `text_content` | Property. All the text inside, as plain text. Setting it replaces the children with one text node |
+| `inner_html` | Property. The element's contents as HTML. Setting it parses a fragment |
+| `outer_html` | Read-only. The element and its contents |
+| `set_style(property, value)` | An inline style: `el.set_style("width", "40%")`. An empty string removes it |
+| `get_style(property)` | The inline value only |
+| `get_computed_style(property)` | The resolved value, after the cascade |
+| `get_bounding_rect()` | `Rect2` of the border box in the view's space |
+
+Prefer classes to inline styles. A class keeps the look in the CSS file, where a designer (or you, tomorrow) will look
+for it. Use `set_style` for values that are numbers from the game, such as a bar's width.
+
+`text_content` never parses HTML, so it is the safe way to show a player's name or any text you did not write. Use
+`inner_html` only with markup you built yourself.
+
+### Tree
+
+| Member | Meaning |
+| --- | --- |
+| `get_parent()` | |
+| `get_children()` | `Array[HtmlElement]`, elements only |
+| `get_first_child()`, `get_last_child()` | |
+| `get_next_sibling()`, `get_previous_sibling()` | |
+| `get_child_count()` | |
+| `append_child(el)` | Add as the last child. An element already in the page is moved |
+| `insert_before(el, reference)` | Add before another child |
+| `remove()` | Take the element out of the page. It and its descendants become invalid |
+| `query_selector(s)`, `query_selector_all(s)` | Search inside this element |
+| `matches(s)`, `closest(s)` | Does it match; the nearest ancestor (or itself) that does |
+
+```gdscript
+# A grid of 24 slots, built from script.
+var grid := get_element_by_id("grid")
+for i in 24:
+	var slot := create_element("div")
+	slot.add_class("slot")
+	slot.set_attribute("data-index", str(i))
+	grid.append_child(slot)
+```
+
+To empty a container, set `inner_html = ""`. That drops the children and their listeners in one go.
+
+### Focus and scrolling
+
+| Member | Meaning |
+| --- | --- |
+| `focus()`, `blur()` | Move keyboard focus to the element, or away |
+| `click()` | Dispatch a `click` as if the element were pressed |
+| `scroll_into_view()` | Scroll every scrolling ancestor so the element is visible |
+
+A `div` is not focusable by default. Give it `tabindex="0"` to put it in the Tab order and make it reachable by the
+gamepad.
+
+### Form controls
+
+`input` (text, password, number, email, search, url, tel, checkbox, radio, range, button types), `textarea`, `select`,
+`progress` and `meter` are drawn by the view and styled by CSS. Text fields have a caret, selection, clipboard (Ctrl+A, C,
+X, V), undo (Ctrl+Z, Ctrl+Y), the IME and the virtual keyboard on phones and the web.
+
+| Member | Meaning |
+| --- | --- |
+| `value` | The live value. A text field's text, a range's number, the value of a `select`'s chosen option. Setting it fires no events |
+| `checked` | A checkbox or radio button. Checking a radio button unchecks the others with the same `name` in the same `form` |
+| `get_selection_range()`, `set_selection_range(start, end)`, `get_selected_text()` | The selection of a text field |
+
+A field's value also lives in the DOM (the `value` attribute, or a `textarea`'s text), so `:placeholder-shown`,
+`input[value=""]` and `inner_html` see it. `input` fires on every edit and `change` when a field loses focus, or Enter is
+pressed, with a different value. Enter in a text field clicks the form's submit button, or fires `submit` when it has no
+button and only one field; call `prevent_default()` in a `submit` listener, as the page decides what submitting does.
+Clicking a `label` focuses or clicks the control it names. A `select` opens a Godot `PopupMenu` under itself.
+
+## HtmlEvent
+
+An event is a `RefCounted` object passed to your handler.
+
+| Member | Meaning |
+| --- | --- |
+| `type` | `"click"`, `"mouseover"`, `"keydown"`, ... |
+| `target` | The element the event happened to (the deepest one under the pointer, for the mouse) |
+| `current_target` | The element whose listener is running now. Use this, not `target`, in a handler on a container |
+| `event_phase` | `1` capture, `2` at target, `3` bubble |
+| `bubbles`, `cancelable`, `default_prevented` | |
+| `stop_propagation()` | No further elements get the event |
+| `stop_immediate_propagation()` | Also stop the other listeners on this element |
+| `prevent_default()` | Cancel the built-in action (for example a link being followed) |
+| `position` | `Vector2`, view space |
+| `button`, `buttons` | Mouse button that changed, and the buttons held |
+| `key`, `code`, `keycode` | `key` is the DOM string (`"Enter"`, `"a"`), `code` is the physical key (`"KeyA"`), `keycode` is Godot's `Key` |
+| `shift_key`, `ctrl_key`, `alt_key`, `meta_key` | Modifiers |
+| `delta` | Wheel movement in pixels |
+| `input_event` | The original Godot `InputEvent`, or `null` |
+
+Event types: `click`, `dblclick`, `contextmenu`, `mousedown`, `mouseup`, `mousemove`, `mouseover`, `mouseout`,
+`mouseenter`, `mouseleave`, `pointerdown`, `pointerup`, `pointermove`, `wheel`, `keydown`, `keyup`, `focus`, `blur`,
+`focusin`, `focusout`, `input`, `change`, `submit`, `scroll`, `transitionend` and `animationend`.
+
+## Handling events
+
+There are three ways, and they combine.
+
+### 1. The `on:<event>` attribute
+
+Write the handler in the page and the method in the script:
+
+```html
+<button on:click="_on_play">Play</button>
+<div class="slot" on:mouseover="_on_slot_hover" on:mouseout="_on_slot_leave"></div>
+```
+
+```gdscript
+func _on_play() -> void:
+	get_tree().change_scene_to_file("res://level_1.tscn")
+
+func _on_slot_hover(event: HtmlEvent) -> void:
+	print(event.current_target.get_attribute("data-index"))
+```
+
+The attribute works for every event type: `on:` followed by the type. The method is looked up on the script of the
+`HtmlView` first, then on the scene's owner. If neither has it, you get a warning the first time the event fires. The
+method may take the event or nothing.
+
+The value is a method name only. It is not an expression, and it takes no arguments in the page. To pass data to a
+handler, put it in an attribute and read it from `event.current_target`:
+
+```html
+<button data-level="3" on:click="_on_level">Level 3</button>
+```
+
+```gdscript
+func _on_level(event: HtmlEvent) -> void:
+	var level := int(event.current_target.get_attribute("data-level"))
+```
+
+### 2. `add_event_listener`
+
+For elements you create from script, or when you want to remove the listener later:
+
+```gdscript
+slot.add_event_listener("click", _on_slot_clicked.bind(i))   # called as _on_slot_clicked(event, i)
+slot.remove_event_listener("click", callback)
+```
+
+The signature is `add_event_listener(type: String, callback: Callable, capture: bool = false)`. The callable receives the
+event first, then anything you `bind()`. A callable that takes no arguments is called without the event.
+
+Removing a listener needs the same `Callable` you added, and a `bind()` call makes a new one, so keep it in a variable if
+you will remove it.
+
+### 3. The `html_event` signal
+
+`HtmlView.html_event` fires for every event after the page has handled it, unless something stopped it. It is the place
+for a catch-all: sound effects on every click, logging, a debug overlay.
+
+```gdscript
+func _ready() -> void:
+	html_event.connect(func(e: HtmlEvent) -> void:
+		if e.type == "click" and e.target.closest("button"):
+			$ClickSound.play())
+```
+
+## Capture and bubble
+
+An event travels in three steps, as in a browser:
+
+1. **Capture.** From the document down to the target's parent. Only listeners added with `capture = true` run.
+2. **Target.** The element itself. Capture listeners run first, then the others, and the `on:` attribute counts as the
+   first non-capture listener.
+3. **Bubble.** From the target's parent back up to the document, for events whose `bubbles` is `true` (most are; `focus`,
+   `blur`, `mouseenter` and `mouseleave` are not).
+
+That makes one listener on a container enough for a whole list, which is how to handle a hundred slots without a hundred
+listeners:
+
+```gdscript
+func _ready() -> void:
+	get_element_by_id("grid").add_event_listener("click", _on_grid_click)
+
+func _on_grid_click(event: HtmlEvent) -> void:
+	var slot := event.target.closest(".slot")   # the click may have landed on an icon inside the slot
+	if slot:
+		select(int(slot.get_attribute("data-index")))
+```
+
+Capture is for the rarer case of stepping in before the target sees the event, for example to block clicks while a
+dialogue is open:
+
+```gdscript
+get_body().add_event_listener("click", func(e: HtmlEvent) -> void:
+	if modal_open and not e.target.closest("#dialogue"):
+		e.stop_propagation()
+		e.prevent_default(), true)
+```
+
+Call `stop_propagation()` to keep an event from reaching the parents, `prevent_default()` to cancel the built-in action.
+
+## Keyboard and gamepad
+
+Keyboard events go to the focused element, or to `<body>` when nothing is focused. Enter and Space on a focused button
+dispatch a `click`, so `on:click` handles the mouse, the keyboard and a gamepad's accept button with one attribute. The
+arrow keys and the D-pad move the focus between focusable elements (an arrow key scrolls instead where the page can
+scroll), and the gamepad's bottom face button (A, Cross) activates the focused element.
+
+Godot's own `ui_accept` and `ui_cancel` actions have no gamepad button in this engine, so a gamepad "Back" is yours to
+add: test for `InputEventJoypadButton` with `JOY_BUTTON_B` in `_unhandled_input()`, as `screens/screen_base.gd` in the
+`jam_ui` example does.
+
+Spatial navigation, giving a screen a starting focus, handing focus to a neighbouring Control, and styling the focus ring
+for a gamepad (`:-godot-gamepad`, `@media (input: gamepad)`) are described under
+[Godot extensions](HTML-CSS-UI-CSS-Support#gamepad-navigation).
+
+Handle Escape or a hotkey in the usual Godot way with `_unhandled_input()` on the script; the view does not consume keys
+it has no use for.
+
+## `<godot-slot>`
+
+`<godot-slot name="minimap"></godot-slot>` reserves a box in the page for a normal Godot `Control`. Add the Control as a
+**child of the `HtmlView`** and give it the same name as the slot (`name="minimap"` matches a node called `minimap`). The
+view sizes it to the slot's content box and moves it with the page, including inside a scrolling container.
+
+```html
+<godot-slot name="minimap" class="minimap"></godot-slot>
+```
+
+```css
+godot-slot { display: block; }
+.minimap { width: 9rem; height: 9rem; border: 3px solid #36426e; border-radius: 50%; }
+```
+
+```
+HtmlView
+└─ minimap (TextureRect)
+```
+
+Things to know:
+
+- The slot is an ordinary box. Style it like a `div`: size, margin, flex item, `display: none` to hide it. A hidden slot
+  hides its Control.
+- A child Control of the view that no slot names is hidden. The view lays out the page, so a stray child would draw at
+  `(0, 0)` over it.
+- The Control draws above the page, whatever the slot's `z-index`. Backgrounds and borders on the slot itself draw below it,
+  which makes them a good frame. `border-radius` and `overflow` do not clip a Control.
+- Use it for what HTML is bad at: a `SubViewportContainer` with a 3D preview, a `TextureRect` minimap, a `GraphEdit`, a
+  video player, a custom `_draw()` control.
+
+## Components
+
+<!-- TODO(lead): written ahead of the components work landing in parallel; correct or replace with the real API. -->
+A tag with a hyphen in its name (`<health-bar>`, `<item-slot>`) is a custom element. Components let a screen reuse a piece
+of markup, with its own styles and behaviour, under a name of your own. They are plain DOM elements to everything else on
+this page: you query them, listen to their events and style them like any other element.
+
+## Timers and the lifetime of a screen
+
+When you leave a screen, its `HtmlView` is freed and every element handle from it becomes invalid. A
+`get_tree().create_timer(1.0).timeout.connect(el.remove_class.bind("show"))` that fires after that prints an error. Make
+the timer a child of the view (a `Timer` node) so it goes when the screen does, or check `el.is_valid()` first.
+
+## Updating from game state
+
+Keep the page a view of your game state, and update it when the state changes, not every frame:
+
+```gdscript
+func _on_health_changed(hp: int, max_hp: int) -> void:
+	health_fill.set_style("width", "%d%%" % (100.0 * hp / max_hp))
+	health_fill.toggle_class("low", hp * 100 <= max_hp * 30)
+	health_text.text_content = "%d / %d" % [hp, max_hp]
+```
+
+Cache the elements you update often in variables (in `_ready()`) instead of calling `query_selector` each time. A CSS
+`transition` on the `width` makes the bar slide without any tween code.
+
+## See also
+
+- [HTML + CSS UI](HTML-CSS-UI)
+- [HTML + CSS UI CSS Support](HTML-CSS-UI-CSS-Support)
+- [HTML + CSS UI Jam Cheatsheet](HTML-CSS-UI-Jam-Cheatsheet)
+- [UI events](https://developer.mozilla.org/en-US/docs/Web/API/Event) (MDN), for the DOM behaviour these classes follow
