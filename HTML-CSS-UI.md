@@ -149,6 +149,7 @@ restyles without a restart. Script changes still need a restart, as for any scen
 
 | Page | Contents |
 | --- | --- |
+| [Manual](HTML-CSS-UI-Manual) | Step by step tutorials: a first menu, layout recipes, theming, events, forms, components, hosting Godot nodes, localisation, animation, debugging, export, performance and migrating from Control UI |
 | [Scripting](HTML-CSS-UI-Scripting) | `HtmlView`, `HtmlElement` and `HtmlEvent`, `on:<event>` attributes, listeners, capture and bubble, forms, keyboard and gamepad focus, `<godot-slot>` |
 | [CSS Support](HTML-CSS-UI-CSS-Support) | Selectors, properties, units and at-rules that work, what does not yet, and the Godot extensions |
 | [Editor](HTML-CSS-UI-Editor) | The UI main screen: preview, DOM tree, Styles panel, attributes, events and source patching |
