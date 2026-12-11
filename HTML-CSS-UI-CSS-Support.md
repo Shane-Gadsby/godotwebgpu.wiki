@@ -17,11 +17,13 @@ except custom elements (a tag with a hyphen in its name), which are the hook for
 
 Added most recently:
 
-<!-- TODO(lead): the tables, sticky, details and components bullets describe work landing in parallel; correct them if any does not land. -->
 - **Floats:** supported (`float` and `clear`, text wrapping around floats, floats inside inline and block formatting contexts).
-- **Tables:** supported (`<table>` and its parts, and `display: table` and its parts on any element).
-- **Sticky positioning:** supported (`position: sticky`).
-- **`<details>` and `<summary>`:** supported.
+- **Tables:** supported (`<table>` and its parts, and `display: table` and its parts on any element): automatic and
+  fixed layout, `colspan`, `rowspan`, `border-spacing`, `border-collapse`, `caption-side`, column widths and cell
+  `vertical-align`. Not yet: an inline table's baseline matches Chrome only roughly, and a caption sits inside the
+  table's border.
+- **Sticky positioning:** supported (`position: sticky`), against the nearest scroll container or the view.
+- **`<details>` and `<summary>`:** supported; a click on the summary toggles `open` and fires a `toggle` event.
 - **Components (custom elements):** supported; see [Scripting](HTML-CSS-UI-Scripting#components).
 
 ## Selectors
