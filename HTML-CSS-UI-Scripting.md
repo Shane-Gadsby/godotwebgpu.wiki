@@ -308,10 +308,84 @@ Things to know:
 
 ## Components
 
-<!-- TODO(lead): written ahead of the components work landing in parallel; correct or replace with the real API. -->
-A tag with a hyphen in its name (`<health-bar>`, `<item-slot>`) is a custom element. Components let a screen reuse a piece
-of markup, with its own styles and behaviour, under a name of your own. They are plain DOM elements to everything else on
-this page: you query them, listen to their events and style them like any other element.
+A component is a piece of UI you write once and use as its own tag: `<inventory-slot count="3">`. It is a `.html` file
+(the template, with a `<style>` block) and, if it needs code, a script with the same name beside it. Put both in
+`res://components/` and every `<name>.html` there whose name has a hyphen is registered as `<name>`, in every `HtmlView`.
+The tag needs the hyphen so it can never clash with a standard element. Change the folder in the project setting
+`html_ui/components/folder`, or register by hand:
+
+```gdscript
+HtmlView.register_component("inventory-slot", "res://ui/slot.html")  # script: res://ui/slot.gd or slot.gdb if it exists
+```
+
+When the page contains the tag, the template is put inside the element. There is no shadow DOM: the template's elements
+are ordinary children of the element, so `query_selector` and CSS selectors from the page see them.
+
+```html
+<!-- res://components/inventory-slot.html -->
+<style>
+	:host { display: flex; border: 2px solid #345; }
+	.icon { width: 2rem; height: 2rem; }
+	.count { font-weight: bold; }
+</style>
+<span class="icon"></span>
+<span class="count"></span>
+<slot></slot>
+```
+
+```html
+<inventory-slot count="3">Health potion</inventory-slot>
+```
+
+**Slots.** The element's own children move into the template's `<slot>`. A plain `<slot>` takes everything without a
+`slot` attribute; `<slot name="tip">` takes the children marked `slot="tip"`. Content inside a `<slot>` in the template
+is the fallback, shown when nothing was assigned. A child that no slot wants is removed. The moved children are the same
+elements as before, so ids, handles and listeners stay valid.
+
+**Scoped styles.** The component's `<style>` only applies inside its own instances, so `.icon` here does not touch an
+`.icon` elsewhere on the page. `:host` is the component element itself, and `:host(.big)` or `:host(:hover)` narrows
+it. A custom element is `display: inline` by default, so most components start with `:host { display: block }` or
+`flex`. Rules in the page win ties against the component's rules, which lets a screen restyle a component. Content you put
+into a slot sits inside the element and can be reached by the component's selectors. `@keyframes` names are global.
+
+**The script.** One instance of `name.gd` is made for each element. It can extend `RefCounted` or `HtmlComponent`, which
+adds a `host` property. All three methods are optional:
+
+```gdscript
+extends HtmlComponent
+
+func _ready(el: HtmlElement) -> void:
+	# Called once the template and the slotted children are in place. Nested components are ready first.
+	el.query_selector(".count").text_content = el.get_attribute("count")
+
+func _attribute_changed(name: String, old_value: String, new_value: String) -> void:
+	# After set_attribute() or remove_attribute() on the element. The old value is "" if it was absent.
+	if name == "count":
+		host.query_selector(".count").text_content = new_value
+
+func _removed() -> void:
+	pass  # the element was removed or the page replaced
+
+func _on_pick(event: HtmlEvent) -> void:
+	pass  # reachable from the template as on:click="_on_pick"
+```
+
+`on:click="_on_pick"` on an element of the template calls the component's script first, and only if it has no such method
+the screen's script, as for any page. Children you slotted in come from the page, so their `on:` handlers go to the
+screen's script. `element.get_component()` returns the script instance of an element (or `null`). Only
+`set_attribute()` and `remove_attribute()` report attribute changes: changing `class` through `add_class()` does not.
+
+**From script.** Components expand when the element joins the page, so this works the way you would hope:
+
+```gdscript
+var slot := create_element("inventory-slot")
+slot.set_attribute("count", "3")  # set the attributes first: _ready sees them
+$Grid.append_child(slot)           # expands here, _ready runs
+```
+
+Setting `inner_html` on a component element replaces what the template put there. Component scripts run in a game, and in
+the editor only when they are `@tool`. In an export, make sure the `.html`, `.gd` and `.css` files of your components are
+included (export all resources, or add the folder to the include filters), because nothing references them by path.
 
 ## Timers and the lifetime of a screen
 
