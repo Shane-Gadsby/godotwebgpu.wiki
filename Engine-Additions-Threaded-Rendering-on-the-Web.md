@@ -17,7 +17,7 @@ Game logic for the next frame runs while the render thread draws the current one
 
 With `variant/separate_render_thread` off, `rendering/driver/threads/thread_model` decides, as on other platforms.
 
-It was on by default until December 2026. It is now off by default because on a scene that is busy on the CPU it measured slower than the Safe model, and it is being investigated. Presets saved before the change keep the value they had.
+It was on by default until December 2026. It is off by default because, like thread support itself, it needs the page served with the cross-origin isolation headers. Turn it on per preset. Presets saved before the change keep the value they had.
 
 Thread-enabled exports need the page to be served with the cross-origin isolation headers (`Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`), as in upstream Godot. `progressive_web_app/ensure_cross_origin_isolation_headers` can provide them through the service worker.
 
