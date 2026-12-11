@@ -6,7 +6,7 @@ The start screen and fullscreen from the embedding page are off by default; an e
 
 | Option | Type | Default | Effect |
 |---|---|---|---|
-| `variant/separate_render_thread` | bool | `false` | Renders on a dedicated thread in a thread-enabled export. Shown only when `variant/thread_support` is enabled. See [Threaded Rendering on the Web](Engine-Additions-Threaded-Rendering-on-the-Web). |
+| `variant/separate_render_thread` | bool | `true` | Renders on a dedicated thread in a thread-enabled export. Shown only when `variant/thread_support` is enabled. See [Threaded Rendering on the Web](Engine-Additions-Threaded-Rendering-on-the-Web). |
 | `vram_texture_compression/separate_packs` | bool | `true` | Exports each VRAM compression family in its own pack, and the page downloads only the one the device can sample. Shown only when both `for_desktop` and `for_mobile` are enabled. See [Texture packs](#texture-packs). |
 | `html/fullscreen_on_first_tap` | bool | `true` | On phones and tablets, the first tap on the canvas puts the page in fullscreen. See [Orientation and fullscreen](#orientation-and-fullscreen). |
 | `rendering/occlusion_culling` | bool | `true` | Uses occlusion culling as the project sets it. Off turns `rendering/occlusion_culling/use_occlusion_culling` off for this export, saving its CPU cost in scenes where little is hidden; a script that sets `Viewport.use_occlusion_culling` itself still enables it. The web templates include the raycast module (Embree) either way, unlike stock Godot's, so the download does not change. |
