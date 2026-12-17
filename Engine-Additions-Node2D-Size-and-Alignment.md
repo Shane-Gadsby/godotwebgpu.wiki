@@ -43,6 +43,12 @@ The anchor button in the 2D toolbar, next to the align button, gives the selecte
 - An ancestor without a size that moves is followed too, so a node anchored to the viewport stays on it. A `Camera2D` does not move the viewport's rectangle: use a `CanvasLayer` for things fixed to the screen.
 - Each preset is one undo step, from the toolbar or the inspector.
 
+### Keeping the aspect ratio
+
+**Full Rect** stretches each axis on its own, so a sprite is distorted when the window has another shape. The **Aspect** choice in the same popup (and `layout_aspect` in the inspector) keeps the ratio: **Fit** (as large as fits, letterboxed), **Cover** (covers the whole area, reaching past it on one axis), **Width Controls Height** and **Height Controls Width**. The ratio is the content's (a sprite's texture, so the scale stays uniform) or the box's, unless `layout_aspect_ratio` is set; `layout_aspect_alignment` places the node in the space left over (centred by default). The anchors and offsets keep describing the area, so **Stretch** brings the old result back.
+
+`Control` has the same three properties and the same **Aspect** choice in its anchor menu. There the ratio defaults to the minimum size's (a `TextureRect`'s texture); a child of a `Container` is placed by the container, so use an `AspectRatioContainer` there. Upstream Godot has no equivalent: anchors there always stretch.
+
 ## Scripting
 
 | Member | What it does |
@@ -58,6 +64,7 @@ The anchor button in the 2D toolbar, next to the align button, gives the selecte
 | `set_layout_anchors_preset(preset, keep_offsets)`, `set_layout_offsets_preset(preset, margin)` | The two halves of it, as on `Control` |
 | `layout_anchor_left` (and top, right, bottom), `set_layout_anchor(side, anchor, keep_offset)` | The anchors, saved only in anchors mode |
 | `layout_offset_left` (and top, right, bottom), `set_layout_offset(side, offset)` | The offsets, saved only in anchors mode |
+| `layout_aspect`, `layout_aspect_ratio`, `layout_aspect_alignment` | Keeping the aspect ratio inside the anchored area; `LAYOUT_ASPECT_*` constants on `CanvasItem` (`Control` has the same properties) |
 | `update_layout_anchors()` | Applies the anchors now; rarely needed, since they follow on their own |
 
 `Control` has `align_in_parent()` and `get_aligned_position()` too. The `LAYOUT_ALIGN_*` constants belong to `CanvasItem`, so `Node2D.LAYOUT_ALIGN_END`, `Control.LAYOUT_ALIGN_END` and a bare `LAYOUT_ALIGN_END` inside either script all work.
