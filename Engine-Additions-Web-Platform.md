@@ -20,7 +20,12 @@ Some routine messages that were warnings are now verbose-only, such as the note 
 
 ## Canvas scaling
 
-The default HTML shell renders the canvas at the project's configured resolution and scales it to fill as much of the browser window as possible while keeping its aspect ratio, centred and letterboxed. The scaling uses a CSS transform, so mouse and touch positions stay correct. The default shell sets the canvas resize policy to **Project** for this, regardless of `html/canvas_resize_policy`; a custom shell is not affected. It refits whenever the canvas changes size, including after `DisplayServer.window_set_size()` and when an embedding page's fullscreen ends.
+The default HTML shell follows the export preset's `html/canvas_resize_policy`.
+
+- **Adaptive** (the default): the canvas fills the browser window in device pixels, and the project's stretch settings decide how the game fills it, as in a native window. Use this for sharp text and pixel art: for pixel art, the `canvas_items` stretch mode with the `integer` scale mode.
+- **Project**: the canvas is drawn at the project's configured resolution, and the shell scales it to fill as much of the browser window as possible while keeping its aspect ratio, centred and letterboxed. The browser enlarges the picture, so text and pixel art come out soft or uneven. The scaling uses a CSS transform, so mouse and touch positions stay correct. It refits whenever the canvas changes size, including after `DisplayServer.window_set_size()` and when an embedding page's fullscreen ends. Official Godot leaves a Project-sized canvas unscaled.
+
+Until December 2026 the shell forced **Project** whatever the preset said, so exports were always drawn at the project's base resolution and enlarged by the browser.
 
 ## Loading progress
 
