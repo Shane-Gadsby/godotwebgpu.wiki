@@ -1,8 +1,8 @@
-A width and a height on every `Node2D`, and one-click alignment inside the parent.
+A width and a height on every `Node2D`, one-click alignment inside the parent, and anchors (**Full Rect** and the other presets) that keep a 2D node in place when its parent or the window is resized.
 
 ## Overview
 
-In upstream Godot only `Control` nodes have a size and alignment presets. In this fork every `Node2D` has a **Layout** group in the inspector with a **Width** and a **Height**, and the 2D editor's toolbar has an align button for the selected 2D nodes and Controls. Aligning sets the position once: nothing follows the parent afterwards. For layout that follows, put `Control` nodes under the `Node2D`: they anchor to its size and follow it, as they would a `Control` parent.
+In upstream Godot only `Control` nodes have a size and alignment presets. In this fork every `Node2D` has a **Layout** group in the inspector with a **Width** and a **Height**, and the 2D editor's toolbar has an align button for the selected 2D nodes and Controls. Aligning sets the position once. For layout that follows, anchor the `Node2D` with the same presets a `Control` has (see [Anchoring a Node2D](#anchoring-a-node2d)), or put `Control` nodes under it: they anchor to its size and follow it, as they would a `Control` parent.
 
 ## Width and height
 
@@ -33,6 +33,16 @@ Select 2D nodes or Controls and click the align button in the toolbar. There are
 
 A node aligns inside its closest ancestor that has a size (a `Node2D` or a `Control`), or inside the viewport when there is none. Rotated and flipped nodes align by their outer edges.
 
+## Anchoring a Node2D
+
+The anchor button in the 2D toolbar, next to the align button, gives the selected `Node2D`s the same presets as a `Control`'s **Layout** menu, with a margin. The node then follows the rectangle it is anchored to: its closest ancestor that has a size, or the viewport when there is none (the blue rectangle in the editor). Typical uses: a background that covers the whole window, a bar along one edge, a minimap in a corner.
+
+- **Full Rect** and the **Wide** presets stretch the node; the corner, edge and **Center** presets keep its size.
+- How it follows a new size depends on the node, as for the width: a `Sprite2D` or a `Polygon2D` is scaled (and stays scaled to fit when its texture changes), a plain `Node2D` resizes its box, and a `CollisionShape2D` keeps its size and sits at the top left.
+- The inspector's **Layout** group gets a **Mode** (**Position** or **Anchors**), an **Anchors Preset**, and the **Anchor Points** and **Anchor Offsets**, which work as on a `Control`, measured on the node's layout rectangle with its scale and without its rotation. Moving or resizing an anchored node changes its offsets and keeps its anchors. **Position** stops following.
+- An ancestor without a size that moves is followed too, so a node anchored to the viewport stays on it. A `Camera2D` does not move the viewport's rectangle: use a `CanvasLayer` for things fixed to the screen.
+- Each preset is one undo step, from the toolbar or the inspector.
+
 ## Scripting
 
 | Member | What it does |
@@ -43,17 +53,27 @@ A node aligns inside its closest ancestor that has a size (a `Node2D` or a `Cont
 | `get_layout_rect()` | The rectangle in the node's own coordinates |
 | `align_in_parent(horizontal, vertical, margin)` | Moves the node. Each axis takes `LAYOUT_ALIGN_KEEP`, `LAYOUT_ALIGN_BEGIN`, `LAYOUT_ALIGN_CENTER` or `LAYOUT_ALIGN_END` |
 | `get_aligned_position(horizontal, vertical, margin)` | The position `align_in_parent()` would set, for a tween |
+| `layout_mode` | `LAYOUT_MODE_POSITION` (the default) or `LAYOUT_MODE_ANCHORS` |
+| `set_layout_anchors_and_offsets_preset(preset, margin)` | Anchors the node with a `Control.PRESET_*` preset and follows from then on; works before the node is in the tree |
+| `set_layout_anchors_preset(preset, keep_offsets)`, `set_layout_offsets_preset(preset, margin)` | The two halves of it, as on `Control` |
+| `layout_anchor_left` (and top, right, bottom), `set_layout_anchor(side, anchor, keep_offset)` | The anchors, saved only in anchors mode |
+| `layout_offset_left` (and top, right, bottom), `set_layout_offset(side, offset)` | The offsets, saved only in anchors mode |
+| `update_layout_anchors()` | Applies the anchors now; rarely needed, since they follow on their own |
 
 `Control` has `align_in_parent()` and `get_aligned_position()` too. The `LAYOUT_ALIGN_*` constants belong to `CanvasItem`, so `Node2D.LAYOUT_ALIGN_END`, `Control.LAYOUT_ALIGN_END` and a bare `LAYOUT_ALIGN_END` inside either script all work.
 
 ```gdscript
 $Sprite2D.layout_width = 96
 $Sprite2D.align_in_parent(Node2D.LAYOUT_ALIGN_END, Node2D.LAYOUT_ALIGN_END, Vector2(16, 16))
+
+# Always cover the window, and keep a badge 16 pixels from the bottom-right corner.
+$Background.set_layout_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+$Badge.set_layout_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, 16)
 ```
 
 The names carry a `layout_` prefix because GDScript refuses a script variable that has the name of a native property. A plain `size` or `width` on `Node2D` would have stopped every existing 2D script that declares one from compiling.
 
-A scene that uses these properties opens in official Godot, which ignores them. Scripts that use them do not run there.
+A scene that uses these properties opens in official Godot, which ignores them, so anchored nodes stay where they were saved and do not follow. Scripts that use them do not run there.
 
 ## See also
 
