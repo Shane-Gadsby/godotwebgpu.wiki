@@ -107,7 +107,7 @@ can only hold a scale that works and occasionally try the next one.
 | Renderer | Scaling modes | GPU time |
 |---|---|---|
 | Forward+ (desktop, web) | Bilinear, FSR 2, TAA; FSR 1.0 natively | yes (web: with `timestamp-query`) |
-| Mobile | Bilinear (FSR 1.0 natively) | yes on native |
+| Mobile | Bilinear (FSR 1.0 falls back to it) | yes on native |
 | Compatibility | Bilinear | desktop OpenGL yes; WebGL / OpenGL ES no (frame time) |
 
 **Other limits:**

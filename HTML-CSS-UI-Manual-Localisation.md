@@ -1,6 +1,6 @@
 In this tutorial you will make a screen that changes language at run time, including a language that reads right to left.
 
-This page says plainly what works today and what does not. There is no automatic translation of page text yet: you put keys in the page and the script writes the translated text in. That is a small amount of code, and this page has all of it.
+> **Note:** Pages now translate themselves. The text of a page, and its `placeholder`, `title`, `alt` and `aria-label` attributes, are looked up in Godot's translations as a `Control`'s text is, `data-tr` names a key, and `lang` and the layout's direction follow the locale. A new project needs none of the script below. The sample still works, and shows how to do it by hand when you turn the automatic translation off (`auto_translate_mode`, `auto_lang` and `auto_direction` on the view).
 
 You will learn:
 
@@ -23,12 +23,11 @@ You will learn:
 | Complex scripts, ligatures, right to left text, fallback fonts | Work: text is shaped by the engine's text server, as in Godot's own controls |
 | `lang` attribute and the `:lang()` selector | Work |
 | Mirroring a layout with `direction: rtl` | Works |
-| Automatic translation of the text in a page | Not there yet |
-| Plurals and message context written in the page | Not there yet |
-| The `dir` attribute on its own mirroring the layout | Not there yet: set the `direction` property |
-| Per-script font fallback chosen for you, number and date formats | Not there yet |
-
-The last four rows are planned, not built. Nothing in this manual depends on them.
+| Automatic translation of the text in a page | Works, and is on by default. `translate="no"` leaves an element alone |
+| Plurals and message context written in the page | Work: `data-tr-plural` with `data-tr-n`, and `data-tr-context` |
+| `lang` and `dir` on the root element | Follow the locale by themselves |
+| Number, currency, percent, date and relative time formats | Work in `{{ }}` and `bind:` expressions: `format_number()`, `format_currency()`, `format_percent()`, `format_date()`, `format_relative_time()` |
+| Fallback fonts by language | Set in **Project Settings > Html Ui > Text** |
 
 ## 1. The page: keys, with a default
 
@@ -63,7 +62,7 @@ The last four rows are planned, not built. Nothing in this manual depends on the
 </html>
 ```
 
-Every element with text has a `data-tr` attribute naming its translation key, and the English text as the default content. If the script never runs, or a key is missing, the page still reads sensibly. The name `data-tr` is a convention of this sample, not a feature of the module: the attribute means whatever your script says it does.
+Every element with text has a `data-tr` attribute naming its translation key, and the English text as the default content. If the script never runs, or a key is missing, the page still reads sensibly. `data-tr` is also what the automatic translation reads, so the same page works without the script.
 
 `loc/loc.css`:
 
@@ -161,7 +160,7 @@ How it works:
 - **`lang`.** `_translate()` sets `lang` on `<html>`, so `:lang(fr)` and `:lang(ar)` rules apply. In the CSS the French primary button is upper case, and the Arabic title has no letter spacing (letter spacing breaks the joined letters of Arabic). This is how to give a language its own look or its own font: `:lang(ja) { font-family: "Noto Sans JP", sans-serif; }`.
 - **Right to left.** `TextServer.is_locale_right_to_left()` says whether the locale is, and the script sets `direction: rtl` on `<html>`. The whole page mirrors: the flex rows run from the right, the text lines up on the right and the language chips go the other way. Nothing in the CSS mentions left or right, which is the reason to use `flex` and `text-align: start` (the default) rather than `left`.
 
-> **Note:** The `dir` attribute alone did not change the direction when this page was written. Set the `direction` property, as the sample does.
+> **Note:** With `auto_direction` on, the default, the view sets `dir` on the root element from the locale, and the page mirrors without this line.
 
 > **Warning:** Arabic and other scripts need a font that has the glyphs. The screenshots used a system font on a desktop. On the web, system fonts are not available to the engine: declare an `@font-face` for each script you ship, and see the [Styling and theming](HTML-CSS-UI-Manual-Styling-and-Theming#5-fonts) page.
 

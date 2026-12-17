@@ -184,24 +184,29 @@ where the focus goes, so a grid navigates as a grid.
 
 ## Not supported yet
 
-If a stylesheet uses these, the declaration or rule is ignored, and the rest of the page works.
+Most of what this page once listed here works now: filters, 3D transforms, `:has()`, container queries, `@layer`, multi-column layout, subgrid, vertical writing, scroll snapping, counters and inline `<svg>` among them. A declaration with one of these is dropped, `get_css_warnings()` says so, and the rest of the page works.
 
-| Area | Missing |
+| Missing | Instead |
 | --- | --- |
-| Layout | Multi-column layout, subgrid, masonry |
-| Writing | Vertical writing modes, `ruby`, `text-orientation` |
-| Effects | `filter`, `backdrop-filter`, `mix-blend-mode`, `clip-path`, `mask`, `text-stroke`, `box-reflect` |
-| Transforms | 3D transforms (`perspective`, `rotateX`, `translateZ`, `preserve-3d`), the individual `translate`, `rotate` and `scale` properties |
-| Selectors | `:has()`, `:visited` (never matches), `::first-line`, `::first-letter`, `::backdrop` |
-| At-rules | Container queries (`@container` is parsed but never matches; the container properties are ignored), `@layer` (contents are ignored), `@scope`, `@starting-style`, `@view-transition` |
-| Scrolling | `scroll-snap-*`, `scroll-behavior`, scroll-driven animations, styling of scrollbars |
-| Forms | Most form control styling hooks: `appearance`, `accent-color`, `caret-color`, `resize`; `<select multiple>` and `size` (drawn as a drop-down), `reset` buttons, date/colour/file inputs, validation (`required`, `pattern`, `:invalid`) |
-| Scripting | JavaScript. `<script>` elements, `javascript:` URLs and inline `onclick="..."` code do nothing. Use `on:click="_method"` instead, which names a GDScript method |
-| Other | Counters (`counter-reset`, `counter-increment`, `counter()`), presentational attributes (`bgcolor`, `align` and the like on HTML elements; use CSS), MSDF font rendering, `@font-face` `unicode-range`, `env()`, `image-set()`, `<canvas>`, `<video>`, `<iframe>`, `<svg>` (use `<img>` with a raster image or a `<godot-slot>`) |
-
-If you need one of them in a jam, there is nearly always a way around: a counter is a value you write from script, a
-container query is a class you set from script, a filter is a pre-baked image or a `<godot-slot>` hosting a Godot Control with a shader. The
-[Jam Cheatsheet](HTML-CSS-UI-Jam-Cheatsheet) has the common ones.
+| `zoom` | Scale with `transform`. |
+| `all: unset` | Reset properties by name. |
+| `will-change` | Nothing: the engine decides. |
+| `interpolate-size`, `calc-size()` | Give a panel that opens a fixed height to animate to. |
+| `field-sizing: content` | Size the field yourself. |
+| `text-box-trim`, `text-box-edge`, `initial-letter`, `text-autospace`, `hanging-punctuation`, `text-justify`, `font-synthesis`, `font-optical-sizing`, `font-size-adjust`, `font-palette` | Use another font or adjust the line height. |
+| `corner-shape` | Use `border-radius` or `clip-path`. |
+| `shape-outside` | Text does not wrap around a shape. |
+| `height: stretch` | Use a flex or grid layout. |
+| `if()`, `sibling-index()`, `sibling-count()`, `random()` | Pass an index as a custom property. |
+| `sin()`, `cos()`, `abs()`, `mod()`, `pow()`, `hypot()` and the other math functions beyond `calc()`, `min()`, `max()`, `clamp()`, and `round()` | Compute the value in script. |
+| Relative color syntax (`rgb(from red r g b)`) and `contrast-color()` | Use `color-mix()`. |
+| `attr()` outside `content` | Use a custom property. |
+| `cross-fade()`, `paint()`, `element()` | Use an image or a `-godot-material`. |
+| `container-type: scroll-state` | Use a script and a class. |
+| `scroll-marker-group`, `reading-flow`, `overflow-clip-margin`, `overflow-anchor`, `animation-composition`, `view-transition-class`, `transform-box`, `margin-trim` | Not available. |
+| `::part()`, `:state()`, `:autofill`, `text-decoration-skip-ink` | Not available. |
+| `@namespace`, `@page`, `@font-feature-values`, `@custom-media`, `@function` | Not available. A `prefers-reduced-sound` media feature does not exist either: use `-godot-prefers-reduced-sound`. |
+| JavaScript: `<script>` elements, `javascript:` URLs and inline `onclick="..."` code | `on:click="_method"`, which names a GDScript method |
 
 ## See also
 

@@ -25,7 +25,7 @@ print(i)}
 }
 ```
 
-it writes this with the default `js` preset:
+it writes this with the `js` preset:
 
 ```gdscript
 var speed = 3
@@ -97,7 +97,11 @@ The formatter refuses code that does not parse, and reports the first error with
 
 ## Presets
 
-| Setting | `js` (default for `.gdb`) | `godot` (default for `.gd`) |
+The default, for `.gd` and `.gdb` files alike, is `rider`: the layout that JetBrains Rider's GDScript formatter gives with its
+default code style. It keeps operators, comments, `elif` and trailing commas as written, indents with tabs and wraps at 120. The
+other two are stricter:
+
+| Setting | `js` | `godot` |
 | --- | --- | --- |
 | Indentation | 4 spaces | tabs |
 | Continuation inside `( )` | +1 level | +2 levels |
@@ -149,7 +153,7 @@ setting is then ignored.
 | `end_of_line` | `lf`, `crlf` | Line endings |
 | `insert_final_newline` | `true`, `false` | End the file with a line break |
 | `max_line_length` | number, `off` | Wrap longer lines; `off` never wraps |
-| `gdscript_preset` | `js`, `godot` | The preset the other keys adjust |
+| `gdscript_preset` | `rider` (default), `js`, `godot` | The preset the other keys adjust |
 | `gdscript_operator_style` | `keep`, `words`, `symbols` | `and`/`or`/`not` or `&&`/`\|\|`/`!` |
 | `gdscript_comment_style` | `keep`, `hash`, `slashes` | `#`/`##` or `//`/`///` |
 | `gdscript_elif_style` | `keep`, `elif`, `else_if` | `elif` or `else if` |
@@ -196,7 +200,7 @@ godot --headless --gdscript-format --stdin --stdin-path player.gdb --range 10:24
 | --- | --- |
 | `--check` | Write nothing; exit with status 1 if a file would change |
 | `--diff` | With `--check`, print what would change as a unified diff |
-| `--preset godot\|js` | Use this preset instead of the one `.editorconfig` names |
+| `--preset rider\|godot\|js` | Use this preset instead of the one `.editorconfig` names |
 | `--indent-style tab\|space`, `--indent-size <n>` | Override `.editorconfig`; editors pass their own indentation this way |
 | `--stdin` | Format standard input to standard output |
 | `--stdin-path <path>` | The file the input belongs to: its extension selects `.gd` or `.gdb` rules and its folder selects the `.editorconfig`. Without it, the input is treated as a `.gd` file |
@@ -229,10 +233,10 @@ Conversion is lossless in both directions. Before writing anything, the converte
 same syntax tree as the input, and leaves the file alone with
 `Internal converter error: the converted code would not mean the same thing` when it does not.
 
-- **`.gd` to `.gdb`** replaces indented blocks with braces and applies the target file's style (the `js` preset unless
+- **`.gd` to `.gdb`** replaces indented blocks with braces and applies the target file's style (the `rider` preset unless
   `.editorconfig` says otherwise). Expressions such as `a if c else b` and `and`/`or`/`not` stay as written unless
   the style rewrites them.
-- **`.gdb` to `.gd`** writes indented GDScript in the target's style (the `godot` preset by default) and turns every
+- **`.gdb` to `.gd`** writes indented GDScript in the target's style (the `rider` preset by default) and turns every
   braced-only spelling into its `.gd` form: `c ? a : b` becomes `a if c else b`, `(x) => x * 2` becomes
   `func(x): return x * 2`, `//` becomes `#`, and `/** */` becomes `##` lines.
 
@@ -258,7 +262,7 @@ godot --headless --gdscript-convert to-gd --stdin --stdin-path a.gdb < a.gdb > a
 | `to-gdb`, `to-gd` | Direction (required, first) |
 | `--replace` | Remove the originals and move their `.uid` files to the new names |
 | `--keep-lines` | Keep every statement on the line it was on, which makes a diff easier to review |
-| `--preset godot\|js` | Style of the output, instead of the one `.editorconfig` gives the target file |
+| `--preset rider\|godot\|js` | Style of the output, instead of the one `.editorconfig` gives the target file |
 | `--stdin`, `--stdin-path <path>` | Convert standard input to standard output |
 
 Unlike the editor action, the command line does not rewrite paths in scenes, resources or other scripts. Use the
@@ -289,7 +293,7 @@ length of a JSON object, followed by the object:
 | `mode` | `format` (default), `to-gd`, `to-gdb` (convert) or `version` |
 | `ranges` | A list of `[first, last]` line pairs, as `--range` |
 | `indent_style`, `indent_size` | As the command-line options |
-| `preset` | `godot` or `js` |
+| `preset` | `rider`, `godot` or `js` |
 | `keep_lines` | For conversion, as `--keep-lines` |
 
 The response is `{"id", "ok": true, "text"}`, with a `note` when the fallback described above was used, or
