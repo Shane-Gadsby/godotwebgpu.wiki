@@ -24,6 +24,10 @@ Braced GDScript, Box3D and the HTML and CSS UI have their own sections: [Braced 
 - [Web Platform Behaviour](Engine-Additions-Web-Platform): a warning channel in the browser console, Screen Wake Lock, orientation lock, canvas scaling, a loading bar that covers engine startup.
 - [Web Audio](Engine-Additions-Web-Audio): Sample playback (the web default) brought in line with `AudioServer`, and warnings for what it cannot do.
 
+## Audio
+
+- [Audio One-Shots](Engine-Additions-Audio-One-Shots): `play_audio_one_shot()` on any 2D node, `Control` or 3D node plays a clip once on a bus by name, at the node's position or another, with optional settings, and cleans up after itself.
+
 ## Rendering
 
 - [Camera](Engine-Additions-Camera): a real camera's lens, sensor, processing and monitor on `CameraAttributes`, `Camera3D` and `Environment`: sensor formats and lens optics, bokeh shapes, tilt-shift and glare, the Panini projection, motion blur and rolling shutter, metering modes, auto white balance and local exposure, film grain and camera LUTs, in-camera noise reduction and sharpening, monitoring overlays, autofocus and handheld shake. A table there shows which renderers support each.
