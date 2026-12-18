@@ -26,6 +26,8 @@ documentation, warnings, breakpoints and the debugger. For `.gdb` files:
 - **New scripts.** The Create Script dialog accepts a `.gdb` path. **Project Settings > Editor > Script > Braced
   GDScript By Default** (an advanced setting) makes `.gdb` the default extension for new GDScript files. Script
   templates, including your own in `res://script_templates/`, are converted to braces when used for a `.gdb` file.
+- **Signal callbacks.** Connecting a signal from the **Node** dock writes the new function with braces, and finds an
+  existing one in a `.gdb` file instead of adding it again.
 - **Converting.** Right-click scripts or folders in the FileSystem dock: **Convert to Braced GDScript (.gdb)** or
   **Convert to GDScript (.gd)**. References in scenes, resources, project settings and other scripts follow.
 - **Code regions.** `#region` and `#endregion` fold as in `.gd` files.
