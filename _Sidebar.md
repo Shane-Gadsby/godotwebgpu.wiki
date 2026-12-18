@@ -43,6 +43,7 @@
 - [Editor Default Folders](Engine-Additions-Editor-Default-Folders)
 - [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists)
 - [Node2D Size and Alignment](Engine-Additions-Node2D-Size-and-Alignment)
+- [Node2D Pointer Input](Engine-Additions-Node2D-Pointer-Input)
 - [Script Editor Input](Engine-Additions-Script-Editor-Input)
 - [Web Export Options](Engine-Additions-Web-Export-Options)
 - [Shader Baking](Engine-Additions-Shader-Baking)
