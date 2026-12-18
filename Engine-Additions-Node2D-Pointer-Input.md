@@ -50,7 +50,7 @@ For a sprite's opaque pixels only, turn on **Pointer > Pixel Perfect** on the `S
 
 ## Which node gets the event
 
-The one drawn on top, `Node2D` or `Control`, compared the way the renderer draws them: canvas layer, then `z_index`, then the tree (children over parents unless `show_behind_parent`, later siblings over earlier ones, and lower nodes over higher ones under a y-sorted parent). So a `Node2D` over a `Panel` takes the click, and a `Button` inside a `Node2D` takes it from the `Node2D`. Controls keep the GUI's own order among themselves, which leaves `z_index` out.
+The one drawn on top, `Node2D` or `Control`, compared the way the renderer draws them: canvas layer, then `z_index`, then the tree (children over parents unless `show_behind_parent`, later siblings over earlier ones, and lower nodes over higher ones under a y-sorted parent). So a `Node2D` over a `Panel` takes the click, and a `Button` inside a `Node2D` takes it from the `Node2D`. Among themselves, Controls follow `z_index` only with **Input Follows Z Index** on (`gui/common/input_follows_z_index`, **GUI > Common** in the Project Settings). New projects have it on, the editor always does, and a project brought over from official Godot keeps the tree order until you turn it on. Before you do, look for a `ColorRect` or `Panel` with a `z_index` drawn over buttons: their mouse filter is **Stop** by default, so they'd start taking the clicks. Set it to **Ignore**.
 
 ## Tooltips
 
@@ -85,7 +85,9 @@ A parent set to **Pass** gets asked when the node under the pointer doesn't star
 
 `input_focus_mode` (**Input Focus > Mode**): **Click** takes the focus on a click, **All** also by `ui_left`/`ui_right`/`ui_up`/`ui_down` (the nearest such node that way) and `ui_focus_next`/`ui_focus_prev` (tree order). The focused node gets keys, gamepad buttons and actions first, through the `focused_input` signal or `_focused_input(event)`; handle the event to stop it moving the focus. There's `grab_input_focus()`, `release_input_focus()`, `has_input_focus()` and the `input_focus_entered` and `input_focus_exited` signals for drawing a highlight.
 
-One focus per window: a Control grabbing it takes it from the `Node2D` and the other way round. The `ui_*` actions only move between `Node2D` nodes; call a Control's `grab_focus()` from `_focused_input()` to hand over.
+One focus per window: a Control grabbing it takes it from the `Node2D` and the other way round. The `ui_*` actions move it between `Node2D`s and focusable Controls both ways; from a Control, the GUI's own pick stands unless a focusable `Node2D` is nearer that way (or comes first in the tree).
+
+On their own the actions stay on one canvas, so a HUD in a `CanvasLayer` never swaps the focus with the world under the camera, and a gamepad can't wander out of a pause menu into the level. To link them on purpose, set a neighbour: **Input Focus > Neighbor Left** and the rest, **Next** and **Previous** on a `Node2D` (`input_focus_neighbor_left`, `input_focus_next`, ...), or the usual **Focus** neighbours on a Control. Either can point at a `Node2D` or a Control, anywhere.
 
 ## Lots of nodes
 
@@ -95,11 +97,6 @@ From 64 nodes with pointer input in a viewport, the ones keeping still are found
 
 `CollisionObject2D` (and so `Area2D`) keeps its own `input_event`, `mouse_entered` and `mouse_exited` from physics picking. This is separate, hence the `pointer_` names. It needs no body, shape or project setting, and it follows the draw order rather than the physics shapes. Physics picking runs after it, so a node set to **Stop** keeps the event from an `Area2D` underneath.
 
-## Limitations
-
-- Controls keep the GUI's own order among themselves, which leaves `z_index` out.
-- Focus navigation by the `ui_*` actions stays among `Node2D` nodes.
-
 ## Where it lives
 
-`Node2D` (`scene/2d/node_2d.*`) holds the properties and signals; `Viewport` (`scene/main/viewport.cpp`, the `_pointer2d_*` functions) keeps the list of nodes with pointer input on, the hover and the captured pointers, and compares them with the `Control` under the pointer by `Viewport::canvas_item_draws_above()`. The spatial index is `Viewport::Pointer2D` (a `DynamicBVH` per canvas); `CanvasItem::_pointer_bounds_changed()` tells it when a node moves or resizes. Unit tests: `--test --test-case="*Pointer input*"`.
+`Node2D` (`scene/2d/node_2d.*`) holds the properties and signals; `Viewport` (`scene/main/viewport.cpp`, the `_pointer2d_*` functions) keeps the list of nodes with pointer input on, the hover and the captured pointers, and compares them with the `Control` under the pointer by `Viewport::canvas_item_draws_above()`. The spatial index is `Viewport::Pointer2D` (a `DynamicBVH` per canvas); `CanvasItem::_pointer_bounds_changed()` tells it when a node moves or resizes. Clicks by `z_index` among Controls are `Viewport::_gui_find_control_by_z()`, with the raised items listed by `CanvasItem::_update_gui_z_raised()`; focus across both kinds is the `Viewport::_focus_*` functions. Unit tests: `--test --test-case="*Pointer input*,*Clicks follow z_index*,*Focus moves between*"`.
