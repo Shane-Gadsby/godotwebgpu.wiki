@@ -16,6 +16,22 @@ The size is in the parent's pixels, with the node's scale included and its rotat
 
 A box also has an **Origin**: the point of the box that sits at the node's position, from `(0, 0)` (top left, the default) to `(1, 1)` (bottom right). You can select the box and drag its handles in the 2D viewport, and `Control` children anchor to it.
 
+## Sizing a node from its children
+
+Enable **Layout > Fit Children** (`layout_fit_children`) on a node with a box and the box becomes the extent of its
+children: every visible child that has a size, followed as they move, resize, appear or disappear. **Width** and
+**Height** turn read-only. Handy for treating a group of sprites and labels as one block to align, anchor or click
+([Node2D Pointer Input](Engine-Additions-Node2D-Pointer-Input)).
+
+| Child | Counted? |
+|---|---|
+| `Node2D` placed by its position | Yes, with its own size (a child that fits its children counts with that) |
+| `Control` with all anchors at the top left | Yes. It's placed from the parent's origin rather than the box's corner, so measuring it can't move it |
+| Anchored `Node2D` or `Control` (any other preset) | No: it fills the measured box, so a **Full Rect** `Panel` is a background that grows with the content |
+| Hidden, top-level, or without a size | No |
+
+Only a box can fit its children: a `Sprite2D` or `Polygon2D` keeps the size of what it draws.
+
 ## Control nodes inside a Node2D
 
 A `Control` whose parent is a `Node2D` is laid out inside the node's layout rectangle (`get_layout_rect()`), the same way it is laid out inside a `Control` parent:
