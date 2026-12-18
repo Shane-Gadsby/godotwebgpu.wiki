@@ -46,9 +46,50 @@ func _pointer_has_point(point):
 	return point.length() < 32.0 # A circle round the origin.
 ```
 
+For a sprite's opaque pixels only, turn on **Pointer > Pixel Perfect** on the `Sprite2D` or `AnimatedSprite2D` (`pointer_pixel_perfect`). Flips, regions, frames and texture repeat are counted, and the animated sprite tests the frame it's showing. It reads the texture's pixels on the CPU, so a texture with no image data kept (a `ViewportTexture`, say) is never hit.
+
 ## Which node gets the event
 
 The one drawn on top, `Node2D` or `Control`, compared the way the renderer draws them: canvas layer, then `z_index`, then the tree (children over parents unless `show_behind_parent`, later siblings over earlier ones, and lower nodes over higher ones under a y-sorted parent). So a `Node2D` over a `Panel` takes the click, and a `Button` inside a `Node2D` takes it from the `Node2D`. Controls keep the GUI's own order among themselves, which leaves `z_index` out.
+
+## Tooltips
+
+Set `pointer_tooltip_text` (**Pointer > Tooltip Text**) and it shows after `gui/timers/tooltip_delay_sec`, in the same popup as a Control's tooltip, and goes when the pointer leaves or a button is pressed. A parent set to **Pass** shows its own over children without one. For text that depends on where the pointer is, override `_get_pointer_tooltip(at_position)`.
+
+The delay is now read each time a tooltip starts, for Controls too, so changing the setting while the game runs takes effect.
+
+## Drag and drop
+
+The same three methods as a `Control`, and drags cross freely between the two:
+
+- `_get_drag_data(at_position)`: called once the left button, pressed on the node, has moved a few pixels. Return the data to start a drag, or `null` to carry on with ordinary pointer input. `set_drag_preview(control)` shows a Control under the pointer.
+- `_can_drop_data(at_position, data)`: whether the node takes what's dragged over it (the cursor says so).
+- `_drop_data(at_position, data)`: the drop.
+
+```gdscript
+# Card.gd
+func _get_drag_data(_at_position):
+	return self
+
+# Slot.gd
+func _can_drop_data(_at_position, data):
+	return data is Card
+
+func _drop_data(_at_position, data):
+	data.global_position = global_position
+```
+
+A parent set to **Pass** gets asked when the node under the pointer doesn't start or take a drag.
+
+## Keyboard and gamepad focus
+
+`input_focus_mode` (**Input Focus > Mode**): **Click** takes the focus on a click, **All** also by `ui_left`/`ui_right`/`ui_up`/`ui_down` (the nearest such node that way) and `ui_focus_next`/`ui_focus_prev` (tree order). The focused node gets keys, gamepad buttons and actions first, through the `focused_input` signal or `_focused_input(event)`; handle the event to stop it moving the focus. There's `grab_input_focus()`, `release_input_focus()`, `has_input_focus()` and the `input_focus_entered` and `input_focus_exited` signals for drawing a highlight.
+
+One focus per window: a Control grabbing it takes it from the `Node2D` and the other way round. The `ui_*` actions only move between `Node2D` nodes; call a Control's `grab_focus()` from `_focused_input()` to hand over.
+
+## Lots of nodes
+
+From 64 nodes with pointer input in a viewport, the ones keeping still are found through a spatial index (a bounding volume tree per canvas, in canvas coordinates so a moving camera costs nothing), and an event only tests the nodes near it. A node that moves leaves the index and is tested directly until it has kept still for a few input events, so a scene where every clickable node moves costs about what it did without the index. Nodes with their own `_pointer_has_point()` are always tested directly.
 
 ## Physics picking
 
@@ -56,11 +97,9 @@ The one drawn on top, `Node2D` or `Control`, compared the way the renderer draws
 
 ## Limitations
 
-- Rectangles (or your `_pointer_has_point()`), not a texture's opaque pixels.
-- No gamepad or keyboard focus on a `Node2D`: use Controls for menus that need focus navigation.
-- No tooltips, and no drag and drop through `_get_drag_data()`.
-- Every pointer event tests each node with pointer input on: fine for hundreds, not meant for tens of thousands.
+- Controls keep the GUI's own order among themselves, which leaves `z_index` out.
+- Focus navigation by the `ui_*` actions stays among `Node2D` nodes.
 
 ## Where it lives
 
-`Node2D` (`scene/2d/node_2d.*`) holds the properties and signals; `Viewport` (`scene/main/viewport.cpp`, the `_pointer2d_*` functions) keeps the list of nodes with pointer input on, the hover and the captured pointers, and compares them with the `Control` under the pointer by `Viewport::canvas_item_draws_above()`. Unit tests: `--test --test-case="*Pointer input*"`.
+`Node2D` (`scene/2d/node_2d.*`) holds the properties and signals; `Viewport` (`scene/main/viewport.cpp`, the `_pointer2d_*` functions) keeps the list of nodes with pointer input on, the hover and the captured pointers, and compares them with the `Control` under the pointer by `Viewport::canvas_item_draws_above()`. The spatial index is `Viewport::Pointer2D` (a `DynamicBVH` per canvas); `CanvasItem::_pointer_bounds_changed()` tells it when a node moves or resizes. Unit tests: `--test --test-case="*Pointer input*"`.
