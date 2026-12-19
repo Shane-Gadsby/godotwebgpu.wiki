@@ -70,6 +70,16 @@ WARNING: HtmlView: on:click="_on_credtis": no such method on the view's script o
 
 That is a typo in a handler name. It is printed the first time the event fires, not when the page loads. Other problems are plain CSS ones: a rule or a declaration the parser does not understand is skipped, as in a browser, and the rest of the stylesheet still applies. If a style does nothing, look at the Styles panel for it: a skipped declaration is not listed.
 
+### The same page in Chrome DevTools
+
+Chrome's DevTools can attach to the page open on the UI screen. Turn on **Editor Settings > Network > Html Ui Devtools > Enable** (off by default), open `chrome://inspect` in Chrome, choose **Configure...**, add `localhost:9333`, and click **inspect** on the page.
+
+- **Elements and Styles** read and edit the page; **Computed** reads it. Selection, hover and the pick tool are shared with the UI screen, and every edit goes into your file as one undo step.
+- **Layout** draws grid and flex overlays. **Rendering** tries light or dark, reduced motion and more contrast, and puts your settings back when it closes.
+- **Console** lists style warnings, bindings that cannot be read, and missing files and fonts. It answers `$0`, `$('selector')` and `$$('selector')`; there is no JavaScript.
+
+The preview does not run your scripts, so handlers fail in the running game, and Output says so. DevTools cannot attach to a running game. Only this PC can connect.
+
 ## 8. Ask the page from a script
 
 The Styles panel is for a page you can open. For a page in a running game, the same questions are methods. This script prints what the page knows about the focused element when you press **F9**:
