@@ -77,6 +77,13 @@ Chrome's DevTools can attach to the page open on the UI screen. Turn on **Editor
 - **Elements and Styles** read and edit the page; **Computed** reads it. Selection, hover and the pick tool are shared with the UI screen, and every edit goes into your file as one undo step.
 - **Layout** draws grid and flex overlays. **Rendering** tries light or dark, reduced motion and more contrast, and puts your settings back when it closes.
 - **Console** lists style warnings, bindings that cannot be read, and missing files and fonts. It answers `$0`, `$('selector')` and `$$('selector')`; there is no JavaScript.
+- **Accessibility** gives the name, role and states a screen reader would get.
+- **Event Listeners** lists an element's handlers, each linked to its line.
+- **Sources** and **Application** list the files the page loads, and mark the ones that are missing. **Rendered Fonts**, in Computed, says which font draws the text.
+- **Animations** plays, pauses, scrubs and slows the page's CSS animations and transitions. Drag a bar to change its delay or duration, and it goes into your style sheet as one undo step. Styles edits the `@keyframes` too.
+- **Performance** records each update with its style, layout and paint work. **Show paint flashing**, in Rendering, flashes whatever an update paints again: the quickest way to see a change that repaints more than it should.
+
+If a click does nothing, select the element and type `$0.pointer` in the console. It says whether a click at the middle of the element reaches it, and what is in the way if not. `$0.bindings` does the same for data bindings: what each one reads from the sample model, or why it cannot.
 
 The preview does not run your scripts, so handlers fail in the running game, and Output says so. DevTools cannot attach to a running game. Only this PC can connect.
 
