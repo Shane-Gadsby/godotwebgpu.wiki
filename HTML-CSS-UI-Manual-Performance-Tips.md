@@ -114,7 +114,9 @@ Find an element once, in `_ready()`, and keep the `HtmlElement`. `query_selector
 
 ### 3. Animate `opacity` and `transform`
 
-Both change what is drawn and never the layout. `width`, `height`, `margin` and `top` lay the page out on every frame of the animation. If a bar has to grow, a `transform: scaleX()` on a full width element is cheaper than `width`, and a slide is a `translate`, not a `left`.
+Both change what is drawn and never the layout. `width`, `height`, `margin` and `top` lay the page out on every frame of the animation. If a bar has to grow over time, a `transform: scaleX()` on a full width element is cheaper than `width`, and a slide is a `translate`, not a `left`.
+
+Setting a bar's width from a script is fine. `set_style("width", "40%")` on the fill lays nothing out, as long as the fill is an ordinary block (not a flex or grid item, not floated), its parent's width does not come from its content, the fill is empty or holds one left-aligned line with `white-space: nowrap`, and `width` has no transition.
 
 ### 4. Give changing things a fixed size
 
