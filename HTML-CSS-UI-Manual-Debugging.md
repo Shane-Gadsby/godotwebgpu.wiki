@@ -85,7 +85,14 @@ Chrome's DevTools can attach to the page open on the UI screen. Turn on **Editor
 
 If a click does nothing, select the element and type `$0.pointer` in the console. It says whether a click at the middle of the element reaches it, and what is in the way if not. `$0.bindings` does the same for data bindings: what each one reads from the sample model, or why it cannot.
 
-The preview does not run your scripts, so handlers fail in the running game, and Output says so. DevTools cannot attach to a running game. Only this PC can connect.
+The preview does not run your scripts, so a handler can only fail in the running game. Only this PC can connect.
+
+**The running game is in the same list.** Press **Run Project**, and `chrome://inspect` shows one entry for each `HtmlView`, such as `Game: hud.html (/root/Main/Hud)`. Here your scripts run: Elements follows what they change, Console lists handlers that fail, and the pick tool works on the game's window. It keeps answering while the game is paused or stopped at a breakpoint.
+
+- A change to a rule in **Styles** shows in the game and is written to your style sheet.
+- A change to an element, an attribute, text or `element.style` stays in the game, and is gone when the page loads again.
+
+An exported game cannot be inspected.
 
 ## 8. Ask the page from a script
 
