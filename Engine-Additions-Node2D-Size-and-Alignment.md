@@ -28,7 +28,13 @@ children: every visible child that has a size, followed as they move, resize, ap
 | `Node2D` placed by its position | Yes, with its own size (a child that fits its children counts with that) |
 | `Control` with all anchors at the top left | Yes. It's placed from the parent's origin rather than the box's corner, so measuring it can't move it |
 | Anchored `Node2D` or `Control` (any other preset) | No: it fills the measured box, so a **Full Rect** `Panel` is a background that grows with the content |
-| Hidden, top-level, or without a size | No |
+| `Node2D` without a size of its own | With what is inside it, so sprites grouped under plain nodes are covered |
+| Hidden, top-level, or with nothing in it | No |
+
+The children's rectangles are measured, transparent borders included. Tick **Fit Pixel Perfect**
+(`layout_fit_pixel_perfect`), just below **Fit Children**, to fit only the sprite pixels you can see. The box is then tight
+around rotated children too. With an `AnimatedSprite2D` it follows each frame, so its size can change as the animation
+plays.
 
 Only a box can fit its children: a `Sprite2D` or `Polygon2D` keeps the size of what it draws.
 
