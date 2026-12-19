@@ -92,6 +92,8 @@ The preview does not run your scripts, so a handler can only fail in the running
 - A change to a rule in **Styles** shows in the game and is written to your style sheet.
 - A change to an element, an attribute, text or `element.style` stays in the game, and is gone when the page loads again.
 
+**See the page inside DevTools.** The screencast button at the top of DevTools shows the page as a live picture, for the UI screen's page and for a running game. Hover, clicks, the wheel and keys in the picture go to the page, and the pick tool works on it. Nothing is captured while the picture is closed. It needs something to show: there is no picture of a hidden view or a minimised window. On the UI screen, the picture includes the editor's own highlight, and a click also selects the element, as it does in the preview.
+
 An exported game cannot be inspected.
 
 ## 8. Ask the page from a script
