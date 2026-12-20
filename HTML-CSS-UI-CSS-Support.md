@@ -72,6 +72,8 @@ with a count, `auto-fill` or `auto-fit`. Named lines and areas work.
 - Backgrounds: `background-color`, `background-image` (`url()` and gradients, several layers), `background-position`,
   `background-size`, `background-repeat`, `background-origin`, `background-clip`, `background-attachment`, and the
   `background` shorthand.
+- Any texture resource as an image (`url(res://icon.tres)`, `<img src="res://icon.tres">`). An `AtlasTexture` draws its region, and its
+  `filter_clip` keeps neighbouring sprites out of its edges.
 - Gradients: `linear-gradient()`, `radial-gradient()`, `conic-gradient()` and the `repeating-` forms.
 - Borders: `border` and every side, width, style and colour, `border-radius` (and each corner, elliptical radii too).
 - `outline`, `outline-offset`.
