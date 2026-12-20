@@ -81,6 +81,23 @@ func _drop_data(_at_position, data):
 
 A parent set to **Pass** gets asked when the node under the pointer doesn't start or take a drag.
 
+### Drop zones
+
+`DropZone2D` is the short way to drop something from the UI onto a place in the world. It takes drags from a `Control`, a `Node2D` or an element of an `HtmlView`:
+
+```gdscript
+func _ready():
+	$DropZone2D.accept_check = func(data): return data is HtmlDataTransfer and data.has_data("meal")
+	$DropZone2D.dropped.connect(func(data, _position): cook(data.get_data("meal")))
+```
+
+- `shape`: any `Shape2D`, edited with the usual handles in the 2D editor. No physics involved.
+- `accept_check`, or the virtual method `_can_drop(data)`: what it takes. Its answer may change during a drag.
+- `highlight`: a child to show while something that fits is being dragged, or only while it's over the zone (`highlight_when`).
+- `drag_started`, `drag_entered`, `drag_exited`, `drag_ended` and `dropped(data, position)`.
+
+It follows the camera, works by touch and gamepad, and never blocks clicks.
+
 ## Keyboard and gamepad focus
 
 `input_focus_mode` (**Input Focus > Mode**): **Click** takes the focus on a click, **All** also by `ui_left`/`ui_right`/`ui_up`/`ui_down` (the nearest such node that way) and `ui_focus_next`/`ui_focus_prev` (tree order). The focused node gets keys, gamepad buttons and actions first, through the `focused_input` signal or `_focused_input(event)`; handle the event to stop it moving the focus. There's `grab_input_focus()`, `release_input_focus()`, `has_input_focus()` and the `input_focus_entered` and `input_focus_exited` signals for drawing a highlight.
