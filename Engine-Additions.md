@@ -8,6 +8,12 @@ Braced GDScript, Box3D and the HTML and CSS UI have their own sections: [Braced 
 - [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists): drop several files, folders, resources or nodes onto arrays, dictionaries, property arrays, the Autoload and Localization lists, audio bus effects and the Animation Library dialog.
 - [Node2D Size and Alignment](Engine-Additions-Node2D-Size-and-Alignment): a width and a height on every `Node2D`, and toolbar buttons that align 2D nodes inside their parent or the viewport.
 - [Node2D Pointer Input](Engine-Additions-Node2D-Pointer-Input): hover, clicks, touches and drags on any `Node2D`, in one hit order with `Control` nodes.
+- [Player Settings](Engine-Additions-Player-Settings): volumes, full screen, the language and your own settings, applied and saved by themselves.
+- [Moving and Effects](Engine-Additions-Moving-and-Effects): `translate_to()`, `play_effect()` and `follow()`.
+- [Walking](Engine-Additions-Walking): `walk_to()` along a navigation map, a grid or points.
+- [Floating text](Engine-Additions-Floating-Text): damage, money and messages in one call.
+- [Scene transitions](Engine-Additions-Scene-Transitions): fade, wipe or circle between scenes.
+- [Spotlight](Engine-Additions-Spotlight): point things out to new players.
 - **Scene dock toggles:** press a visibility, lock or group icon in the Scene dock and drag up or down to give every row you pass over the same state, in one undo step. Unlocked 2D and 3D nodes keep an empty lock slot beside the visibility icon; click it to lock the node, no need to find the lock button in the 2D or 3D toolbar.
 - [Script Editor Input](Engine-Additions-Script-Editor-Input): editor shortcuts bound to mouse buttons, and a choice of Alt or Ctrl/Cmd for adding carets.
 - **Update notifications:** the project manager's "Update available" link checks Godot WebGPU's own releases on GitHub rather than Godot's, and opens the release page. A release counts as newer when it was built from a later commit than your editor. *Editor Settings > Network > Connection > Check for Updates* works as in Godot: Preview includes prereleases, Stable skips them, Patch stays on your engine's minor version; Offline mode disables it.
