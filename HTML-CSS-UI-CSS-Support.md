@@ -207,6 +207,7 @@ Most of what this page once listed here works now: filters, 3D transforms, `:has
 | `container-type: scroll-state` | Use a script and a class. |
 | `scroll-marker-group`, `reading-flow`, `overflow-clip-margin`, `overflow-anchor`, `animation-composition`, `view-transition-class`, `transform-box`, `margin-trim` | Not available. |
 | `::part()`, `:state()`, `:autofill`, `text-decoration-skip-ink` | Not available. |
+| The line of a `text-decoration` under `<sup>` and `<sub>` inside | It moves up or down with their text. Chrome keeps it level. |
 | `@namespace`, `@page`, `@font-feature-values`, `@custom-media`, `@function` | Not available. A `prefers-reduced-sound` media feature does not exist either: use `-godot-prefers-reduced-sound`. |
 | JavaScript: `<script>` elements, `javascript:` URLs and inline `onclick="..."` code | `on:click="_method"`, which names a GDScript method |
 
