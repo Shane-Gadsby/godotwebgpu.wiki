@@ -67,6 +67,11 @@ needs Rider 2026.2 or newer, with Rider's bundled Godot support enabled (the def
 
 Indentation settings are in **Settings > Editor > Code Style > GDScript (braced)** and are passed to the engine
 formatter. Every other style setting comes from `.editorconfig`.
+- **Drag and drop.** Drag a file from the project tree into a `.gd` or `.gdb` script and hold `Ctrl` as you drop it. On a
+  blank line it writes `const PLAYER = preload("res://player.tscn")`, inside a line just the `preload(...)`. Without `Ctrl`,
+  Rider opens the file.
+- **Engine classes stay current.** When the Godot executable is rebuilt or replaced, its new classes and members resolve as soon
+  as you switch back to Rider.
 
 ### Known limits
 
