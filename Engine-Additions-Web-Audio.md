@@ -17,6 +17,7 @@ Web exports play sounds with **Sample** playback by default (`audio/general/defa
 | 3D attenuation filter | `AudioStreamPlayer3D`'s attenuation high-shelf filter applies to sample playback. Web Audio's shelf slope is fixed, so the transition band can differ by up to about 1 dB. |
 | Playback position | `get_playback_position()` is computed from the audio clock, without an audio worklet per playing sound. |
 | Polyphonic streams | `AudioStreamPolyphonic` sample streams honour `pitch_scale`, and `is_stream_playing()` becomes `false` when a sample stream ends on its own. |
+| Ogg Vorbis and MP3 loop end | `loop_end` and leaving the loop with the player's `parameters/looping` work as they do natively, exact to the sample: intro, loop and ending in one file. Upstream has neither. |
 | Changing a stream | Changing an `AudioStreamWAV`, `AudioStreamOggVorbis` or `AudioStreamMP3` (for example turning `loop` off) takes effect the next time it starts. Upstream kept the settings from the first play. |
 | Memory | Playing a sound shares its decoded data instead of copying it on every play, and samples of freed streams are released. |
 | Non-sampleable streams | A player with the Default playback type whose stream cannot be sampled (a generator, the microphone, a script stream) plays it as a stream without warning. The warning remains when Sample is requested explicitly. |
