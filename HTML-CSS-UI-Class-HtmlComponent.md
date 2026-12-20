@@ -16,8 +16,8 @@ A component is an `.html` template registered under a tag with a hyphen (see [`H
 
 | Returns | Method |
 | --- | --- |
-| void | [_ready](#method--ready)(host: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) virtual |
 | void | [_attribute_changed](#method--attribute-changed)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), old_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), new_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) virtual |
+| void | [_ready](#method--ready)(host: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) virtual |
 | void | [_removed](#method--removed)() virtual |
 
 ## Property Descriptions
@@ -31,15 +31,15 @@ The element this instance belongs to, set before [`_ready`](#method--ready).
 
 ## Method Descriptions
 
-<a id="method--ready"></a>
-### void _ready(host: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) virtual
-
-Called once the template and the slotted children are in place. Nested components are ready first.
-
 <a id="method--attribute-changed"></a>
 ### void _attribute_changed(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), old_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), new_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) virtual
 
 Called when [`HtmlElement.set_attribute`](HTML-CSS-UI-Class-HtmlElement#method-set-attribute) or [`HtmlElement.remove_attribute`](HTML-CSS-UI-Class-HtmlElement#method-remove-attribute) changes an attribute of the host. The value is `""` when the attribute was absent.
+
+<a id="method--ready"></a>
+### void _ready(host: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) virtual
+
+Called once the template and the slotted children are in place. Nested components are ready first.
 
 <a id="method--removed"></a>
 ### void _removed() virtual

@@ -97,7 +97,6 @@ func _add_preview() -> void:
 	var container := SubViewportContainer.new()
 	container.name = "preview"  # must match <godot-slot name="preview">
 	container.stretch = true     # the SubViewport follows the slot's size
-	container.z_index = 1         # keep it above the page's backgrounds (see the warning in the manual)
 
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true  # a world of its own, so the game's 3D scene never shows up here
@@ -146,7 +145,6 @@ func _add_minimap() -> void:
 
 	var map := TextureRect.new()
 	map.name = "minimap"
-	map.z_index = 1
 	map.texture = ImageTexture.create_from_image(image)
 	map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	map.stretch_mode = TextureRect.STRETCH_SCALE
@@ -169,10 +167,6 @@ A `TextureRect` is all a minimap needs. The sample draws a 64 by 64 image in cod
 - The Control draws above the page. Use `border-radius` and `overflow` on the slot for the frame only: they do not clip a Control.
 - The box is the slot's **content** box. Padding and a border on the slot are outside the Control.
 - Use it for what HTML is bad at: a `SubViewportContainer` with a 3D preview, a `TextureRect` minimap, a `GraphEdit`, a video player, a custom `_draw()` control.
-
-> **Warning:** Add the Controls in `_ready()`, or as scene children, not later. The view positions its Controls when it lays the page out, and a Control that is added after the first layout keeps a size of zero until the next change that causes a layout (for example a class that changes a size). If you add one at run time, follow it with a change that makes the page lay out again.
-
-> **Warning:** In this build the **first** child Control of an `HtmlView` draws under the page's backgrounds, where later children draw above them, so with a background behind it a lone preview would stay invisible. The sample sets `z_index = 1` on both Controls, which keeps them above the page. Leave it out and the first one disappears behind `.panel`.
 
 ## What you learned
 

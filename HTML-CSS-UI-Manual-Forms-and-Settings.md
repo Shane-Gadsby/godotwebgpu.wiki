@@ -245,7 +245,7 @@ or add a setting named `game/difficulty` in the Project Settings dialog. The scr
 
 ![The same screen with an empty name: Apply is disabled](images/html-ui/forms-empty.png)
 
-> **Note:** Form validation attributes (`required`, `pattern`) and the `:invalid` selector are not supported yet. Do the check in script, as the Apply button does.
+> **Note:** The form validation attributes (`required`, `pattern`, `minlength`, `min`, `max`, `step`) and the `:valid` and `:invalid` selectors work too, with `check_validity()` and `get_validation_message()` for script. The Apply button above does its own check so that a name of nothing but spaces counts as empty.
 
 ## What you learned
 

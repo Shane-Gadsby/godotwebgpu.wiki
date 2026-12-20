@@ -104,8 +104,8 @@ A transition starts when a computed value changes: a class toggled from script, 
 ### Custom properties
 
 `--name: value` declared anywhere, read with `var(--name, fallback)`. They inherit. Declared on `:root` they are the
-palette and spacing scale of the whole UI. `@property` rules are parsed; registered properties are not yet typed, validated or animated, so a custom property is
-treated as an untyped token stream whether or not it is registered.
+palette and spacing scale of the whole UI. One registered with `@property` has a type, an initial value and its own
+inheritance, so it can be animated; any other is an untyped run of tokens.
 
 ## Units and values
 
@@ -132,7 +132,7 @@ relative to the view, not to the window.
 | `@keyframes` | Names, percentages, `from` and `to` |
 | `@supports` | Property and value tests |
 | `@import` | A stylesheet by path |
-| `@property` | Parsed, not yet applied (see above) |
+| `@property` | `syntax`, `inherits` and `initial-value` |
 
 ## Godot extensions
 

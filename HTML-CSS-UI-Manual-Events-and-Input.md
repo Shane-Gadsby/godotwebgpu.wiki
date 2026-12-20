@@ -178,15 +178,16 @@ Run it, click a slot, press **5**, press an arrow key. The log in the screenshot
 
 `<button on:click="_on_clear">` calls `_on_clear` on the script of the view, or if that has no such method, on the owner of the scene. It works for every event type: `on:mouseover`, `on:keydown`, `on:input`, `on:submit`. The method can take the event, or no arguments at all.
 
-The attribute holds a name only. To give a handler some data, put it in an attribute and read it back from `event.current_target`:
+The attribute holds a method name or a call with arguments: `on:click="buy"`, `on:click="select(3)"`, `on:click="key($event.key)"`.
+`$event` is the event, and inside a `bind:for` the row's own names can be used: `on:click="select(item.id)"`.
 
 ```html
-<button data-level="3" on:click="_on_level">Level 3</button>
+<button on:click="_on_level(3)">Level 3</button>
 ```
 
 ```gdscript
-func _on_level(event: HtmlEvent) -> void:
-	var level := int(event.current_target.get_attribute("data-level"))
+func _on_level(level: int) -> void:
+	print(level)
 ```
 
 ### `add_event_listener()`

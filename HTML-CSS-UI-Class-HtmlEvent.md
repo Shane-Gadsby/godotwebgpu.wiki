@@ -4,43 +4,70 @@ A DOM event delivered to listeners and `on:` handlers of an [HtmlView](HTML-CSS-
 
 ## Description
 
-Events follow the DOM Standard dispatch: a capture phase from the document down to the target, the target, then a bubble phase for events that bubble. Event types: click, dblclick, contextmenu, mousedown, mouseup, mousemove, mouseover, mouseout, mouseenter, mouseleave, pointerdown, pointerup, pointermove, wheel, keydown, keyup, focus, blur, focusin, focusout, input, change, submit, scroll, transitionend and animationend.
+Events follow the DOM Standard dispatch: a capture phase from the document down to the target, the target, then a bubble phase for events that bubble. Event types: click, dblclick, contextmenu, mousedown, mouseup, mousemove, mouseover, mouseout, mouseenter, mouseleave, pointerdown, pointerup, pointermove, wheel, keydown, keyup, focus, blur, focusin, focusout, input, change, submit, scroll, scrollend, scrollsnapchange, scrollsnapchanging, transitionend and animationend. Screens and input add action, actionup, holdstart, holdprogress, holdcomplete, holdcancel, cancel and close (a `<dialog>`), and screen-enter and screen-leave (the document element of a screen in an [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)).
+Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dragover, dragleave and drop on the elements it passes over (all bubble; see [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)). Gestures: `-godot-long-press`, `-godot-doubletap`, `-godot-swipe`, `-godot-gesturestart`, `-godot-pinch`, `-godot-rotate`, `-godot-gestureend` and `-godot-pan`; they are dispatched at the element under the gesture's start and bubble, and every one but `-godot-gestureend` is cancelable. [`prevent_default`](#method-prevent-default) on `-godot-long-press` stops the context menu and the pick-up of a draggable, on `-godot-gesturestart` stops that gesture's pinch and rotate events, on `-godot-pan` stops the scroll it would make. The thresholds are project settings under `html_ui/gestures/`.
 
 ## Properties
 
 | Type | Name | Default |
 | --- | --- | --- |
-| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [type](#property-type) |  |
-| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [target](#property-target) |  |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [action](#property-action) | `""` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [alt_key](#property-alt-key) | `false` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [bubbles](#property-bubbles) | `false` |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [button](#property-button) | `0` |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [buttons](#property-buttons) | `0` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [cancelable](#property-cancelable) | `false` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [code](#property-code) | `""` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [ctrl_key](#property-ctrl-key) | `false` |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [current_target](#property-current-target) |  |
-| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [related_target](#property-related-target) |  |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [event_phase](#property-event-phase) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [bubbles](#property-bubbles) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [cancelable](#property-cancelable) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [default_prevented](#property-default-prevented) |  |
-| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [position](#property-position) |  |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [button](#property-button) |  |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [buttons](#property-buttons) |  |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [detail](#property-detail) |  |
-| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [key](#property-key) |  |
-| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [code](#property-code) |  |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [keycode](#property-keycode) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [repeat](#property-repeat) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [shift_key](#property-shift-key) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [ctrl_key](#property-ctrl-key) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [alt_key](#property-alt-key) |  |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [meta_key](#property-meta-key) |  |
-| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [delta](#property-delta) |  |
+| [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer) | [data_transfer](#property-data-transfer) |  |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [default_prevented](#property-default-prevented) | `false` |
+| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [delta](#property-delta) | `Vector2(0, 0)` |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [detail](#property-detail) | `0` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [direction](#property-direction) | `""` |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [event_phase](#property-event-phase) | `0` |
 | [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) | [input_event](#property-input-event) |  |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [input_name](#property-input-name) | `""` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_primary](#property-is-primary) | `true` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [key](#property-key) | `""` |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [keycode](#property-keycode) | `0` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [message](#property-message) | `""` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [meta_key](#property-meta-key) | `false` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [new_state](#property-new-state) | `""` |
+| [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [new_value](#property-new-value) |  |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [old_state](#property-old-state) | `""` |
+| [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [old_value](#property-old-value) |  |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [pointer_id](#property-pointer-id) | `0` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [pointer_type](#property-pointer-type) | `""` |
+| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [position](#property-position) | `Vector2(0, 0)` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [pressure](#property-pressure) | `0.0` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [progress](#property-progress) | `0.0` |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [related_target](#property-related-target) |  |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [repeat](#property-repeat) | `false` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [return_value](#property-return-value) | `""` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [rotation](#property-rotation) | `0.0` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [rotation_delta](#property-rotation-delta) | `0.0` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [scale](#property-scale) | `1.0` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [scale_delta](#property-scale-delta) | `1.0` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [shift_key](#property-shift-key) | `false` |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [snap_target_block](#property-snap-target-block) |  |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [snap_target_inline](#property-snap-target-inline) |  |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [source](#property-source) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [strength](#property-strength) | `0.0` |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [target](#property-target) |  |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [touch_count](#property-touch-count) | `0` |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [type](#property-type) | `""` |
+| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [velocity](#property-velocity) | `Vector2(0, 0)` |
+| [HtmlViewTransition](HTML-CSS-UI-Class-HtmlViewTransition) | [view_transition](#property-view-transition) |  |
 
 ## Methods
 
 | Returns | Method |
 | --- | --- |
 | [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent) | [create](#method-create)(type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), bubbles: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, cancelable: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) static |
-| void | [stop_propagation](#method-stop-propagation)() |
-| void | [stop_immediate_propagation](#method-stop-immediate-propagation)() |
 | void | [prevent_default](#method-prevent-default)() |
+| void | [stop_immediate_propagation](#method-stop-immediate-propagation)() |
+| void | [stop_propagation](#method-stop-propagation)() |
 
 ## Enumerations
 
@@ -48,25 +75,71 @@ Events follow the DOM Standard dispatch: a capture phase from the document down 
 ### enum Phase
 
 - **PHASE_NONE** = `0`  
+  The event is not being dispatched.
 - **PHASE_CAPTURING** = `1`  
+  The event is going down from the document to the target, so listeners added with `capture` set to `true` on the ancestors of the target are called.
 - **PHASE_AT_TARGET** = `2`  
+  The event is at its target, the element it was dispatched on.
 - **PHASE_BUBBLING** = `3`  
+  The event is going back up from the target to the document, so ordinary listeners of the ancestors are called. Only events with [`bubbles`](#property-bubbles) set to `true` do this.
 
 ## Property Descriptions
 
-<a id="property-type"></a>
-### type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
+<a id="property-action"></a>
+### action: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
 
-Accessors: `get_type()`
+Accessors: `get_action()`
 
-The event type, for example `"click"`.
+For `action`, `actionup` and `hold*` events: the [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) action. `action` fires when the action is pressed (with [`repeat`](#property-repeat) set for auto-repeat), `actionup` when it is released; both bubble, and `action` is cancelable.
 
-<a id="property-target"></a>
-### target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+<a id="property-alt-key"></a>
+### alt_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
 
-Accessors: `get_target()`
+Accessors: `get_alt_key()`
 
-The element the event was dispatched to.
+If `true`, [kbd]Alt[/kbd] was held when the event happened. Set for keyboard and pointer events.
+
+<a id="property-bubbles"></a>
+### bubbles: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_bubbles()`
+
+If `true`, the event goes on to the parent elements after the target, up to the document. Events made with [`create`](#method-create) bubble only if asked to.
+
+<a id="property-button"></a>
+### button: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_button()`
+
+0 left, 1 middle, 2 right.
+
+<a id="property-buttons"></a>
+### buttons: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_buttons()`
+
+Bit mask of held buttons: 1 left, 2 right, 4 middle.
+
+<a id="property-cancelable"></a>
+### cancelable: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_cancelable()`
+
+If `true`, [`prevent_default`](#method-prevent-default) can cancel the default action of the event.
+
+<a id="property-code"></a>
+### code: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_code()`
+
+The DOM `code` value.
+
+<a id="property-ctrl-key"></a>
+### ctrl_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_ctrl_key()`
+
+If `true`, [kbd]Ctrl[/kbd] was held when the event happened. Set for keyboard and pointer events.
 
 <a id="property-current-target"></a>
 ### current_target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
@@ -75,131 +148,47 @@ Accessors: `get_current_target()`
 
 The element whose listener is running.
 
-<a id="property-related-target"></a>
-### related_target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+<a id="property-data-transfer"></a>
+### data_transfer: [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)
 
-Accessors: `get_related_target()`
+Accessors: `get_data_transfer()`
 
-The other element of a mouseover, mouseout, mouseenter, mouseleave, focus or blur.
-
-<a id="property-event-phase"></a>
-### event_phase: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)
-
-Accessors: `get_event_phase()`
-
-1 capture, 2 at target, 3 bubble.
-
-<a id="property-bubbles"></a>
-### bubbles: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_bubbles()`
-
-*No description.*
-
-<a id="property-cancelable"></a>
-### cancelable: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_cancelable()`
-
-*No description.*
+The data of the drag, on every drag and drop event.
 
 <a id="property-default-prevented"></a>
-### default_prevented: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
+### default_prevented: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
 
 Accessors: `get_default_prevented()`
 
-*No description.*
+If `true`, [`prevent_default`](#method-prevent-default) was called on a cancelable event, so its default action is skipped.
 
-<a id="property-position"></a>
-### position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
+<a id="property-delta"></a>
+### delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) = `Vector2(0, 0)`
 
-Accessors: `get_position()`
+Accessors: `get_delta()`
 
-Mouse position in the view.
-
-<a id="property-button"></a>
-### button: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)
-
-Accessors: `get_button()`
-
-0 left, 1 middle, 2 right.
-
-<a id="property-buttons"></a>
-### buttons: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)
-
-Accessors: `get_buttons()`
-
-Bit mask of held buttons: 1 left, 2 right, 4 middle.
+Wheel scroll in pixels.
 
 <a id="property-detail"></a>
-### detail: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)
+### detail: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
 Accessors: `get_detail()`
 
 Click count.
 
-<a id="property-key"></a>
-### key: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
+<a id="property-direction"></a>
+### direction: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
 
-Accessors: `get_key()`
+Accessors: `get_direction()`
 
-The DOM [code skip-lint]key[/code] value.
+`-godot-swipe`: `"left"`, `"right"`, `"up"` or `"down"`, the axis the finger traveled most along. [`delta`](#property-delta) is the whole movement.
 
-<a id="property-code"></a>
-### code: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
+<a id="property-event-phase"></a>
+### event_phase: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
-Accessors: `get_code()`
+Accessors: `get_event_phase()`
 
-The DOM [code skip-lint]code[/code] value.
-
-<a id="property-keycode"></a>
-### keycode: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)
-
-Accessors: `get_keycode()`
-
-The Godot [`Key`](#enum-key).
-
-<a id="property-repeat"></a>
-### repeat: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_repeat()`
-
-*No description.*
-
-<a id="property-shift-key"></a>
-### shift_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_shift_key()`
-
-*No description.*
-
-<a id="property-ctrl-key"></a>
-### ctrl_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_ctrl_key()`
-
-*No description.*
-
-<a id="property-alt-key"></a>
-### alt_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_alt_key()`
-
-*No description.*
-
-<a id="property-meta-key"></a>
-### meta_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
-
-Accessors: `get_meta_key()`
-
-*No description.*
-
-<a id="property-delta"></a>
-### delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
-
-Accessors: `get_delta()`
-
-Wheel scroll in pixels.
+1 capture, 2 at target, 3 bubble.
 
 <a id="property-input-event"></a>
 ### input_event: [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html)
@@ -208,6 +197,230 @@ Accessors: `get_input_event()`
 
 The Godot input event this came from, or `null`.
 
+<a id="property-input-name"></a>
+### input_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_input_name()`
+
+For the `statemachineinput` and `statemachinefired` events of a `<lottie>` playing a dotLottie state machine: the input that changed or was fired.
+
+<a id="property-is-primary"></a>
+### is_primary: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
+
+Accessors: `get_is_primary()`
+
+Whether this is the first finger down (always `true` for the mouse).
+
+<a id="property-key"></a>
+### key: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_key()`
+
+The DOM `key` value.
+
+<a id="property-keycode"></a>
+### keycode: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_keycode()`
+
+The Godot [`Key`](#enum-key).
+
+<a id="property-message"></a>
+### message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_message()`
+
+For the `statemachinecustom` (a `FireCustomEvent` action), `statemachineerror` and `statemachineinternal` events of a `<lottie>`: the text. An `OpenUrl` action the machine's policy allows is opened ([`HtmlElement.state_machine_set_open_url_policy`](HTML-CSS-UI-Class-HtmlElement#method-state-machine-set-open-url-policy)); one whose address is not `http`, `https` or `mailto` is reported as `"OpenUrl: <url>"`, or `"OpenUrl: <url> | Target: <target>"`, and the page decides what to do with it.
+
+<a id="property-meta-key"></a>
+### meta_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_meta_key()`
+
+If `true`, the meta key ([kbd]Cmd[/kbd] on macOS, the Windows key on Windows) was held when the event happened. Set for keyboard and pointer events.
+
+<a id="property-new-state"></a>
+### new_state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_new_state()`
+
+For `beforetoggle` and `toggle` events of a popover: `"open"` or `"closed"`, what the popover is becoming (or has become). For the `statemachinetransition` and `statemachinestateenter` events of a `<lottie>`: the state entered.
+
+<a id="property-new-value"></a>
+### new_value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)
+
+Accessors: `get_new_value()`
+
+For `statemachineinput` events: the input's value after the change (a [float], [bool] or [String](https://docs.godotengine.org/en/stable/classes/class_string.html)).
+
+<a id="property-old-state"></a>
+### old_state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_old_state()`
+
+For `beforetoggle` and `toggle` events of a popover: `"open"` or `"closed"`, what the popover was. For the `statemachinetransition` and `statemachinestateexit` events of a `<lottie>`: the state left (empty for the first one).
+
+<a id="property-old-value"></a>
+### old_value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)
+
+Accessors: `get_old_value()`
+
+For `statemachineinput` events: the input's value before the change.
+
+<a id="property-pointer-id"></a>
+### pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_pointer_id()`
+
+Which pointer: the mouse is 1, a touch is 2 plus its finger index. 0 for a drag moved with the keyboard or a gamepad.
+
+<a id="property-pointer-type"></a>
+### pointer_type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_pointer_type()`
+
+`"mouse"`, `"touch"` or `"pen"`; `"keyboard"` for a drag moved with the keyboard or a gamepad.
+
+<a id="property-position"></a>
+### position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) = `Vector2(0, 0)`
+
+Accessors: `get_position()`
+
+Mouse position in the view.
+
+<a id="property-pressure"></a>
+### pressure: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
+
+Accessors: `get_pressure()`
+
+The pen pressure, or 0.5 while a mouse button or finger is down and 0 otherwise.
+
+<a id="property-progress"></a>
+### progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
+
+Accessors: `get_progress()`
+
+For `holdstart`, `holdprogress`, `holdcomplete` and `holdcancel`: how much of the hold-to-confirm time has passed, 0 to 1.
+
+<a id="property-related-target"></a>
+### related_target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+
+Accessors: `get_related_target()`
+
+The other element of a mouseover, mouseout, mouseenter, mouseleave, focus or blur.
+
+<a id="property-repeat"></a>
+### repeat: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_repeat()`
+
+If `true`, the key event comes from a held key that repeats, and not from the first press.
+
+<a id="property-return-value"></a>
+### return_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_return_value()`
+
+For `close` events of a `<dialog>`: its return value.
+
+<a id="property-rotation"></a>
+### rotation: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
+
+Accessors: `get_rotation()`
+
+Gestures: the angle in radians the two touches have turned since the gesture began, clockwise on screen.
+
+<a id="property-rotation-delta"></a>
+### rotation_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
+
+Accessors: `get_rotation_delta()`
+
+`-godot-rotate`: the angle of this step alone.
+
+<a id="property-scale"></a>
+### scale: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
+
+Accessors: `get_scale()`
+
+Gestures: the factor of the pinch since the gesture began (1 at the start).
+
+<a id="property-scale-delta"></a>
+### scale_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
+
+Accessors: `get_scale_delta()`
+
+`-godot-pinch`: the factor of this step alone, so zoom can be multiplied by it.
+
+<a id="property-shift-key"></a>
+### shift_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `get_shift_key()`
+
+If `true`, [kbd]Shift[/kbd] was held when the event happened. Set for keyboard and pointer events.
+
+<a id="property-snap-target-block"></a>
+### snap_target_block: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+
+Accessors: `get_snap_target_block()`
+
+`scrollsnapchange` and `scrollsnapchanging`: the element the scroll container is (or would be) snapped to on the block (vertical) axis, or `null`.
+
+<a id="property-snap-target-inline"></a>
+### snap_target_inline: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+
+Accessors: `get_snap_target_inline()`
+
+The same on the inline (horizontal) axis.
+
+<a id="property-source"></a>
+### source: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+
+Accessors: `get_source()`
+
+For `beforetoggle` and `toggle` events of a popover that a button with `popovertarget` (or [`HtmlElement.show_popover`](HTML-CSS-UI-Class-HtmlElement#method-show-popover)) opened: that button. `null` otherwise.
+
+<a id="property-strength"></a>
+### strength: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
+
+Accessors: `get_strength()`
+
+For `action` events: how far the input is pressed, 0 to 1.
+
+<a id="property-target"></a>
+### target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
+
+Accessors: `get_target()`
+
+The element the event was dispatched to.
+
+<a id="property-touch-count"></a>
+### touch_count: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_touch_count()`
+
+Gestures: how many fingers are down (0 for a trackpad gesture).
+
+<a id="property-type"></a>
+### type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
+
+Accessors: `get_type()`
+
+The event type, for example `"click"`.
+
+<a id="property-velocity"></a>
+### velocity: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) = `Vector2(0, 0)`
+
+Accessors: `get_velocity()`
+
+`-godot-swipe`: the speed of the swipe in pixels per second.
+
+<a id="property-view-transition"></a>
+### view_transition: [HtmlViewTransition](HTML-CSS-UI-Class-HtmlViewTransition)
+
+Accessors: `get_view_transition()`
+
+For `pageswap` and `pagereveal` events: the view transition the page change runs, `null` when there is none (a page that did not opt in with `@view-transition { navigation: auto }`, or one a handler skipped). Its [`HtmlViewTransition.types`](HTML-CSS-UI-Class-HtmlViewTransition#property-types) can be changed before the transition goes on, and [`HtmlViewTransition.skip_transition`](HTML-CSS-UI-Class-HtmlViewTransition#method-skip-transition) ends it.
+
 ## Method Descriptions
 
 <a id="method-create"></a>
@@ -215,20 +428,20 @@ The Godot input event this came from, or `null`.
 
 Creates an event to pass to [`HtmlElement.dispatch_event`](HTML-CSS-UI-Class-HtmlElement#method-dispatch-event).
 
-<a id="method-stop-propagation"></a>
-### void stop_propagation()
+<a id="method-prevent-default"></a>
+### void prevent_default()
 
-Stops the event from reaching further elements.
+Cancels the default action (for example a checkbox toggling). Ignored when [`cancelable`](#property-cancelable) is `false`.
 
 <a id="method-stop-immediate-propagation"></a>
 ### void stop_immediate_propagation()
 
 Stops the event from reaching further elements and from running the remaining listeners of the current one.
 
-<a id="method-prevent-default"></a>
-### void prevent_default()
+<a id="method-stop-propagation"></a>
+### void stop_propagation()
 
-Cancels the default action (for example a checkbox toggling). Ignored when [`cancelable`](#property-cancelable) is `false`.
+Stops the event from reaching further elements.
 
 ---
 *Generated from `modules/html_ui/doc_classes/HtmlEvent.xml` by `modules/html_ui/docs/make_wiki_class_ref.py`. Edit the XML, not this page.*

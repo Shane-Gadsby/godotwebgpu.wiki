@@ -11,7 +11,7 @@ Method names are `snake_case`, as in the rest of Godot.
 | Member | Meaning |
 | --- | --- |
 | `document: HtmlDocument` | The page. Set it in the inspector or from script |
-| `stylesheets: Array[CssStyleSheet]` | Extra author stylesheets, applied after the ones the page links |
+| `stylesheets: Array[CssStyleSheet]` | Shared author stylesheets, applied before the ones the page links, so the page wins a tie. `add_stylesheet_string()` is what comes after |
 | `user_agent_stylesheet: bool` | Default `true`: the built-in defaults (headings are bold, buttons look like buttons) |
 | `focus_on_click: bool` | Default `true`: clicking a focusable element focuses it |
 | `mouse_passthrough_empty: bool` | Default `true`: a point over nothing but a transparent root or body lets the mouse through to what is under the view, so a HUD does not block the game |
@@ -183,16 +183,16 @@ The attribute works for every event type: `on:` followed by the type. The method
 `HtmlView` first, then on the scene's owner. If neither has it, you get a warning the first time the event fires. The
 method may take the event or nothing.
 
-The value is a method name only. It is not an expression, and it takes no arguments in the page. To pass data to a
-handler, put it in an attribute and read it from `event.current_target`:
+The value is a method name or a call with arguments: `on:click="buy"`, `on:click="select(3)"`, `on:click="key($event.key)"`.
+`$event` is the event, and inside a `bind:for` the row's own names can be used: `on:click="select(item.id)"`.
 
 ```html
-<button data-level="3" on:click="_on_level">Level 3</button>
+<button on:click="_on_level(3)">Level 3</button>
 ```
 
 ```gdscript
-func _on_level(event: HtmlEvent) -> void:
-	var level := int(event.current_target.get_attribute("data-level"))
+func _on_level(level: int) -> void:
+	print(level)
 ```
 
 ### 2. `add_event_listener`
