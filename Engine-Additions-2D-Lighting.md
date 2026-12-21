@@ -63,6 +63,14 @@ How it reads the map: 7 reads (the middle one at the receiver itself) find the o
 - Compatibility has no `textureGather`, so every read of two texels is two reads: it costs more and draws the same picture as Forward+ and Mobile, to a few levels.
 - The `contact_*` runs of `webgpu_tests/lighting_2d/` measure the penumbra against this formula (within a texel of the shadow map), look for light in the umbra and shadow in the open, and check that the three older filters render exactly as before.
 
+## Light shapes
+
+`PointLight2D.shape` can be Radial, Spot, Rect, Line or Polygon, so a light needs no texture. The node draws the texture itself and hands it to the renderer like any other, so every renderer lights it the same way at the same cost, and lights with equal parameters share one texture.
+
+The Polygon shape lights the area inside `polygon` fully and fades out over `falloff_distance` beyond it, by the `falloff` curve. The outline can be concave; one that crosses itself has holes where it overlaps. In the 2D editor drag a point to move it, drag the small handle in the middle of an edge to add a point, right click a point to remove it (three stay). Each is one undo step. The outline is in the node's coordinates plus `offset`, and shadows still start at the node.
+
+The pixel checks are `webgpu_tests/lighting_2d_shapes` (also on the web, `run_web.sh`) and the handles are driven by `tests/light_2d_gizmos`; `webgpu_tests/lighting_2d/run_all.sh` runs every 2D lighting check.
+
 ## Where it lives
 
 The shared code is `servers/rendering/canvas_lighting_2d.{h,cpp}`: the choice of lights, the settings and the counts. `RendererCanvasRenderRD` (Forward+, Mobile and the web) and `RasterizerCanvasGLES3` (Compatibility) call it, and both `canvas.glsl` files carry the blend. The pixel tests are `webgpu_tests/lighting_2d/`, natively on all three renderers and on the web in real GPU Chrome.
