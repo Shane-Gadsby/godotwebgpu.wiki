@@ -45,3 +45,7 @@ PlayerSettings.get_value("gameplay/screen_shake")
 Browsers only allow full screen after a click or key press, so it isn't applied at start.
 
 The [HTML and CSS UI](HTML-CSS-UI) game kit has a whole settings screen with a store of its own, for more than this covers (resolutions, key bindings, accessibility).
+
+## If your game already has a `PlayerSettings`
+
+Your own name wins. An autoload called `PlayerSettings` in your project hides the engine's one in scripts, with a warning when the project loads, and nothing has to be renamed. The engine's is still there as `Engine.get_singleton("PlayerSettings")`. See [Engine Additions](Engine-Additions).

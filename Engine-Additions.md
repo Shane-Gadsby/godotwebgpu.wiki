@@ -18,6 +18,12 @@ Braced GDScript, Box3D and the HTML and CSS UI have their own sections: [Braced 
 - [Script Editor Input](Engine-Additions-Script-Editor-Input): editor shortcuts bound to mouse buttons, and a choice of Alt or Ctrl/Cmd for adding carets.
 - **Update notifications:** the project manager's "Update available" link checks Godot WebGPU's own releases on GitHub rather than Godot's, and opens the release page. A release counts as newer when it was built from a later commit than your editor. *Editor Settings > Network > Connection > Check for Updates* works as in Godot: Preview includes prereleases, Stable skips them, Patch stays on your engine's minor version; Offline mode disables it.
 
+## Your own names win
+
+A project's own global script class (`class_name`) or autoload singleton with the same name as a class this fork added (`PlayerSettings`, `SceneTransition`, `Spotlight`, `FloatingText`, `Walk2D`, `CanvasItemMotion`, `DropZone2D`, `SectionStreamer`, `NamedColorSource`, `AtmosphereTimeOfDay`, `AtmospherePreset`, `AcousticSurface3D` and `AudioOneShotSettings`) hides the engine's class in scripts, so a game that already has its own `PlayerSettings` autoload or `SceneTransition` class keeps working with no rename. You get one warning for each hidden name when the project loads. A script member or an inner class with such a name shadows the engine's class without any error either.
+
+The engine's class is still reachable by name: `ClassDB.instantiate("SceneTransition")`, or `Engine.get_singleton("PlayerSettings")` for the singleton. Classes that official Godot has keep official Godot's rule, so a `class_name Node` is still an error. A new fork class that should yield like this is marked with `ClassDB::set_class_project_overridable()` where it is registered.
+
 ## Export
 
 - [Exporting with WebGPU](Engine-Additions-WebGPU-Export): setting up a Forward+ or Mobile web export, browser support, and what differs from native (GPU readback, MSAA, wireframe and other WebGPU limits).
