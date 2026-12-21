@@ -44,6 +44,7 @@
 - [Drag and Drop onto Lists](Engine-Additions-Drag-and-Drop-onto-Lists)
 - [Node2D Size and Alignment](Engine-Additions-Node2D-Size-and-Alignment)
 - [Node2D Pointer Input](Engine-Additions-Node2D-Pointer-Input)
+- [2D Light Occluders](Engine-Additions-2D-Light-Occluders)
 - [Player Settings](Engine-Additions-Player-Settings)
 - [Moving and Effects](Engine-Additions-Moving-and-Effects)
 - [Walking](Engine-Additions-Walking)
