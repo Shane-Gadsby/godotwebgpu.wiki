@@ -98,8 +98,9 @@ The formatter refuses code that does not parse, and reports the first error with
 ## Presets
 
 The default, for `.gd` and `.gdb` files alike, is `rider`: the layout that JetBrains Rider's GDScript formatter gives with its
-default code style. It keeps operators, comments, `elif` and trailing commas as written, indents with tabs and wraps at 120. The
-other two are stricter:
+default code style. It keeps operators, comments, `elif` and trailing commas as written, indents with tabs and wraps at 120. It
+does not copy Rider's own mistakes: `! a` and `~ a` (Rider ignores its own setting for unary operators), `a %b`, a space before
+`;`, and an inner class's first `enum` or `const` losing its indentation, which breaks the file. The other two are stricter:
 
 | Setting | `js` | `godot` |
 | --- | --- | --- |
