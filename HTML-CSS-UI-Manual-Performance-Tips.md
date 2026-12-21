@@ -146,6 +146,8 @@ A few hundred rows are fine. For thousands, page the list, or keep a window of v
 
 Large blurred `box-shadow`s, many gradients and big images are drawn as 2D canvas work. A few are free. Dozens of large ones on a phone are not. Keep them for the elements that need them.
 
+A `filter` with no blur (colour functions, or `drop-shadow()` with a 0 blur radius, such as a 1 px outline round an icon) is drawn together with the other filtered elements around it, in about one GPU pass, as long as their pictures stay a few pixels apart. That holds even with other elements between them in paint order, so outlining every icon of a bar is cheap. A `blur()`, a drop shadow with a blur radius, `backdrop-filter` and `mask` still take a pass each.
+
 ### 8. One font file per weight you use
 
 Each distinct family, weight and size is shaped and cached once. More weights means more to load and keep.
