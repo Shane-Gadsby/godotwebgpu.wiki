@@ -72,6 +72,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [theme_variant](#property-theme-variant) | `""` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [title_tooltips](#property-title-tooltips) | `true` |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [tooltip_delay](#property-tooltip-delay) | `0.5` |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [touch_text_selection](#property-touch-text-selection) | `false` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [typewriter_accept](#property-typewriter-accept) | `true` |
 | [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [update_budget_ms](#property-update-budget-ms) | `1000` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [user_agent_stylesheet](#property-user-agent-stylesheet) | `true` |
@@ -91,6 +92,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | void | [clear_find](#method-clear-find)() |
 | void | [clear_highlight](#method-clear-highlight)() |
 | void | [clear_hyphenation_dictionaries](#method-clear-hyphenation-dictionaries)() static |
+| void | [clear_selection](#method-clear-selection)() |
 | void | [clear_stylesheet_strings](#method-clear-stylesheet-strings)() |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [compute_hdr_multiplier](#method-compute-hdr-multiplier)(paper_white_nits: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), reference_nits: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), hdr_output: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) static |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [create_element](#method-create-element)(tag: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
@@ -138,6 +140,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_raster_scale](#method-get-raster-scale)() const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_registered_components](#method-get-registered-components)() static |
 | [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [get_scroll_offset](#method-get-scroll-offset)() const |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_selected_text](#method-get-selected-text)() const |
 | [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) | [get_sheet_list](#method-get-sheet-list)() const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_theme_variants](#method-get-theme-variants)() const |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_timeline_time](#method-get-timeline-time)() const |
@@ -175,6 +178,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | void | [scroll_by](#method-scroll-by)(delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0) |
 | void | [scroll_to](#method-scroll-to)(position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [scroll_to_fragment](#method-scroll-to-fragment)(fragment: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| void | [select_all_text](#method-select-all-text)() |
 | void | [set_debug_draw](#method-set-debug-draw)(mode: [DebugDraw](HTML-CSS-UI-Class-HtmlView#enum-debugdraw)) |
 | void | [set_emoji_font](#method-set-emoji-font)(font: [Font](https://docs.godotengine.org/en/stable/classes/class_font.html)) static |
 | void | [set_env_variable](#method-set-env-variable)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
@@ -770,6 +774,17 @@ Accessors: `set_tooltip_delay(value)`, `get_tooltip_delay()`
 
 Seconds the pointer rests on an element with a `title` before its tooltip shows. See [`title_tooltips`](#property-title-tooltips).
 
+<a id="property-touch-text-selection"></a>
+### touch_text_selection: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
+
+Accessors: `set_touch_text_selection(value)`, `get_touch_text_selection()`
+
+If `true`, a long press on page text selects the word under the finger, as a phone browser does. Two handles at the ends of the selection drag it (by character inside the first word, then word by word), the view scrolls when a handle is held near the edge of the container the text is in, and a small bar near the selection offers **Copy** (to the clipboard) and **Select All**. A tap elsewhere clears the selection. The finger that made the selection goes on extending it until it lifts.
+
+The page sees the long press as `-godot-long-press` first and may cancel it, which leaves it its long press and selects nothing. When the text is selected there is no `contextmenu` and no click, the pointer is cancelled (`pointercancel`), and the touches on the handles and the bar never reach the page at all. Text in fields (which select their own), buttons, links, draggable elements and `user-select: none` is not selected by a long press, and keeps its long press. Selected text is painted with the `::selection` background of its element, or a translucent blue.
+
+The default is the project setting `ProjectSettings.html_ui/gestures/touch_text_selection`.
+
 <a id="property-typewriter-accept"></a>
 ### typewriter_accept: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
 
@@ -858,6 +873,11 @@ Takes the highlight (and the lighter hover highlight) away.
 ### void clear_hyphenation_dictionaries() static
 
 Forgets every dictionary registered with [`set_hyphenation_dictionary`](#method-set-hyphenation-dictionary) and read from the project setting; the built-in English ones stay.
+
+<a id="method-clear-selection"></a>
+### void clear_selection()
+
+Ends a text selection made by touch (see [`touch_text_selection`](#property-touch-text-selection)): the highlight, the handles and the copy bar go. Does nothing when no text is selected.
 
 <a id="method-clear-stylesheet-strings"></a>
 ### void clear_stylesheet_strings()
@@ -1095,6 +1115,11 @@ The tags of every registered component.
 
 Returns how far the page is scrolled, in pixels, as the offset of its top-left corner.
 
+<a id="method-get-selected-text"></a>
+### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_selected_text() const
+
+Returns the page text selected by touch (see [`touch_text_selection`](#property-touch-text-selection)), as the copy action puts it on the clipboard: the text of each block on its own line. Returns an empty string when nothing is selected. The text of fields, buttons and elements with `user-select: none` is never part of it.
+
 <a id="method-get-sheet-list"></a>
 ### [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) get_sheet_list() const
 
@@ -1284,6 +1309,11 @@ Scrolls the document to `position`. With [`SCROLL_BEHAVIOR_AUTO`](#constant-scro
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) scroll_to_fragment(fragment: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 Navigates to a fragment of the document, as a browser does for `#fragment` in a URL or a click on `<a href="#fragment">`: the element whose `id` (or `<a name>`) is `fragment` becomes the `:target`, is revealed and scrolled to the top of the view. Revealing opens every closed `<details>` around it and removes `hidden="until-found"` from the elements around it (each gets a `beforematch` event first); content hidden by `content-visibility: auto` is laid out as it comes into view. An empty fragment, or `top` when nothing has that id, scrolls to the top of the document. Returns `false` when nothing matches. A `#fragment` at the end of the `base_path` given to [`load_html_string`](#method-load-html-string) is navigated to once the document is laid out.
+
+<a id="method-select-all-text"></a>
+### void select_all_text()
+
+Selects all the page's selectable text, as the **Select All** action of the copy bar does. Works whether or not [`touch_text_selection`](#property-touch-text-selection) is on, so a script can offer its own copy button; the handles and the bar are drawn only while the option is on.
 
 <a id="method-set-debug-draw"></a>
 ### void set_debug_draw(mode: [DebugDraw](HTML-CSS-UI-Class-HtmlView#enum-debugdraw))

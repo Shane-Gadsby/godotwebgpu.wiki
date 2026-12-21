@@ -6,7 +6,7 @@ You will learn:
 - how one listener on a container serves every item in it (event delegation);
 - what an `HtmlEvent` holds;
 - how the keyboard and a gamepad move focus, and how to style it;
-- what changes for touch.
+- what changes for touch, and how to let a player select and copy text.
 
 ![A hotbar with slot 5 selected, the focus on slot 2 and an event log](images/html-ui/events.png)
 
@@ -293,6 +293,20 @@ On a touch screen:
 - a text field opens the platform's virtual keyboard.
 
 `:hover` never matches on a touch screen, so a tap is the only way in: do not hide anything behind a hover. Give targets enough room for a finger: `min-height: 3rem` on a button costs nothing on a desktop.
+
+### Selecting text by touch
+
+A long press on plain page text selects nothing by default: the long press belongs to the page (`-godot-long-press`, `contextmenu`, a drag that picks up). A reader, a log or a help page wants what a phone browser does, so it is an option on the view, off until you turn it on:
+
+```gdscript
+$HtmlView.touch_text_selection = true   # or the project setting html_ui/gestures/touch_text_selection
+```
+
+With it on, a long press on text selects the word under the finger. Two drag handles appear at its ends (their touch targets are 48 px square), and a small bar offers **Copy** and **Select All**. Dragging a handle moves that end by character inside the word the press began on, then word by word. Hold a handle near the top or bottom edge of the scrolling area it is in and the area scrolls. The finger that made the selection keeps extending it until it lifts. Copy puts the text on the clipboard (each block of text on its own line) and ends the selection, as does a tap anywhere else. The strings are translatable, and `::selection { background-color: ... }` styles the highlight.
+
+What the page sees: `-godot-long-press` first, as always. Cancel it (`prevent_default()`) and nothing is selected, so a page keeps any long press it wants. When text is selected, no `contextmenu` follows, no click, and the pointer ends with `pointercancel`. A finger on a handle or on the bar never reaches the page. Text that is not selected by a long press, and so keeps its long press: fields (they select their own text), buttons, links, draggable elements and anything with `user-select: none`. Put `user-select: none` on game chrome and leave it off body text.
+
+From script, `get_selected_text()`, `clear_selection()` and `select_all_text()` do the same without a finger. Text inside a rotated or scaled element is not hit by a long press (text moved only by scrolling is).
 
 ## What you learned
 
