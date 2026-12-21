@@ -45,6 +45,7 @@
 - [Node2D Size and Alignment](Engine-Additions-Node2D-Size-and-Alignment)
 - [Node2D Pointer Input](Engine-Additions-Node2D-Pointer-Input)
 - [2D Light Occluders](Engine-Additions-2D-Light-Occluders)
+- [2D Light Shapes](Engine-Additions-2D-Light-Shapes)
 - [2D Lighting](Engine-Additions-2D-Lighting)
 - [Player Settings](Engine-Additions-Player-Settings)
 - [Moving and Effects](Engine-Additions-Moving-and-Effects)
