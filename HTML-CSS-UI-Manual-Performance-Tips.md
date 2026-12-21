@@ -150,6 +150,12 @@ Large blurred `box-shadow`s, many gradients and big images are drawn as 2D canva
 
 Each distinct family, weight and size is shaped and cached once. More weights means more to load and keep.
 
+Give your pages the same `@font-face` rules, in the same order. A new view whose page repeats the last one's rules keeps every font the other views already resolved, so a themed popup can be made as often as you like. A page with different rules clears the shared font caches, and every view resolves its fonts again.
+
+### 9. Hide a closed panel instead of rebuilding it
+
+A hidden view (`visible = false` on it or on a parent) does no update of its own. Model changes only mark its bindings: nothing is flushed, laid out or painted until it is shown again or you call `update_now()`. Keep a closed panel in the scene and pay nothing for it.
+
 ## On a phone and the web
 
 The same code runs in the wasm export, and on a phone each cost is several times larger. The habits count for more there: fixed sizes, few elements changing at once, `transform` for movement. Test on the phone, with the page open in the editor's UI screen at 390 x 844 to see the layout, and on the device for the time.
