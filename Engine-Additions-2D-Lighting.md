@@ -45,6 +45,24 @@ A scene with only `Add` lights is the same with or without it. A single `Mix` li
 
 `DirectionalLight2D` lights every item whatever its `light_mask` and the light's `range_item_cull_mask` (godot#48757). With the setting on it follows the mask like every other light, so a character on its own light layer can be left out of the sun. Up to 8 directional lights are checked per item.
 
+## Soft shadows that harden at the occluder
+
+`Light2D.shadow_filter` has a fourth value, `SHADOW_FILTER_CONTACT` ("Contact Hardening (Soft)"), with two properties that only matter for it:
+
+| Property | Default | Meaning |
+|---|---|---|
+| `shadow_source_size` | `0.0` | The light's radius in pixels (in the light's own units). `0` casts hard shadows. |
+| `shadow_softness_max` | `64.0` | The widest the penumbra gets on each side of a shadow's edge, in pixels. It is also limited to 4 times `shadow_source_size`. |
+
+The penumbra on each side of a shadow's edge is `source_size * (d_receiver - d_occluder) / d_occluder` wide, with both distances taken from the light along the axis of the shadow-map sector (the shadow map is one row of distances along the angle, four 90 degree sectors). So a floor next to a wall gets a sharp shadow and the shadow of a post fades out behind it. The PCF filters blur by one width everywhere.
+
+How it reads the map: 5 reads (the middle one at the receiver itself) find the occluder nearest in depth to the receiver, then 7 reads, each standing for a seventh of the penumbra, average the shadow test. A pixel with nothing in front of it, or whose whole search window is shadow, stops after the 5. Where the 7 reads are further apart than a texel they are shifted per pixel by a fixed pattern (interleaved gradient noise from `gl_FragCoord`), which shows as fine grain instead of steps. The nearest-in-depth occluder rather than the mean is deliberate: an occluder seen at an angle is nearer to the light on one side, and the mean over a wide window takes it for an occluder far in front of the receiver and softens a shadow that should be sharp (light leaking at contact).
+
+- `DirectionalLight2D` has no distance to its source, so the contact filter draws `PCF13` on it.
+- `shadow_filter_smooth` does nothing for this filter.
+- Compatibility has no `textureGather`: its blocker search is 5 single reads and its 7 filter reads are nearest, so the grain is a little coarser. Forward+ and Mobile are the same picture.
+- The `contact_*` runs of `webgpu_tests/lighting_2d/` measure the penumbra against this formula (within a texel of the shadow map), look for light in the umbra and shadow in the open, and check that the three older filters render exactly as before.
+
 ## Where it lives
 
 The shared code is `servers/rendering/canvas_lighting_2d.{h,cpp}`: the choice of lights, the settings and the counts. `RendererCanvasRenderRD` (Forward+, Mobile and the web) and `RasterizerCanvasGLES3` (Compatibility) call it, and both `canvas.glsl` files carry the blend. The pixel tests are `webgpu_tests/lighting_2d/`, natively on all three renderers and on the web in real GPU Chrome.
