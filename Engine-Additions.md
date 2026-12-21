@@ -11,6 +11,7 @@ Braced GDScript, Box3D and the HTML and CSS UI have their own sections: [Braced 
 - [2D Light Occluders](Engine-Additions-2D-Light-Occluders): tile map occluders merged into larger outlines (no seams, far fewer occluders), and occluders traced from a sprite's alpha at run time.
 - [2D Light Shapes](Engine-Additions-2D-Light-Shapes): `PointLight2D.shape`, a radial, spot, rectangle or line light drawn by the node with a falloff curve, shared textures and handles in the 2D editor.
 - [2D Lighting](Engine-Additions-2D-Lighting): dropped lights counted and warned about, the 15 strongest lights chosen when more reach an item, a `Lighten` blend mode, lights that blend independently of their order, and `DirectionalLight2D` that follows the item cull mask.
+- [2D Lighting Environment](Engine-Additions-2D-Lighting-Environment): `LightingEnvironment2D` for scene-wide 2D lighting settings, ambient occlusion of the ambient light, and volumetric light beams from `PointLight2D`. Off by default, free while off.
 - [Player Settings](Engine-Additions-Player-Settings): volumes, full screen, the language and your own settings, applied and saved by themselves.
 - [Moving and Effects](Engine-Additions-Moving-and-Effects): `translate_to()`, `play_effect()` and `follow()`.
 - [Walking](Engine-Additions-Walking): `walk_to()` along a navigation map, a grid or points.

@@ -47,6 +47,7 @@
 - [2D Light Occluders](Engine-Additions-2D-Light-Occluders)
 - [2D Light Shapes](Engine-Additions-2D-Light-Shapes)
 - [2D Lighting](Engine-Additions-2D-Lighting)
+- [2D Lighting Environment](Engine-Additions-2D-Lighting-Environment)
 - [Player Settings](Engine-Additions-Player-Settings)
 - [Moving and Effects](Engine-Additions-Moving-and-Effects)
 - [Walking](Engine-Additions-Walking)
