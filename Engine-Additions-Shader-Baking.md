@@ -11,6 +11,7 @@ Baking applies to projects that render with WebGPU, that is, with Forward+ or Mo
 - An editor built with WebGPU support (`webgpu=yes`). The editors this fork releases are.
 - The `wgsl_convert_cli` tool (`wgsl_convert_cli.exe` on Windows) in the same folder as the editor executable. Release editors ship it there. If it is missing, the export warns and continues without baking.
 - The editor itself running Forward+ or Mobile. Under Compatibility the editor has no RenderingDevice and bakes nothing; the export warns about this.
+- A rendering device while it exports. An editor started with `--headless` has none either: a command-line export made that way bakes nothing, writes no `.shaders.pck` and still exits 0, and the game then converts every shader in the browser (about 5 s to the first frame against 1.6 s baked, on one small game). The export log and the console warn `shader_baker/enabled is on, but this editor has no RenderingDevice renderer`. Export from a window, or under `xvfb-run` with `--rendering-driver vulkan` (lavapipe is enough). To export headless without baking on purpose, turn `shader_baker/enabled` off in the preset to silence the warning.
 - Web export templates from the same build as the editor. A template built before the separate shader pack existed loads none of the baked shaders, and the export warns.
 
 ## Output files
