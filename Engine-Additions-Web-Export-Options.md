@@ -47,6 +47,9 @@ The start screen and fullscreen from the embedding page are off by default; an e
 | `shader_baker/enabled` | bool | `true` | Bakes WebGPU shaders to WGSL at export time. See [Shader Baking for the Web](Engine-Additions-Shader-Baking). |
 | `shader_baker/separate_pack` | bool | `true` | Ships the baked shaders in `<name>.shaders.pck`. Shown only with `shader_baker/enabled`. |
 | `shader_baker/variant_pruning` | Enum: Disabled, Automatic | Automatic | Leaves out shader groups the export cannot use, and defers rarely used ones to `<name>.shaders_extra.bin`. Shown only with `shader_baker/enabled`. |
+| `shader_warmup/compile_shaders_while_loading` | bool | `false` | WebGL 2 exports only (shown when the renderer is WebGL 2 or the fallback). Compiles the shader programs the game uses on the loading screen, before its first frame. See [Compile shaders while loading](#compile-shaders-while-loading). |
+| `shader_warmup/record_scenes` | bool | `true` | Records the programs of the project's scenes, materials and environments at export time. Shown only with `shader_warmup/compile_shaders_while_loading`. |
+| `shader_warmup/extra_lists` | Array of files | empty | Lists of programs recorded from a played run (`--gl-shader-record`). Shown only with `shader_warmup/compile_shaders_while_loading`. |
 
 `shader_baker/enabled` exists upstream on desktop and mobile presets with a default of `false`. The Web preset did not have it upstream; here it defaults to `true`. A preset saved before the option existed keeps the value it stored.
 
@@ -240,6 +243,34 @@ When both `vram_texture_compression/for_desktop` and `for_mobile` are enabled, u
 | `<name>.textures_etc2_astc.pck` | ETC2 and ASTC textures |
 
 The page picks one from the device's supported texture formats, preferring BC as the engine does, and the engine mounts it next to the main pack. A device that supports neither family gets the BC pack, and the engine decompresses it. The option has no effect on an encrypted pack.
+
+## Compile shaders while loading
+
+WebGL cannot take precompiled shaders, so [shader baking](Engine-Additions-Shader-Baking) does nothing for a WebGL 2 export, and the browser compiles each shader program the first time something is drawn with it. That shows as a stall of tens of milliseconds, sometimes hundreds, in the first frames of a scene and again when a new effect appears. `shader_warmup/compile_shaders_while_loading` moves the stalls to the loading screen. It is off by default, because loading takes longer and every compiled program stays in the GPU's memory.
+
+The export writes a list of the programs the game uses into the pack (`res://.godot/gl_shader_warmup.bin`). Before its first frame the game compiles them a few at a time, with the loading screen showing "Compiling shaders... (12/139)". Browsers with `KHR_parallel_shader_compile` (Chrome and Firefox) compile on their own threads, so the page stays responsive. A program the list lacks compiles when it is first used, as it does without the option, so a list that misses something costs nothing but that stall. Nothing is compiled twice: a shader the game loads later takes over the program that was compiled for it.
+
+The list comes from two places:
+
+- `shader_warmup/record_scenes`: the editor starts itself once more during the export, with the Compatibility renderer and a small window of its own, and plays every scene, material and environment for a few frames. Scripts are removed and autoloads left out, so none of the game's code runs, and nodes a scene hides are shown, because a game usually reveals them later. It needs a display and OpenGL; without them the export warns and uses only the extra lists.
+- `shader_warmup/extra_lists`: for what only code makes appear, such as an environment a script changes. Run the game with `godot --path my_game --rendering-method gl_compatibility --gl-shader-record my_game.glshaders`, play through it, quit, and add the file. The export joins it with the scene recording.
+
+The command line also has `--gl-shader-warmup <file>`, which compiles a list at startup in a native Compatibility run (to check a list), and the export warns when a list holds more than 1500 programs.
+
+Measured on a fixture of 20 effects that appear one after another (Chrome 159, RTX 4080, WebGL 2 through ANGLE on Vulkan):
+
+| Chrome, RTX 4080 | Option off | On, scenes recorded | On, plus a played run's list |
+|---|---|---|---|
+| Programs compiled before the first frame | 0 | 139 | 139 |
+| Time to the first frame (median of 5) | 1.1 s | 3.7 s | 6.6 s |
+| Stalls over 30 ms in the 20 stages | 18 | 4 | 3 |
+| Time lost to those stalls | 2.2 s | 0.6 s | 0.14 s |
+| Worst stall | 605 ms | 420 ms | 82 ms |
+| Steady frame time (vsync) | 17.1 ms | 17.1 ms | 17.1 ms |
+
+On the same fixture in Firefox (WebGL 2 on Mesa's software renderer, since Xvfb gives Firefox no GPU), the first frame takes 0.8 s with the option off, 2.0 s with the scenes recorded and 2.9 s with the played run's list added, and the stalls fall from 17 to 2 and then 3. The scenes-only run keeps one long stall, the environment change that only a script makes; the played run's list is what removes it. Memory in the browser's processes did not change measurably (about 2.8 GB across the renderer and GPU processes in Chrome either way). Phones have not been measured yet.
+
+The compiling is serial inside Chrome (about 35 to 40 ms a program however many are in flight), so the loading time follows the number of programs. The steady frame time did not change. A small stall can remain on an effect's very first draw, which is the graphics driver's own pipeline state and not the compile.
 
 ## Export warnings
 
