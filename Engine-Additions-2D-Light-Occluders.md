@@ -34,7 +34,7 @@ print(layer.get_occluder_count())  # one per merged outline, not one per tile
 
 ### Cost
 
-A 160 x 160 cell cave of about 11,000 tile occluders with six lights casting shadows drops to a few hundred merged outlines, and the frame's CPU and GPU time falls with it. The numbers measured on the test machine are in `webgpu_notes/TASKS.md`, and `webgpu_tests/lighting_2d_occluders/bench.sh` reproduces them.
+A 160 x 160 cell cave of about 11,000 tile occluders with six shadow casting lights drops to 262 merged outlines: the frame's CPU time goes from 2.7 ms to 0.2 ms and its GPU time from 0.67 ms to 0.21 ms (a wall-heavy city map: 7,200 to 400 occluders). Building the occluders takes a little longer, and changing one tile rebuilds its quadrant (0.4 ms instead of 0.1 ms). `webgpu_tests/lighting_2d_occluders/bench.sh` reproduces it, and `webgpu_notes/TASKS.md` 4.152 has the rest.
 
 ## Occluders from a sprite's alpha
 
