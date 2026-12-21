@@ -8,6 +8,14 @@ A custom page can handle warnings itself with the `onPrintWarning` engine config
 
 Some routine messages that were warnings are now verbose-only, such as the note printed when the first asynchronous GPU readback of a buffer returns no data yet, and refusals of the wake lock or orientation lock. To see verbose messages in an export, add `--verbose` to `GODOT_CONFIG['args']` in the exported HTML file.
 
+## Files under res://
+
+A web export reads `res://` from the pack first and then from the browser's in-memory file system, so a game can still write a file to `res://` while it runs and read it back. Every lookup the pack cannot answer is a trip through JavaScript, and a script that preloads many resources asked the same absent paths (an `.import` file that was never made, the source name of a file that is packed as a `.remap`) thousands of times at start-up.
+
+This fork remembers those misses while a pack is mounted. A `res://` path the file system said does not exist stays a miss until something changes the file system through the engine: opening a file for writing, closing a safely saved one, renaming, removing or linking a file, or making a directory clears the whole list. A file the pack holds is never affected, because the pack is asked first. On Tuckr this takes about 100 ms off a start-up of about 1.6 s. Nothing changes off the web, or on the web without a pack (the web editor).
+
+The one case it cannot see is a change made by JavaScript on the file system directly, for instance `FS.writeFile()` in a custom page. `Engine.copyToFS()` reports its writes, so use that for files the page adds to the game.
+
 ## Keeping the screen on
 
 `display/window/energy_saving/keep_screen_on` (default `true`) is now honoured on the web, as it is on desktop platforms. The engine takes a Screen Wake Lock at startup, requests it again whenever the page becomes visible (browsers release it when the page is hidden), and releases it on exit. `DisplayServer.screen_set_keep_on()` and `DisplayServer.screen_is_kept_on()` work at run time.
