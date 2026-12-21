@@ -24,6 +24,7 @@ The web templates most exports use, without thread support or GDExtension suppor
 | `--skip-native-templates` | Skips the Linux templates. |
 | `--skip-wgsl-cli` | Does not rebuild `bin/wgsl_convert_cli`. `--skip-tint-cli`, its older name, still works. |
 | `--no-web-raycast` | Builds the web templates without the raycast module (Embree), as upstream does. Occluders then do not cull in web exports. The module is included by default. |
+| `--no-lto` | Builds the release templates (native and web) without link-time optimisation. They are built with it by default (`production=yes`, as upstream's are), which makes the native ones smaller (the Linux template by 15%, a game by about 10 MB of memory) but the web ones about 3% larger with no change in speed, and makes each release template's link take minutes. `build.sh`, `build-macos.sh` and `build-windows.ps1` (`-NoLto`) take the same switch. Debug templates and the editor never use LTO. |
 | `--no-gdscript-braces` | Builds a standard editor and templates without braced GDScript support. |
 | `--skip-editor-plugins`, `--plugins-only` | Skip, or build only, the braced GDScript editor plugins. |
 | `--force-shader-rebake` | Regenerates the engine's built-in precompiled WGSL even if nothing changed. |
