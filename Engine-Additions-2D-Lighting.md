@@ -115,6 +115,30 @@ Settings (all `rendering/2d/gi/`): `resolution` (Full, Half, Quarter, Eighth; Ha
 
 How the items bind it: `gi_texture` is texture binding 10 of the canvas base set, cascade 0 of the viewport while its passes ran this frame and a black texture otherwise. A render with GI takes its base set from the uniform set cache (the texture belongs to the viewport and can change), a render without keeps the set on the render target as before. The items that take it carry `INSTANCE_FLAGS_GI` (bit 30), and in the capture the same instance data says what an item gives: `gi_mode` in bits 0 and 1, "emit its colour" in bit 2 and the energy as a float in `lights[1]`.
 
+### Where it runs, and what it costs
+
+| Platform | `rendering/2d/gi/enabled` default | When on |
+|---|---|---|
+| Desktop, Forward+ or Mobile renderer | off | runs: Half resolution, 5 cascades, Medium |
+| Web in a desktop browser (WebGPU) | off | runs, same settings, about 0.4 ms a frame at Half in Chrome on an RTX 4080 SUPER in the probe |
+| Phone: Android or iOS app, or web in a phone's browser (`mobile`, `web_android`, `web_ios` features) | off | nothing, unless `rendering/2d/gi/allow_on_mobile`; then it runs with the settings as they are, so set `resolution` to Eighth |
+| Compatibility (and web without WebGPU) | off | nothing, one warning |
+
+Cost, GPU milliseconds a frame (five cascades, Medium unless said). GTX 1080, 1280 by 720, scene of 12 emitters and 40 occluders, build queue job 52 (the passes with and without items taking the light cost the same, 0.76 ms: the consume step is below what can be measured):
+
+| resolution | GTX 1080, 720p | RTX 4080 SUPER, 1080p, native (probe) | RTX 4080 SUPER, 1080p, Chrome (probe) |
+|---|---|---|---|
+| Quarter | 0.23 | 0.12 to 0.16 (4 cascades) | 0.16 (4 cascades) |
+| Half | 0.76 | 0.35 | 0.40 |
+| Half, High | 1.47 | 0.65 | 0.70 |
+| Full | 3.79 | 1.5 to 1.6 (6 cascades) | 1.62 (6 cascades) |
+
+Phone: the probe measured 10.2 ms at Quarter with 4 cascades on a Razr 60 (Mali-G615), so it is an opt-in there; the engine's own passes at Eighth are not timed on a phone yet.
+
+A `TileMapLayer` takes `gi_mode`, `gi_emission_energy` and `gi_emit_color` on the layer itself: the setters are virtual and the layer copies them to the canvas items of its quadrants (a tile map set to Occluder blocks light; before this it blocked none, the quadrants being items of their own).
+
+The authoring guide, with the cost by resolution and the limits, is the manual page 2D global illumination (`tutorials/2d/2d_global_illumination.rst`). The limits that are still open: one canvas feeds the passes, `LightOccluder2D` does not block GI, and a `Light2D` does not bounce (`gi_contribute` is not built: put an Emitter sprite under the light).
+
 Limits: one canvas of a viewport feeds the passes (the last drawn with marked items); items of canvases drawn after it still take the light. Items that clip children, sit in a canvas group or read the screen texture are left out of the capture. The targets of a viewport that was freed with GI on are freed the next time any canvas renders.
 
 The checks are `webgpu_tests/lighting_2d_gi/` (`run.sh` natively on Forward+, Mobile and Compatibility, `run_web.sh` in real GPU Chrome): the passes against the geometry of a single emitter and a thin wall, and the `consume_*` runs, which read the lit pixels of small receiver boxes against the shader's formula and the physics, the bounce strength, the item mask, a wall, the draw order and normal maps, and prove each can fail (`MUTATE=1`).
