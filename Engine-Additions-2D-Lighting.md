@@ -23,6 +23,21 @@ Zero means the scene is within the limits.
 
 An item with 15 lights or fewer is lit the same either way. Only a scene that was already dropping lights looks different, and it now drops the weakest. For the strongest lights to win on a very large item, split it: a light that reaches only a quarter of a sprite is judged against that quarter.
 
+## Tiled lights: more than 15 lights on a pixel
+
+`rendering/2d/lighting/tiled_lights` (off by default).
+
+A canvas item draws at most 15 lights. With the setting on, the lights are found per screen tile instead of per item, so a big background under forty lights gets all forty.
+
+- Each frame the engine cuts the screen into 16 by 16 pixel tiles (larger ones past 65 536 tiles, so a 4K or 8K target stays under 4.5 MiB) and lists, per tile, the lights that touch it, in light list order. A tile holds up to 64 lights. When more reach one tile, the least important are left out of that tile (importance is `energy` times the largest channel of `color`, times the light's area).
+- The item no longer carries a list. The shader reads its pixel's tile and checks, for each light, the item's `light_mask` against the light's `range_item_cull_mask`, the item's z against `range_z_min` and `range_z_max`, and the item's `light_mask` against `shadow_item_cull_mask` (whether the light's shadow falls on it). So the lights that reach an item are the ones that reached it before, without the limit of 15.
+- Volumetric beams keep their own path (a beam is lit by its light alone).
+- `RENDERING_INFO_CANVAS_LIGHTS_DROPPED_IN_FRAME` counts, with the setting on, the (light, tile) pairs a tile could not hold. The warning reads "a screen tile is reached by more than 64 lights" and is printed once.
+- Forward+, Mobile and the web (WebGPU) have it. Compatibility warns once ("tiled_lights is on, but the Compatibility renderer does not support tiled lights") and keeps drawing 15 lights per item.
+- Off, every scene renders as before, bit for bit. On, a scene that never had more than 15 lights on an item renders the same pixels (the test fixture checks this on every scene of the tier), and one that did shows the lights it used to drop.
+
+It costs one buffer read per light per pixel and the list build on the CPU every frame (it grows with the screen area the lights cover; about half a mebibyte of buffer at 1080p), so use it for scenes that need the lights. The shader code is a specialisation: a canvas with the setting off compiles none of it.
+
 ## Lighten
 
 `Light2D.blend_mode` has a fourth value, `BLEND_MODE_LIGHTEN` (`RenderingServer.CANVAS_LIGHT_BLEND_MODE_LIGHTEN`). It takes, per colour channel, the larger of the light's contribution and what is under it. A torch can never make a surface brighter than the torch's own light, and three torches on the same spot still give no more than the brightest of them, where `Add` would add all three. It works in Forward+, Mobile, Compatibility and on the web.
