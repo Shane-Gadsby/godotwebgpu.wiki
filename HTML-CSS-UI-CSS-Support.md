@@ -42,7 +42,7 @@ Added most recently:
 | Godot | `:-godot-gamepad` |
 
 `:focus-visible` matches focus that came from the keyboard or a gamepad, and not a mouse click on a button, which is what
-you want for focus rings. `:hover` follows the mouse and does nothing on a touch screen.
+you want for focus rings. A keyboard-focused control gets a default ring, the user agent's `:focus-visible { outline: 2px solid ... }`; `outline: none` (or `outline: 0`) on it removes the ring, as in a browser, so give the control another focus look when you do. `:hover` follows the mouse and does nothing on a touch screen.
 
 ## Properties
 
