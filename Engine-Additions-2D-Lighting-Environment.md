@@ -20,6 +20,8 @@ Items with the unshaded light mode, and a shader's `LIGHT_ONLY` items, are not d
 
 The beam fills the light's own texture area, is brightest at the light and falls off with the light's own curve, and ends at the shadows of occluders: a light behind a fence streams through the gaps. Give the light `shadow_enabled` for that. The beam is drawn at the light's `z_index` and tree position, so a node under or over the light orders it. It is lit by its own light only, never by another light or a `DirectionalLight2D`.
 
+A beam's brightness is `volumetric_intensity` and nothing else: the light's `energy` does not change it. Set `PointLight2D.volumetric_use_energy` (off by default, so an old scene looks as it did) and the beam is also multiplied by the light's `energy`. It follows the energy live, so a flickering or fading light flickers and fades its beam with it, and a light at energy 2 draws a beam twice as bright as one at energy 1 with the same intensity.
+
 For haze, set `volumetric_dust_texture` (a seamless `NoiseTexture2D` is the usual) with `volumetric_dust_strength` (0.5), `volumetric_dust_scale` (256 px per repeat) and `volumetric_dust_speed` (12, 4 px per second): the texture drifts through every beam and dims it where it is dark.
 
 ```gdscript
@@ -31,6 +33,7 @@ add_child(env)
 var lamp: PointLight2D = $Lamp
 lamp.shadow_enabled = true
 lamp.volumetric_intensity = 1.0
+lamp.volumetric_use_energy = true  # the beam follows lamp.energy too
 ```
 
 ## Where it works
