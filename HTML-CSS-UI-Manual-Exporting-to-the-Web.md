@@ -74,3 +74,7 @@ Anything that a page or a stylesheet names must be in the list. For a web export
 - [Exporting with WebGPU](Engine-Additions-WebGPU-Export), [Web Export Options](Engine-Additions-Web-Export-Options), [Web Platform](Engine-Additions-Web-Platform)
 - [HTML and CSS UI](HTML-CSS-UI#where-it-runs), where it runs
 - [Manual index](HTML-CSS-UI-Manual)
+
+## Warming up the code
+
+The browser compiles each piece of WebAssembly code the first time it runs, so the first page an `HtmlView` shows is slower than the next by that compile (about 35 ms for a menu). The project setting `html_ui/web/warm_up` can run three small pages through the same code while the browser is idle, once the engine has drawn a few frames. It is Never by default: the pages take time of their own, and only a game with idle time before its first page gains. Automatic runs them when the export found a use of the module, Always whenever you ask.
