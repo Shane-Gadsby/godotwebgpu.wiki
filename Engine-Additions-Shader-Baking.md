@@ -57,6 +57,10 @@ Shader stages are converted in parallel batches, and an export can be cancelled 
 
 While shaders are baked for the web, the engine's capability queries answer as WebGPU would (no FP16, no image atomics, ...), so the baked variants are the ones the browser will ask for. Those answers apply only inside the baker: the editor's own viewport keeps rendering with its real GPU during the export, FSR 2 included.
 
+## Shaders for features a game does not use
+
+The shaders of features that many games never turn on are not loaded when the renderer starts: the camera effects of the tone mapper, the atmosphere, volumetric clouds, GTAO, the camera finish and histogram passes, GPU driven culling, virtual geometry and particle lights. A feature loads its shaders the first time it has work, which leaves about 4.5 MB of heap free at start for a game that uses none of them. The baker bakes all of them, so an export holds them in its pack and the game loads them from there without compiling. A project run from the editor, or from an export that was not baked, compiles them when the feature first appears on screen, which can cost one hitch.
+
 ## Export log
 
 A shader stage that could not be converted is reported as a warning naming the shader and stage, for example `leaving one shader stage unbaked [SceneForwardClusteredShaderRD (Fragment stage)]`; the browser converts that stage when it is first needed. Variants the WebGPU renderer never uses and WGSL cannot express (multiview, 16-bit integers, image atomics) are skipped without a warning; run the editor with `--verbose` to see them and a summary of each bake.
