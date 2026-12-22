@@ -213,6 +213,8 @@ The generic families (`sans-serif`, `serif`, `monospace`, `system-ui`) use the f
 - One `@font-face` per weight you use. The `font-weight` you declare is what a rule's `font-weight` is matched against: `font-weight: 700`, as on `h1` and `.badge` here, picks the bold file.
 - Then use it by name: `--font: "Inter", sans-serif;`. The name after the comma is the fallback while the font loads, and for any character the font does not have.
 
+Big text (64 pixels and up, or text a `transform` scales) is drawn from MSDF glyphs, smaller text from bitmap glyphs, so a heading stays sharp at any size. Like a `Label`, the page samples all of it with the filter of the `HtmlView`: its own `texture_filter`, else the one it inherits from the controls above it, else the project's default (only `image-rendering: pixelated` images stay nearest). A pixel art project that defaults to Nearest draws big text as a staircase, so set `texture_filter` to Linear on the view that has text (a scene of pixel art sets Nearest on its own root). If a font ever shows stray marks around big letters, `-godot-text-rendering: bitmap` on that text draws it from bitmaps instead.
+
 > **Warning:** Do not rely on system fonts for anything that has to look the same everywhere, or on the web, where the browser's fonts are not available to the engine. Ship the font file and declare it.
 
 ## 6. Switch the theme from script
