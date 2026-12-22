@@ -92,11 +92,32 @@ A sprite can make its own light: a lamp, a screen, the eyes of something in a da
 
 The emission is added to the item's colour after all the lights and ignores `CanvasModulate`, so with black ambient and no lights an emissive sprite is still fully visible. It is faded by the item's alpha, so transparent texels do not glow. `EMISSION` starts as `emission_texture * emission_energy` (or `vec3(0.0)` without a map), and `fragment()` can read it, change it or set it from nothing. Values above 1 are brighter than white: with `use_hdr_2d` and glow on a `WorldEnvironment` they bloom, and without HDR 2D a `glow_hdr_threshold` below 1 does the same job.
 
-It costs one texture sample on items that have an emission map and nothing on the rest. Items without emission draw the same pixels as before (the whole `lighting_2d` reference set is unchanged). It works on every renderer. Compatibility has no HDR 2D, so there it stays within 0 to 1 and glow is not available. It does not light the neighbours yet: the global illumination phase reads it later.
+It costs one texture sample on items that have an emission map and nothing on the rest. Items without emission draw the same pixels as before (the whole `lighting_2d` reference set is unchanged). It works on every renderer. Compatibility has no HDR 2D, so there it stays within 0 to 1 and glow is not available. On its own it does not light the neighbours: for that mark the item as an emitter in the global illumination below.
 
 How it is wired: the emission map is texture binding 5 of the canvas batch set on Forward+, Mobile and the web (texture unit `max - 9` on Compatibility), with a batch flag (`BATCH_FLAGS_DEFAULT_EMISSION_MAP_USED`, bit 11) and the energy in the push constant (a uniform on Compatibility). `canvas_texture_set_emission_energy()` and `CANVAS_TEXTURE_CHANNEL_EMISSION` are the `RenderingServer` side.
 
 The `emission_*` runs of `webgpu_tests/lighting_2d/` render eight swatches (an emission map, its energy, half of a map black, a shader, a shader over the map's default, a half transparent sprite, `EMISSION_TEXTURE`, and two controls, one drawn after the emissive ones) with and without emission, in the dark and under ambient and a light, and check that the picture changes by exactly the emission times the alpha over a swatch and by nothing anywhere else.
+
+## Global illumination
+
+Light that bounces: a glowing sprite lights the walls and floor around it, tinted by what it bounces off, with soft shadows behind walls and light that turns corners. It is screen space radiance cascades (the technique of the 2D GI demos): the items that matter are drawn into a capture of the viewport (`RendererRD::CanvasGI`, `canvas_gi_jfa.glsl`, `canvas_gi_cascade.glsl`), a jump flood builds a distance field of it, and each cascade sphere traces its ray interval on that field and merges the cascade above. The result is added to the items' direct light in `canvas.glsl`.
+
+It is off by default and free while off: no capture, no passes, no textures, and the canvas shader keeps its old code (a specialisation bit, `use_gi`, bit 6 of `sc_packed_0`). A scene with GI off draws bit for bit what it did.
+
+Turn it on with `rendering/2d/gi/enabled` (every viewport) or `LightingEnvironment2D.gi_enabled` (one viewport). Then:
+
+- `CanvasItem.gi_mode` says what an item gives: `None` (nothing, the default), `Emitter` (sends out light, blocks none), `Occluder` (blocks by its alpha and sends back a little of its colour, `rendering/2d/gi/occluder_bounce`), `Both`.
+- `CanvasItem.gi_emission_energy` (1) scales what an emitter sends out, and `gi_emit_color` (on) adds the item's own colour to its `EMISSION`, so a plain sprite set to Emitter glows. The `RenderingServer` calls are `canvas_item_set_gi_mode()` and `canvas_item_set_gi_emission()`.
+- `LightingEnvironment2D.gi_bounce_strength` (1) scales the light the items take, and `gi_item_mask` (layer 1) decides which items take it: an item does when its `light_mask` shares a bit with it.
+- An item takes it as `base_color * irradiance * strength`, added after its lights. Without a normal map the irradiance is the mean of cascade 0's four direction bins. With one each bin is weighed by the normal against a light direction at 45 degrees of height, scaled so a flat normal gives the mean. Unshaded and light-only items take none.
+
+Settings (all `rendering/2d/gi/`): `resolution` (Full, Half, Quarter, Eighth; Half costs about 0.35 ms at 1080p on an RTX 4080 SUPER), `cascades` (2 to 6, 5), `quality` (Low, Medium, High: iterations per interval, and the bilinear fix on High) and `occluder_bounce`. On a phone (the `mobile` feature, or a web export in a phone's browser) it does nothing unless `allow_on_mobile` is on, since the probe measured about 10 ms there at quarter resolution. On Compatibility it warns once and does nothing.
+
+How the items bind it: `gi_texture` is texture binding 10 of the canvas base set, cascade 0 of the viewport while its passes ran this frame and a black texture otherwise. A render with GI takes its base set from the uniform set cache (the texture belongs to the viewport and can change), a render without keeps the set on the render target as before. The items that take it carry `INSTANCE_FLAGS_GI` (bit 30), and in the capture the same instance data says what an item gives: `gi_mode` in bits 0 and 1, "emit its colour" in bit 2 and the energy as a float in `lights[1]`.
+
+Limits: one canvas of a viewport feeds the passes (the last drawn with marked items); items of canvases drawn after it still take the light. Items that clip children, sit in a canvas group or read the screen texture are left out of the capture. The targets of a viewport that was freed with GI on are freed the next time any canvas renders.
+
+The checks are `webgpu_tests/lighting_2d_gi/` (`run.sh` natively on Forward+, Mobile and Compatibility, `run_web.sh` in real GPU Chrome): the passes against the geometry of a single emitter and a thin wall, and the `consume_*` runs, which read the lit pixels of small receiver boxes against the shader's formula and the physics, the bounce strength, the item mask, a wall, the draw order and normal maps, and prove each can fail (`MUTATE=1`).
 
 ## Where it lives
 
