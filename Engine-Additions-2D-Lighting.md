@@ -71,6 +71,18 @@ The Polygon shape lights the area inside `polygon` fully and fades out over `fal
 
 The pixel checks are `webgpu_tests/lighting_2d_shapes` (also on the web, `run_web.sh`) and the handles are driven by `tests/light_2d_gizmos`; `webgpu_tests/lighting_2d/run_all.sh` runs every 2D lighting check.
 
+## Emission
+
+A sprite can make its own light: a lamp, a screen, the eyes of something in a dark cave. `CanvasTexture` has an **Emission** group, `emission_texture` and `emission_energy`, and canvas item shaders have an `EMISSION` output (a `vec3`) and `EMISSION_TEXTURE`. VisualShader has an **Emission** port on the canvas item fragment output.
+
+The emission is added to the item's colour after all the lights and ignores `CanvasModulate`, so with black ambient and no lights an emissive sprite is still fully visible. It is faded by the item's alpha, so transparent texels do not glow. `EMISSION` starts as `emission_texture * emission_energy` (or `vec3(0.0)` without a map), and `fragment()` can read it, change it or set it from nothing. Values above 1 are brighter than white: with `use_hdr_2d` and glow on a `WorldEnvironment` they bloom, and without HDR 2D a `glow_hdr_threshold` below 1 does the same job.
+
+It costs one texture sample on items that have an emission map and nothing on the rest. Items without emission draw the same pixels as before (the whole `lighting_2d` reference set is unchanged). It works on every renderer. Compatibility has no HDR 2D, so there it stays within 0 to 1 and glow is not available. It does not light the neighbours yet: the global illumination phase reads it later.
+
+How it is wired: the emission map is texture binding 5 of the canvas batch set on Forward+, Mobile and the web (texture unit `max - 9` on Compatibility), with a batch flag (`BATCH_FLAGS_DEFAULT_EMISSION_MAP_USED`, bit 11) and the energy in the push constant (a uniform on Compatibility). `canvas_texture_set_emission_energy()` and `CANVAS_TEXTURE_CHANNEL_EMISSION` are the `RenderingServer` side.
+
+The `emission_*` runs of `webgpu_tests/lighting_2d/` render eight swatches (an emission map, its energy, half of a map black, a shader, a shader over the map's default, a half transparent sprite, `EMISSION_TEXTURE`, and two controls, one drawn after the emissive ones) with and without emission, in the dark and under ambient and a light, and check that the picture changes by exactly the emission times the alpha over a swatch and by nothing anywhere else.
+
 ## Where it lives
 
 The shared code is `servers/rendering/canvas_lighting_2d.{h,cpp}`: the choice of lights, the settings and the counts. `RendererCanvasRenderRD` (Forward+, Mobile and the web) and `RasterizerCanvasGLES3` (Compatibility) call it, and both `canvas.glsl` files carry the blend. The pixel tests are `webgpu_tests/lighting_2d/`, natively on all three renderers and on the web in real GPU Chrome.
