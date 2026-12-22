@@ -63,6 +63,10 @@ To bring the patch back, delete the `fixed_upstream_in` line from its entry in `
 
 After changing the Emscripten version, run `./webgpu_tests/local_ci.sh`. Its WebRTC `threads_dlink` variant is the only test that boots an export with both threads and GDExtension support.
 
+## The HTML UI module in the web template
+
+The web release template compiles the HTML UI module for size (`-Oz`, where the rest of the template uses `-Os`), which takes about 0.9 MB of WebAssembly code out of it and leaves the browser less to compile when a page first shows an `HtmlView`. `html_ui_size_opt=no` turns it off. It changes no other build.
+
 ## AccessKit
 
 `misc/scripts/install_accesskit.py`, run by every build script unless `--skip-install` is given, downloads AccessKit only when the installed version differs from the pinned one. `--force` reinstalls it.
