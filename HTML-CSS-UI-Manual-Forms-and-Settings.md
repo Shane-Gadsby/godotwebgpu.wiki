@@ -198,6 +198,8 @@ func _update_apply_button() -> void:
 
 Setting `value` or `checked` fires no event, so filling the form in `_ready()` does not look like the player editing it. `value` is always a string: convert it with `int()` or `float()`.
 
+A check box or radio button is drawn as in a browser: the tick or dot is a share of the box, so it grows with `width` and `height`, and a box that is not square gets a square of its shorter side, centred in it. A `<button>` whose height comes from `min-height` keeps its text centred in that height.
+
 For a group of radio buttons, loop over them with `query_selector_all("input[name=difficulty]")` and find the checked one, as `_on_submit()` does.
 
 > **Note:** A field's value also lives in the document: the `value` attribute, or a `textarea`'s text. That is why `:placeholder-shown` and `input[value=""]` selectors, and `inner_html`, see it.

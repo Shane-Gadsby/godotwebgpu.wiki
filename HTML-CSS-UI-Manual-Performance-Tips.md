@@ -118,6 +118,8 @@ Both change what is drawn and never the layout. `width`, `height`, `margin` and 
 
 Setting a bar's width from a script is fine. `set_style("width", "40%")` on the fill lays nothing out, as long as the fill is an ordinary block (not a flex or grid item, not floated), its parent's width does not come from its content, the fill is empty or holds one left-aligned line with `white-space: nowrap`, and `width` has no transition.
 
+An element whose `transform` or `opacity` alone changes in a frame is moved in place: the engine changes its recorded layer and draws it again, without recording the page again. That holds for a leaf element in one plain layer, such as an `<img>` or a box with a background or a border radius, including an `<img>` with a drop-shadow outline.
+
 ### 4. Give changing things a fixed size
 
 A change inside a box with a fixed pixel width and height is laid out inside that box and nothing else. Panels, slots and bars that change often should have one, so an edit in them does not lay out the page. A box that sizes to its content inside a parent that also sizes to its content can send the change up the whole chain.
@@ -138,6 +140,8 @@ var ra := a.get_bounding_rect()
 var rb := b.get_bounding_rect()
 ```
 
+When nothing is pending, `get_bounding_rect()` and `get_computed_style()` run no update, so reading a rectangle every frame, for a marker that follows an element, costs the read and nothing else.
+
 ### 6. Keep long lists short
 
 A few hundred rows are fine. For thousands, page the list, or keep a window of visible rows and rewrite their text as it scrolls. A list of 5,000 players is not a screen anyone reads.
@@ -146,13 +150,15 @@ A few hundred rows are fine. For thousands, page the list, or keep a window of v
 
 Large blurred `box-shadow`s, many gradients and big images are drawn as 2D canvas work. A few are free. Dozens of large ones on a phone are not. Keep them for the elements that need them.
 
-A `filter` with no blur (colour functions, or `drop-shadow()` with a 0 blur radius, such as a 1 px outline round an icon) is drawn together with the other filtered elements around it, in about one GPU pass, as long as their pictures stay a few pixels apart. That holds even with other elements between them in paint order, so outlining every icon of a bar is cheap. An `<img>` whose filter is only `drop-shadow()`s with no blur needs no pass at all: it is drawn as the picture again in each shadow's colour, moved by the offsets, under the picture itself (16 draws of the image for a four shadow outline, batched with the page's other images). That holds for a loaded raster image with no border, background, `border-radius`, `mask`, blend mode or `opacity` of its own, under no scale or rotation, whose shadows after the first are opaque. At whole pixel offsets the picture is the same as the filter's, to rounding; at fractions of a pixel the edge pixels of the outline differ a little. A `filter` on text still takes a pass per element. A `blur()`, a drop shadow with a blur radius, `backdrop-filter` and `mask` still take a pass each.
+A `filter` with no blur (colour functions, or `drop-shadow()` with a 0 blur radius, such as a 1 px outline round an icon) is drawn together with the other filtered elements around it, in about one GPU pass, as long as their pictures stay a few pixels apart. That holds even with other elements between them in paint order, so outlining every icon of a bar is cheap. An `<img>` whose filter is only `drop-shadow()`s with no blur needs no pass at all: it is drawn as the picture again in each shadow's colour, moved by the offsets, under the picture itself (16 draws of the image for a four shadow outline, batched with the page's other images). That holds for a loaded raster image with no border, background, `border-radius`, `mask`, blend mode or `opacity` of its own, under no scale or rotation, whose shadows after the first are opaque. At whole pixel offsets the picture is the same as the filter's, to rounding; at fractions of a pixel the edge pixels of the outline differ a little. A leading `brightness(0)` is allowed too: the picture is then drawn last as a black silhouette, so a locked icon with an outline needs no pass either. Text gets the same treatment: a block whose children are all plain text runs (no `text-shadow`, decoration or stroke, and no scale or rotation) with a `filter` of `drop-shadow()`s with no blur, such as a count with a 2 px outline, is drawn as shifted copies of its text, with no pass. A blur, a fade, a translucent later shadow, a background, a border or an inline element inside the text keeps the pass. The environment variable `GODOT_HTML_UI_IMG_SHADOW` turns this off when you want to compare: `0` for images and text, `img` for text only. A `blur()`, a drop shadow with a blur radius, `backdrop-filter` and `mask` still take a pass each.
 
 ### 8. One font file per weight you use
 
 Each distinct family, weight and size is shaped and cached once. More weights means more to load and keep.
 
 Give your pages the same `@font-face` rules, in the same order. A new view whose page repeats the last one's rules keeps every font the other views already resolved, so a themed popup can be made as often as you like. A page with different rules clears the shared font caches, and every view resolves its fonts again.
+
+Link the same style sheet files from every view of a game. Views that link the same sheet files, with no `<style>` element, no generated sheet and no `@media`, `@layer`, `@scope` or `@container` rule in them, read one rule index, so making another view of the page (a ghost, a popup, a row of cards) styles it without registering the rules again. A new view is also styled once before its first frame, not twice. A sheet with `@media` rules gives each view its own index, as before.
 
 ### 9. Hide a closed panel instead of rebuilding it
 

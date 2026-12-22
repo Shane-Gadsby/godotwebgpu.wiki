@@ -292,6 +292,8 @@ On a touch screen:
 - a drag scrolls a scrolling element, with inertia;
 - a text field opens the platform's virtual keyboard.
 
+A tap makes its `mousedown`, `mouseup` and `click` whether or not the project has `emulate_mouse_from_touch` on, as a browser does for one finger that did not travel, scroll, drag, pinch or long press. A drag scrolls the container that the finger's first movement past the touch slop points at, as in a browser: a carousel that is at its end in that direction hands the scroll to the one around it. A fling coasts at the speed of the finger's travel over its last 100 milliseconds, and a finger that rested before it lifted does not fling. On the web the on-screen keyboard also opens when the game is full screen.
+
 `:hover` never matches on a touch screen, so a tap is the only way in: do not hide anything behind a hover. Give targets enough room for a finger: `min-height: 3rem` on a button costs nothing on a desktop.
 
 ### Selecting text by touch
