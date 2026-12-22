@@ -8,4 +8,4 @@ Effects are `fade`, `wipe`, `circle` or a `shader` of your own with a `progress`
 
 ## If your game already has a `SceneTransition`
 
-Your own name wins. A `class_name` called `SceneTransition` in your project hides the engine's one in scripts, with a warning when the project loads, and nothing has to be renamed. The engine's is still there as `ClassDB.instantiate("SceneTransition")`. See [Engine Additions](Engine-Additions).
+Your own name wins. A `class_name` called `SceneTransition` in your project hides the engine's one in scripts, with a warning when the project loads, and nothing has to be renamed. The object `transition_to_scene()` returns keeps working; only the name is hidden. See [Engine Additions](Engine-Additions).

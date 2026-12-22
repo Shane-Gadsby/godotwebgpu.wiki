@@ -18,7 +18,7 @@ If a project depends on one of these, select Jolt Physics; see [Box3D Physics](B
 
 ## Concave shapes on moving bodies
 
-Box3D only generates contacts for triangle meshes (`ConcavePolygonShape3D`) and height maps (`HeightMapShape3D`) on static bodies. On a `RigidBody3D`, `CharacterBody3D` or `AnimatableBody3D`, such a shape collides with nothing and a warning is printed. Use convex shapes, or several of them, for anything that moves.
+Box3D only generates contacts for triangle meshes (`ConcavePolygonShape3D`) and height maps (`HeightMapShape3D`) on static bodies. On a `RigidBody3D`, `CharacterBody3D` or `AnimatableBody3D` a warning is printed and collisions with such a shape are unreliable: some contacts happen (a ball can rest on an `AnimatableBody3D` triangle mesh) and others are missed (a triangle-mesh rigid body can fall through a floor), so don't depend on them. Use convex shapes, or several of them, for anything that moves.
 
 A concave, height map or world boundary shape also cannot be used as the query shape of `intersect_shape`, `cast_motion`, `collide_shape`, `get_rest_info` or a `ShapeCast3D`.
 
