@@ -15,6 +15,18 @@
 - [Web and Threading](Box3D-Web-and-Threading)
 - [Internals](Box3D-Internals)
 
+**[Dialogue](Dialogue)**
+- [Getting Started](Dialogue-Getting-Started)
+- [Talk Syntax](Dialogue-Talk-Syntax)
+- [Graph Editor](Dialogue-Graph-Editor)
+- [Actors and Barks](Dialogue-Actors-and-Barks)
+- [Localisation and Voice](Dialogue-Localisation-and-Voice)
+- [Staging and Lip Sync](Dialogue-Staging-and-Lip-Sync)
+- [Testing Tools](Dialogue-Testing-Tools)
+- [Importers](Dialogue-Importers)
+- [UI Templates](Dialogue-UI-Templates)
+- [Internals](Dialogue-Internals)
+
 **[HTML and CSS UI](HTML-CSS-UI)**
 - [Manual](HTML-CSS-UI-Manual)
   - [Your first HTML UI](HTML-CSS-UI-Manual-First-UI)
