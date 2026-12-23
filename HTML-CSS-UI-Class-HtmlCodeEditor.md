@@ -1,6 +1,6 @@
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-The HTML and CSS language support of one code editor: it holds the analyzed document the other helpers read.
+The HTML and CSS language support of one code editor: it holds the analyzed document the other helpers read. Editor only, internal.
 
 ## Description
 

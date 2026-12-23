@@ -105,6 +105,7 @@ The same element always gives the same handle object while it is alive. Methods 
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_valid](#method-is-valid)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [matches](#method-matches)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | void | [notify_changed](#method-notify-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
+| void | [notify_list_changed](#method-notify-list-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [pause](#method-pause)() |
 | void | [play](#method-play)() |
 | [CanvasItemMotion](https://docs.godotengine.org/en/stable/classes/class_canvasitemmotion.html) | [play_effect](#method-play-effect)(effect: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
@@ -570,7 +571,7 @@ The name of the state the machine is in, empty when none runs. During a tweened 
 <a id="method-get-style"></a>
 ### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_style(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
-Returns an inline style property.
+Returns the inline style property `property` as it was written by [`set_style`](#method-set-style) or the `style` attribute, or an empty string if the element's own `style` does not set it (it says nothing about the cascade: use [`get_computed_style`](#method-get-computed-style) for what applies).
 
 <a id="method-get-tag-name"></a>
 ### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_tag_name() const
@@ -721,6 +722,11 @@ Returns `true` if the element matches the CSS selector `selector`. Prints an err
 ### void notify_changed(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "")
 
 Like [`HtmlView.notify_changed`](HTML-CSS-UI-Class-HtmlView#method-notify-changed) for the bindings that read this element's model: the object set with [`model`](#property-model), or the script object of a component element. `path` is relative to that model.
+
+<a id="method-notify-list-changed"></a>
+### void notify_list_changed(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Like [`HtmlView.notify_list_changed`](HTML-CSS-UI-Class-HtmlView#method-notify-list-changed) for the bindings that read this element's model: the object set with [`model`](#property-model), or the script object of a component element. `path` is relative to that model.
 
 <a id="method-pause"></a>
 ### void pause()
@@ -921,7 +927,7 @@ Sets a uniform of the shader this element draws with through the CSS property `-
 <a id="method-set-style"></a>
 ### void set_style(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-Sets an inline style property; an empty value removes it.
+Sets an inline style property, spelled as in CSS (`"background-color"`, or a custom property such as `"--hp"`); an empty `value` removes it. `value` is a CSS value as text (`"40%"`, `"rgb(255 0 0 / 50%)"`); a number needs its unit, so `"40"` is not a width. A value the property cannot parse is ignored, with no error and no entry in [`HtmlView.get_css_warnings`](HTML-CSS-UI-Class-HtmlView#method-get-css-warnings): the style keeps what it had. Reading it back with [`get_style`](#method-get-style) answers what was written, and [`get_computed_style`](#method-get-computed-style) what the cascade made of it.
 
 <a id="method-set-volume"></a>
 ### void set_volume(volume: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))

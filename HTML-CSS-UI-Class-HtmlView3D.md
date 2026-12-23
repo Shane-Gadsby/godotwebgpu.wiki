@@ -392,7 +392,7 @@ The id of the pointer that drives the page now, or `-1`.
 <a id="method-get-pointer-position"></a>
 ### [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) get_pointer_position(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) const
 
-Where the pointer is on the page, in page pixels.
+Where the pointer with `pointer_id` last was on the page, in page pixels from the top-left corner of the page ([`resolution`](#property-resolution) is its size). Returns `Vector2(0, 0)` for an id that has never pointed at this surface; check [`is_pointer_inside`](#method-is-pointer-inside) first if that matters.
 
 <a id="method-get-redraw-count"></a>
 ### [int](https://docs.godotengine.org/en/stable/classes/class_int.html) get_redraw_count() const
@@ -491,7 +491,7 @@ For tests and tools: answers as if the window's HDR output were `enabled` with t
 <a id="method-world-to-page"></a>
 ### [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) world_to_page(world_position: [Vector3](https://docs.godotengine.org/en/stable/classes/class_vector3.html)) const
 
-The page position of a world point on the surface.
+The page position, in page pixels from the top-left corner (the same space as [`resolution`](#property-resolution)), of `world_position`, a point in world space. The point is taken as lying on the surface: it is projected onto it, so a point in front of or behind the page gives the position of the place straight above or below it. The result may lie outside `(0, 0)` to [`resolution`](#property-resolution) for a point beyond the edge.
 
 ---
 *Generated from `modules/html_ui/doc_classes/HtmlView3D.xml` by `modules/html_ui/docs/make_wiki_class_ref.py`. Edit the XML, not this page.*

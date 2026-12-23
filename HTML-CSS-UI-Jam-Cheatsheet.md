@@ -118,6 +118,9 @@ func _on_slot(_event: HtmlEvent, index: int) -> void:
 	print("picked ", index)
 ```
 
+For rows that follow game data, `bind:for` with a `bind:key` on a `<template>` is shorter and cheaper than building elements
+by hand ([Scripting](HTML-CSS-UI-Scripting#data-binding)).
+
 ## 8. A tooltip
 
 ```html
@@ -131,7 +134,9 @@ func _on_slot(_event: HtmlEvent, index: int) -> void:
 .slot:hover .tip, .slot:focus-visible .tip { display: block; }
 ```
 
-Pure CSS. The same two lines make it show for keyboard and gamepad focus.
+Pure CSS. The same two lines make it show for keyboard and gamepad focus. For a plain tooltip, `title="Rusty key"` on the
+element is enough, and a menu or a tooltip that must stay on screen is a `popover` with anchor positioning
+(Agent Guide (`modules/html_ui/docs/HTML-UI-Agent-Guide.md` in the repository), section 7).
 
 ## 9. A toggle and a segmented choice
 

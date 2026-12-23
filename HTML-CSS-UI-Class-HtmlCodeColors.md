@@ -1,6 +1,6 @@
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-Color swatches at the end of the lines of an `.html` or `.css` text.
+Color swatches at the end of the lines of an `.html` or `.css` text. Editor only, internal.
 
 ## Description
 

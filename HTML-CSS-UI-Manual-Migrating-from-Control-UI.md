@@ -66,7 +66,7 @@ In a Control UI every box is a node, and layout is the job of Container nodes th
 | A theme type variation | A class: `.danger { ... }` |
 | Switching a theme | Toggle a class on `<html>` that sets the same custom properties ([Styling and theming](HTML-CSS-UI-Manual-Styling-and-Theming)) |
 | `StyleBoxFlat` | `background`, `border`, `border-radius`, `box-shadow`, `padding` |
-| `StyleBoxTexture` | `background-image: url(...)` with `background-size`; nine-slice has no equivalent in this build |
+| `StyleBoxTexture` | `background-image: url(...)` with `background-size`; for a nine-slice, `border-image` (`border-image: url(panel.png) 16 fill / 16px`, with `-slice`, `-width`, `-outset` and `-repeat`) |
 | Style box per state (`normal`, `hover`, `pressed`, `disabled`, `focus`) | `.btn`, `.btn:hover`, `.btn:active`, `.btn:disabled`, `.btn:focus-visible` |
 | `font`, `font_size`, `font_color` | `font-family` (with `@font-face`), `font-size`, `color` |
 | `modulate` | `opacity` (on the element) |
@@ -129,7 +129,7 @@ The differences to notice: there is no node path (`$Panel/VBox/Volume`), because
 - **There is no tree-order focus neighbour setup.** Focus moves by the position on screen. Set `tabindex` for what is not a button, and call `focus()` on the first thing when a screen opens.
 - **Sizes are in CSS pixels and `rem`**, relative to the view, not to the window.
 - **The view is a `Control`.** `mouse_filter`, `modulate`, `position`, `size`, `visible` and a `Tween` on any of them work on the whole screen. `mouse_filter = Ignore` is how a HUD never blocks the game.
-- **Translation is not automatic.** `tr()` in script, as in [Localisation](HTML-CSS-UI-Manual-Localisation).
+- **Translation is automatic.** The text of a page, and its `placeholder`, `title`, `alt` and `aria-label` attributes, are looked up in Godot's translations as a `Control`'s text is. `translate="no"` leaves an element alone and `data-tr="KEY"` names a key, as in [Localisation](HTML-CSS-UI-Manual-Localisation). Text you write from script (`text_content`, `bind:text`) is yours to translate with `tr()`.
 - **Layout is lazy.** A change is laid out at the end of the frame. Reading a position straight after needs `update_now()`.
 - **Fonts and system fonts.** There are no theme fonts. Declare `@font-face`.
 

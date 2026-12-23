@@ -24,11 +24,11 @@ So it is safe to use it on pages you also edit by hand, and to commit the result
 
 | Area | What it does |
 | --- | --- |
-| Toolbar | The file's path, a **device** menu (1920 x 1080, 1280 x 720, 390 x 844 phone, or custom width and height), a **zoom** menu (Fit, 25 percent to 200 percent), and the **Source** toggle |
+| Toolbar | The file's path, a **device** menu (1920 x 1080, 1280 x 720, 390 x 844 phone, or custom width and height), a **zoom** menu (Fit, 25 percent to 200 percent), the **Design** switch and the **Source** toggle |
 | Preview (centre) | The page, laid out and drawn by the same code as in the game. Hover highlights an element, a click selects it, and a box-model overlay shows its margin, border, padding and content |
-| DOM (left, top) | The element tree. Select, and drag to move an element inside or beside another. **Delete**, **Duplicate**, **Up** and **Down** act on the selection |
-| Elements (left, bottom) | A palette of common elements (`div`, `span`, `p`, `button`, `img`, `input`, headings and others). **Insert inside** or **Insert after** the selected element, or double-click to insert |
-| Panel (right) | Three tabs: **Styles**, **Attributes**, **Events** |
+| HTML dock (left, below Scene) | The element tree and the palette of common elements. Select, and drag to move an element inside or beside another. **Delete**, **Duplicate**, **Up** and **Down** act on the selection, and the element list inserts a new element inside or after it (or double-click a row). Godot's dock system places, floats and remembers it like any other dock |
+| Inspector | The selected element, as a selected node is: `id` and `class`, its text when it holds only text, the beginner's groups for text, box, layout and look, and every other attribute. An edit writes one declaration into the element's `style` attribute (clearing the value takes it out) |
+| Panel (right) | Tabs for **Styles**, **Computed**, **Layout**, **Changes**, **Events** and **Accessibility**, and **Design** while the Design switch is on (an **Attributes** tab exists but is hidden, because the Inspector shows attributes) |
 | Source (bottom) | The text of the file in a code editor, shown with the **Source** toggle. Typing there reparses the page after a short pause |
 
 The preview is the real thing, including hover, `:active`, focus and animations, so you can try a state by using it. The
@@ -59,6 +59,16 @@ A rule the editor cannot patch safely is listed but not editable, and the status
 The **Attributes** tab lists the element's attributes. Edit a value in place, remove an attribute, or add a new name and
 value. The text box above the list sets the element's text when it holds only text. Class names are an ordinary
 `class` attribute here.
+
+## Designing on the canvas
+
+The **Design** switch in the toolbar puts a designer over the preview, as in a vector editor. Click, Shift-click or drag a
+marquee to select; drag a selected element to move it (an element placed by offsets moves by offsets, with snapping guides,
+and anything else is dragged to another place in the page; hold Alt to copy), drag the handles to size it, the grips to
+change padding and margin, and the bars between the children of a flex or grid container to change the gap. Align and
+distribute from the **Design** tab, and drop a new element from the palette onto the page. Every gesture is a text patch of
+your files and one undo step, like every other edit on this screen. A property goes into the strongest rule that already
+sets it, else into a rule for the element's id or class (made if there is none), else into its `style` attribute.
 
 ## Events
 

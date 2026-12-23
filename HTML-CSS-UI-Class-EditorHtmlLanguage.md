@@ -1,6 +1,6 @@
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-The HTML and CSS language service of the editor: the project index of names that completion, navigation, and the color swatches read.
+The HTML and CSS language service of the editor: the project index of names that completion, navigation, and the color swatches read. Editor only, internal.
 
 ## Description
 

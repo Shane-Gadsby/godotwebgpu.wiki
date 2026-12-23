@@ -154,7 +154,7 @@ Pressing F9 with the Play button focused prints:
 2. Is the declaration you wrote in the list, or is it grey? (Specificity: a class beats a tag, an id beats a class, and a later rule beats an earlier one of the same weight.)
 3. Is it in the list at all? If not, the selector does not match: check the class, the nesting, and that the stylesheet is linked.
 4. Is the stylesheet one the page links? A relative `href` is resolved against the page's own path.
-5. Does the value parse? Properties this module does not support are skipped: see [CSS Support](HTML-CSS-UI-CSS-Support#not-supported-yet).
+5. Does the value parse? Properties this module does not support are skipped: see [CSS Support](HTML-CSS-UI-CSS-Support#not-supported).
 
 ## What you learned
 

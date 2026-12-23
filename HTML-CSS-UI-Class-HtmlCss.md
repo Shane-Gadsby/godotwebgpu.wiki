@@ -31,17 +31,17 @@ The same properties are on the element itself as `css/<property>` and `style/<pr
 <a id="method-get-element"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_element() const
 
-The element this object reads and writes.
+The element this object reads and writes. The same handle as [`HtmlElement.css`](HTML-CSS-UI-Class-HtmlElement#property-css) was read from; it goes invalid (see [`HtmlElement.is_valid`](HTML-CSS-UI-Class-HtmlElement#method-is-valid)) when the element is removed, and every read or write after that pushes an error and does nothing.
 
 <a id="method-get-value"></a>
 ### [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) get_value(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
-Reads one property. Pushes an error for a name that is not a CSS property this view supports.
+Reads one property as the computed value, in the type described above (lengths in pixels, colors as [Color](https://docs.godotengine.org/en/stable/classes/class_color.html), angles in degrees), after running a pending update. Custom properties (`--name`) are read as strings. Pushes an error and returns `null` for a name that is not a CSS property this view supports, or when the element has been removed.
 
 <a id="method-set-value"></a>
 ### void set_value(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
 
-Writes one property.
+Writes one property to the element's inline style, as [`HtmlElement.set_style`](HTML-CSS-UI-Class-HtmlElement#method-set-style) does, converting `value` as described above (`""` removes the declaration). Pushes an error and changes nothing for a name that is not a CSS property this view supports, or when the element has been removed. A value that the property cannot parse (a string such as `"banana"` for `width`) is ignored without a warning, and the declaration keeps what it had.
 
 ---
 *Generated from `modules/html_ui/doc_classes/HtmlCss.xml` by `modules/html_ui/docs/make_wiki_class_ref.py`. Edit the XML, not this page.*

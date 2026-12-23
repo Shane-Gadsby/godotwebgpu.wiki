@@ -40,7 +40,7 @@ The older pages, [HTML and CSS UI](HTML-CSS-UI), [Scripting](HTML-CSS-UI-Scripti
 
 ## What is not here yet
 
-The manual describes what works in the editor of this fork today. Some things that you may expect from a browser are not there yet, and the manual leaves them out rather than promise them. The list of what is missing, kept up to date, is at the end of [CSS Support](HTML-CSS-UI-CSS-Support#not-supported-yet).
+The manual describes what works in the editor of this fork today. Some things that you may expect from a browser are not there yet, and the manual leaves them out rather than promise them. The list of what is missing, kept up to date, is at the end of [CSS Support](HTML-CSS-UI-CSS-Support#not-supported).
 
 ## See also
 

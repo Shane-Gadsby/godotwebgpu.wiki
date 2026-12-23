@@ -1,6 +1,6 @@
 **Inherits:** [ConfirmationDialog](https://docs.godotengine.org/en/stable/classes/class_confirmationdialog.html)
 
-The dialog that renames a name in the project's HTML and CSS, with a preview of every change.
+The dialog that renames a name in the project's HTML and CSS, with a preview of every change. Editor only, internal.
 
 ## Description
 

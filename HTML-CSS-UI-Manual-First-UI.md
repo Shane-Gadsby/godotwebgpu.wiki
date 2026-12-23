@@ -60,7 +60,7 @@ Three things to notice:
 - Every button has `on:click="_on_something"`. That is a method name, not code. You will write the methods in step 5.
 - `id="play"` and `id="status"` are there so the script can find those two elements.
 
-> **Note:** `on:click` is not JavaScript. The value is only the name of a method on the view's script. It takes no arguments in the page. [Events and input](HTML-CSS-UI-Manual-Events-and-Input) shows how to pass data to a handler.
+> **Note:** `on:click` is not JavaScript. The value is the name of a method on the view's script, or a call of one with arguments, such as `on:click="select(3)"`. Here it needs none. [Events and input](HTML-CSS-UI-Manual-Events-and-Input) shows how to pass data to a handler.
 
 ## 3. Write the stylesheet
 

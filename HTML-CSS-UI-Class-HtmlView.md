@@ -63,6 +63,8 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | [SoundPreference](HTML-CSS-UI-Class-HtmlView#enum-soundpreference) | [reduced_sound](#property-reduced-sound) | `0` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [report_text_overflow](#property-report-text-overflow) | `false` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [sandbox](#property-sandbox) | `false` |
+| [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [sandbox_allowed_calls](#property-sandbox-allowed-calls) | `PackedStringArray()` |
+| [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [sandbox_file_types](#property-sandbox-file-types) | `PackedStringArray("png", "jpg", "jpeg", "webp", "bmp", "svg", "ttf", "otf", "woff", "woff2", "wav", "ogg", "mp3", "ogv", "css", "html", "htm")` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [script_handlers_enabled](#property-script-handlers-enabled) | `true` |
 | [ScrollbarStyle](HTML-CSS-UI-Class-HtmlView#enum-scrollbarstyle) | [scrollbar_style](#property-scrollbar-style) | `0` |
 | [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) | [sound_bus](#property-sound-bus) | `&""` |
@@ -165,6 +167,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | void | [load_html_string](#method-load-html-string)(html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), base_path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [move_focus](#method-move-focus)(direction: [Direction](HTML-CSS-UI-Class-HtmlView#enum-direction)) |
 | void | [notify_changed](#method-notify-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
+| void | [notify_list_changed](#method-notify-list-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [pick_up](#method-pick-up)(element: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [play_ui_sound](#method-play-ui-sound)(sound: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), volume_db: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0, pitch_scale: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 1.0) |
 | void | [process_frame_for_test](#method-process-frame-for-test)(delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
@@ -175,6 +178,7 @@ The page's text and its `placeholder`, `title`, `alt`, `aria-label`, button `val
 | void | [register_component_source](#method-register-component-source)(tag: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), script: [Script](https://docs.godotengine.org/en/stable/classes/class_script.html) = null) static |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [register_property](#method-register-property)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), syntax: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), inherits: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html), initial_value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | void | [register_text_effect](#method-register-text-effect)(name: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), effect: [HtmlTextEffect](HTML-CSS-UI-Class-HtmlTextEffect)) |
+| void | [reload_image](#method-reload-image)(url: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [request_cancel](#method-request-cancel)() |
 | void | [rescan_components](#method-rescan-components)() static |
 | void | [retranslate](#method-retranslate)() |
@@ -457,7 +461,7 @@ Accessors: `set_async_image_decode(value)`, `get_async_image_decode()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-Whether the pictures of the page (`<img>`, `background-image`, `list-style-image`, `content: url()`, `border-image`, masks and the like) are decoded off the main thread. A picture that has not arrived is neither broken (no alt text, no broken image icon) nor sized: an `<img>` takes the size its `width` and `height` attributes or its CSS give it, else nothing, and only what uses the picture is laid out and painted again when it arrives. [`update_now`](#method-update-now) is the synchronous update: it decodes what the page needs in place, so a script that asks for the page now gets it as it will look. The default is the project setting `html_ui/images/async_decode` (on; off in the editor). The project setting `html_ui/debug/image_load_delay` holds every picture back for that many seconds, to see the pending state on a machine that loads files at once. Where there are no threads (a web export without thread support) the main thread decodes the pictures in small slices of a frame instead.
+Whether the pictures of the page (`<img>`, `background-image`, `list-style-image`, `content: url()`, `border-image`, masks and the like) are decoded off the main thread. A picture that has not arrived is neither broken (no alt text, no broken image icon) nor sized: an `<img>` takes the size its `width` and `height` attributes or its CSS give it, else nothing, and only what uses the picture is laid out and painted again when it arrives. [`update_now`](#method-update-now) is the synchronous update: it decodes what the page needs in place, so a script that asks for the page now gets it as it will look. The default is the project setting `html_ui/images/async_decode` (on; off in the editor). The project setting `html_ui/debug/image_load_delay` holds every picture back for that many seconds, to see the pending state on a machine that loads files at once. Where there are no threads (a web export without thread support) the browser decodes the PNG, JPEG and WebP files on a worker (`html_ui/images/web_decode`), and the main thread decodes the pictures it cannot hand over (imported resources) in small slices of a frame.
 
 <a id="property-auto-direction"></a>
 ### auto_direction: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
@@ -816,7 +820,33 @@ Accessors: `set_sandbox(value)`, `get_sandbox()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-For pages the game did not write (mods, downloads). The page may read only inside [`allowed_roots`](#property-allowed-roots): a relative path with no document to be relative to is refused, and `-godot-stylebox`, `-godot-material` and `shader()`, which load any resource of the class (shader code included), are off. Set [`allowed_roots`](#property-allowed-roots) to the mod's own folder.
+For pages the game did not write (mods, downloads). Set [`allowed_roots`](#property-allowed-roots) to the mod's own folder.
+
+**Files.** The page may read only inside [`allowed_roots`](#property-allowed-roots): a relative path with no document to be relative to is refused, and `-godot-stylebox`, `-godot-material` and `shader()`, which load any resource of the class (shader code included), are off. A file it names (`<img>`, `url()`, `<link>`, `@import`, `<iframe>`, `<video>`, sounds, `@font-face`) is read as plain bytes and decoded, never loaded as a Godot resource (a `.tres` or `.tscn` can carry a script that runs when it loads), and only of the types in [`sandbox_file_types`](#property-sandbox-file-types) (by default images `png jpg jpeg webp bmp svg`, fonts `ttf otf woff woff2`, sounds `wav ogg mp3`, video `ogv`, style sheets `css`, documents `html htm`). A `uid://` path, and a file that is only an import (`.import`, `.remap`, imported `.ctex` or `.fontdata`), is not followed: ship the source files of a mod, in `user://` or a folder next to the game.
+
+**Calls.** A handler (`on:click="..."`) or binding (`{{ }}`, `bind:*`) of a sandboxed page cannot name an autoload or an engine singleton (`OS`, `Input`, `Engine`), cannot reach the game's scene with `%Name`, and may call only methods that its own view, component or model *script* defines (the engine's own methods of those objects, such as `call()`, `set()`, `queue_free()` or `get_tree()`, are not the page's), the methods of its own [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent) and [HtmlElement](HTML-CSS-UI-Class-HtmlElement) objects, and the methods of plain values (`name.to_upper()`, `items.size()`). It cannot call a method of any other object (give the page a method on its model that does what it needs, or list an autoload's method in [`sandbox_allowed_calls`](#property-sandbox-allowed-calls)), and it cannot pass a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) or [Signal](https://docs.godotengine.org/en/stable/classes/class_signal.html) to a call. The page can still read properties and the members of its model.
+
+A call or file that is refused is reported once in the view's console (the Console panel of the DevTools) naming what was blocked and why, and the page carries on without it.
+
+<a id="property-sandbox-allowed-calls"></a>
+### sandbox_allowed_calls: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) = `PackedStringArray()`
+
+Accessors: `set_sandbox_allowed_calls(value)`, `get_sandbox_allowed_calls()`
+
+**Experimental:** this property may be changed or removed in future versions.
+
+The extra calls a [`sandbox`](#property-sandbox)ed page may make, empty by default. Each entry names an autoload or an engine singleton, as the page would write it: `"GameState"` lets the page call every method of that object, and `"GameState.add_coins"` lets it call that one method. A handler or binding such as `on:click="GameState.add_coins(5)"` then runs; any other call stays refused, with the console message. A name that is not an autoload or singleton at that moment (an autoload outside the running game, a node of the same name elsewhere) lists nothing.
+
+Listing an object also lets the page name it and read its properties. Only the listed object is trusted: an object one of its methods returns is not, a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) or [Signal](https://docs.godotengine.org/en/stable/classes/class_signal.html) is still never accepted as an argument, and `%Name` still reaches nothing. Prefer a method that does exactly one thing (`"GameState.add_coins"`) over a whole object, and never list `OS`, `Engine` or `Input` for a page you did not write. The default is the project setting `html_ui/security/sandbox_allowed_calls`. It has no effect while [`sandbox`](#property-sandbox) is off. A frame made by an `<iframe sandbox>` in a page that is not itself sandboxed does not inherit it.
+
+<a id="property-sandbox-file-types"></a>
+### sandbox_file_types: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) = `PackedStringArray("png", "jpg", "jpeg", "webp", "bmp", "svg", "ttf", "otf", "woff", "woff2", "wav", "ogg", "mp3", "ogv", "css", "html", "htm")`
+
+Accessors: `set_sandbox_file_types(value)`, `get_sandbox_file_types()`
+
+**Experimental:** this property may be changed or removed in future versions.
+
+The file extensions a [`sandbox`](#property-sandbox)ed page may load, in lower case without the dot (a `"*.png"` or `".PNG"` is read as `"png"`). The default is the plain file types: images, fonts, sounds, video, style sheets and documents. Remove an entry to narrow it (without `"css"` a mod cannot bring its own style sheet) or add one to widen it (add `"tga"` and the page can load a Targa image). A file of a listed type is still only read as bytes and decoded, never loaded as a Godot resource, so listing `"tres"` does not make a `.tres` run its script; it only lets the page name it, and nothing can decode it. A `uid://` path is refused whatever the list says. The default is the project setting `html_ui/security/sandbox_file_types`. It has no effect while [`sandbox`](#property-sandbox) is off.
 
 <a id="property-script-handlers-enabled"></a>
 ### script_handlers_enabled: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
@@ -1073,7 +1103,7 @@ The factor a page is scaled by for a paper white and a window reference luminanc
 <a id="method-create-element"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) create_element(tag: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-Creates a detached element; add it with [`HtmlElement.append_child`](HTML-CSS-UI-Class-HtmlElement#method-append-child).
+Creates a detached element with the tag `tag` (for example `"div"`, or a component's hyphenated tag), which has no parent and is not in the page until [`HtmlElement.append_child`](HTML-CSS-UI-Class-HtmlElement#method-append-child) or [`HtmlElement.insert_before`](HTML-CSS-UI-Class-HtmlElement#method-insert-before) puts it there. An empty `tag` prints the error "An element needs a tag name." and returns `null`. A component's template is expanded when the element joins the page, so set its attributes first.
 
 <a id="method-dump-layout"></a>
 ### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) dump_layout()
@@ -1188,7 +1218,7 @@ Every animation that is running or filling in the document, CSS animations and t
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Counters of the data bindings, for tests and profiling: `bindings` (alive now), `evaluations`, `key_evaluations`, `dom_writes` (results that differed from the last one), `rows_created`, `rows_removed`, `rows_moved`, `write_backs` (form values written into the model), `errors` and `flushes`. They only count up.
+Counters of the data bindings, for tests and profiling: `bindings` (alive now), `evaluations`, `key_evaluations`, `dom_writes` (results that differed from the last one), `rows_created`, `rows_removed`, `rows_moved`, `write_backs` (form values written into the model), `errors` and `flushes`. Four count what a change costs: `candidates` (bindings a notification looked at), `dep_tests` (dependencies compared against a changed path), `parses` (expressions parsed: bindings that read the same text share one) and `reconcile_hashes` (list keys hashed while a list was matched with its rows). They only count up.
 
 <a id="method-get-body"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_body()
@@ -1398,7 +1428,7 @@ The stream a sound name or path plays in this view, or `null` when the theme has
 
 What the last update did, for profiling and the editor's HTML UI debugger tab. The timings of [`get_update_timings`](#method-get-update-timings) (microseconds: `sheets`, `style`, `layout`, `display_list`, `paint`) and `total`, and:
 
-`elements` and `boxes` in the DOM and the layout tree; `canvas_items` the view's painter has made and `recorded_items`, `kept_items` of the last paint (what was recorded again, what was kept); `display_ops` in the display list; `restyled_elements` the style engine computed (or shared) in that update; `laid_out`, `full_layout` and `relaid_boxes` (the block, flex and grid boxes laid out again, all of them after a full layout); `painted`; `incremental_layouts` and `full_layouts` since the view was made; `chunks_patched` (elements whose transform alone changed, which the last display list build moved in place instead of recording again), `update_serial` (counts updates, so a graph can tell a new one from none) and `frame_draw_calls` (the whole frame's draw calls, all viewports: the rendering server does not count them per view). The computed styles the view holds, counted: `styled_elements` (elements that have one), `style_unique` (distinct style objects the elements point at), `style_instances` (every `ComputedStyle` held: `style_slots` in the style table, `style_table_copies` the style sharing table keeps and `style_animation_bases` animated elements keep) and `style_bytes` (their size). With [`set_debug_draw`](#method-set-debug-draw) set to [`DEBUG_DRAW_OVERDRAW`](#constant-debug-draw-overdraw) it also has `overdraw_max_layers`, `overdraw_average_layers`, `covered_area` and `overdrawn_area` (px squared, at 4 px cell resolution).
+`elements` and `boxes` in the DOM and the layout tree; `canvas_items` the view's painter has made and `recorded_items`, `kept_items` of the last paint (what was recorded again, what was kept); `display_ops` in the display list; `restyled_elements` the style engine computed (or shared) in that update; `laid_out`, `full_layout` and `relaid_boxes` (the block, flex and grid boxes laid out again, all of them after a full layout); `painted`; `incremental_layouts` and `full_layouts` since the view was made; `restyled_elements_total` (the elements the style engine computed, all updates) and `sheet_rebuilds` (how often the page's style sheets were collected again, each of which restyles every element) since the view was made; `soft_region_layouts` and `soft_region_climbs` since the view was made (edits that a box sized by its content held, laid out alone with its size, baselines and widths unchanged; and ones that came out another size and went on to the box above); `chunks_patched` (elements whose transform alone changed, which the last display list build moved in place instead of recording again), `shift_calls_total` and `shift_boxes_total` (the moves layout made to place boxes, and the boxes they visited, since the view was made), `update_serial` (counts updates, so a graph can tell a new one from none) and `frame_draw_calls` (the whole frame's draw calls, all viewports: the rendering server does not count them per view). The computed styles the view holds, counted: `styled_elements` (elements that have one), `style_unique` (distinct style objects the elements point at), `style_instances` (every `ComputedStyle` held: `style_slots` in the style table, `style_table_copies` the style sharing table keeps and `style_animation_bases` animated elements keep) and `style_bytes` (their size). With [`set_debug_draw`](#method-set-debug-draw) set to [`DEBUG_DRAW_OVERDRAW`](#constant-debug-draw-overdraw) it also has `overdraw_max_layers`, `overdraw_average_layers`, `covered_area` and `overdrawn_area` (px squared, at 4 px cell resolution).
 
 <a id="method-get-update-timings"></a>
 ### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) get_update_timings() const
@@ -1498,6 +1528,11 @@ Tells the data bindings that something in [`model`](#property-model) changed, so
 
 Several calls in one frame cost one pass. Objects that emit `changed` (every [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)) or `property_changed` are watched without any call, and [`bind_poll`](#property-bind-poll) makes the call unnecessary.
 
+<a id="method-notify-list-changed"></a>
+### void notify_list_changed(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Like [`notify_changed`](#method-notify-changed), for a list in [`model`](#property-model) whose entries were added, removed or moved and none of them changed in place. The list is matched with its rows again, and what reads the list as a whole (for example `rows.size()` or `rows[0].name`) is re-evaluated, but the bindings inside the rows are left alone. A list of 2,000 rows with one more row costs about one row, where `notify_changed("rows")` asks every binding in every row, because an entry might have changed in place. If an entry did change, call [`notify_changed`](#method-notify-changed) for it (or for the list) as well.
+
 <a id="method-pick-up"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) pick_up(element: [HtmlElement](HTML-CSS-UI-Class-HtmlElement))
 
@@ -1559,6 +1594,15 @@ Returns an empty string on success. On failure nothing is registered and the res
 **Experimental:** this method may be changed or removed in future versions.
 
 Makes `-godot-text-effect: ``name``(1, 2)` run `effect` on every glyph of the element's text, every frame. The numbers are given to the effect as [`HtmlGlyphFx.args`](HTML-CSS-UI-Class-HtmlGlyphFx#property-args). A null `effect` removes it. Effects are per view.
+
+<a id="method-reload-image"></a>
+### void reload_image(url: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+**Experimental:** this method may be changed or removed in future versions.
+
+Drops the cached picture of `url` (as an `<img src>` or `url()` names it, relative to the page) so that every view that uses it lays it out and paints it again, reading the file afresh. A picture file that changes on disk is picked up by itself, within about a second, when its modified time or its length changes; call this for one rewritten at the same length within the same second, or one that is not a file the engine can look at.
+
+The pictures are cached across pages: one that no view draws any more is dropped once the cached pictures are over the project setting `html_ui/images/cache_megabytes` (64 by default; `0` keeps nothing a view is not drawing), least recently used first. A picture a view draws is never dropped.
 
 <a id="method-request-cancel"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) request_cancel()

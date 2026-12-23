@@ -1,6 +1,6 @@
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-The problems found in an `.html` or `.css` text, underlined and listed.
+The problems found in an `.html` or `.css` text, underlined and listed. Editor only, internal.
 
 ## Description
 

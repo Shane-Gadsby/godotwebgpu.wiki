@@ -1,6 +1,6 @@
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-Go to declaration, find usages, and rename in the code of an `.html` or `.css` text.
+Go to declaration, find usages, and rename in the code of an `.html` or `.css` text. Editor only, internal.
 
 ## Description
 

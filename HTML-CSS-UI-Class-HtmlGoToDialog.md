@@ -1,6 +1,6 @@
 **Inherits:** [ConfirmationDialog](https://docs.godotengine.org/en/stable/classes/class_confirmationdialog.html)
 
-The dialog that searches the symbols or the files of the project's HTML and CSS and goes to the one you choose.
+The dialog that searches the symbols or the files of the project's HTML and CSS and goes to the one you choose. Editor only, internal.
 
 ## Description
 

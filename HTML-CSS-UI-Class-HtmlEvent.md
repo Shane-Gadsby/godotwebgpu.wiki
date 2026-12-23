@@ -8,6 +8,17 @@ Events follow the DOM Standard dispatch: a capture phase from the document down 
 
 Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dragover, dragleave and drop on the elements it passes over (all bubble; see [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)). Gestures: `-godot-long-press`, `-godot-doubletap`, `-godot-swipe`, `-godot-gesturestart`, `-godot-pinch`, `-godot-rotate`, `-godot-gestureend` and `-godot-pan`; they are dispatched at the element under the gesture's start and bubble, and every one but `-godot-gestureend` is cancelable. [`prevent_default`](#method-prevent-default) on `-godot-long-press` stops the context menu and the pick-up of a draggable, on `-godot-gesturestart` stops that gesture's pinch and rotate events, on `-godot-pan` stops the scroll it would make. The thresholds are project settings under `html_ui/gestures/`.
 
+**Coordinates and units.** Every position (for example [`position`](#property-position)) is in the view's own space: pixels from the top-left corner of the [HtmlView](HTML-CSS-UI-Class-HtmlView), with the page's scrolling applied. One unit is one CSS pixel, the same space that [`HtmlElement.get_bounding_rect`](HTML-CSS-UI-Class-HtmlElement#method-get-bounding-rect), [`HtmlView.get_element_at_point`](HTML-CSS-UI-Class-HtmlView#method-get-element-at-point) and `getBoundingClientRect()` use, so a position can be compared with a rectangle directly. It is not the window's or the screen's space. Angles are in radians, speeds in pixels per second, times in seconds. A member that does not apply to the event's type keeps its default (an empty string, `0`, `false` or `null`); reading it is not an error.
+
+```
+func _on_slot_click(event: HtmlEvent) -> void:
+    var slot := event.current_target
+    var inside := event.position - slot.get_bounding_rect().position  # where in the slot
+    print("clicked at ", inside, " with button ", event.button)
+```
+
+An event is only good while it is being dispatched: [`target`](#property-target) and [`current_target`](#property-current-target) are handles that go invalid when their element is removed, and calling [`prevent_default`](#method-prevent-default) or the two `stop_*` methods once dispatch has finished only changes the flags: nothing acts on them any more.
+
 ## Properties
 
 | Type | Name | Default |
@@ -111,21 +122,21 @@ If `true`, <kbd>Alt</kbd> was held when the event happened. Set for keyboard and
 
 Accessors: `get_bubbles()`
 
-If `true`, the event goes on to the parent elements after the target, up to the document. Events made with [`create`](#method-create) bubble only if asked to.
+If `true`, the event goes on to the parent elements after the target, up to the document. Events made with [`create`](#method-create) bubble only if asked to. Of the events the engine fires, `focus`, `blur`, `mouseenter` and `mouseleave` do not bubble, as in the DOM; most others do.
 
 <a id="property-button"></a>
 ### button: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
 Accessors: `get_button()`
 
-0 left, 1 middle, 2 right.
+Which mouse button changed, in the DOM's numbers: 0 left, 1 middle, 2 right, 3 back, 4 forward. These are *not* the bits of [`buttons`](#property-buttons). `0` on moves, wheel turns and events that are not mouse button events, and on a `click` made by the keyboard or a gamepad; `2` on a `contextmenu` from the mouse or the Menu key.
 
 <a id="property-buttons"></a>
 ### buttons: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
 Accessors: `get_buttons()`
 
-Bit mask of held buttons: 1 left, 2 right, 4 middle.
+Bit mask of the mouse buttons held when the event happened: 1 left, 2 right, 4 middle (Godot's `MouseButtonMask` bits, which are the DOM's). `0` when none is held and for events that did not come from a mouse.
 
 <a id="property-cancelable"></a>
 ### cancelable: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
@@ -139,7 +150,7 @@ If `true`, [`prevent_default`](#method-prevent-default) can cancel the default a
 
 Accessors: `get_code()`
 
-The DOM `code` value.
+The DOM `code` value: the physical key, whatever the player's layout (`"KeyA"`, `"Enter"`, `"ArrowLeft"`, `"Space"`). Empty on events that are not key events.
 
 <a id="property-ctrl-key"></a>
 ### ctrl_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
@@ -153,7 +164,7 @@ If `true`, <kbd>Ctrl</kbd> was held when the event happened. Set for keyboard an
 
 Accessors: `get_current_target()`
 
-The element whose listener is running.
+The element whose listener is running now. Use this, not [`target`](#property-target), in a handler on a container. A handle: it is invalid if the element has been removed since, so check [`HtmlElement.is_valid`](HTML-CSS-UI-Class-HtmlElement#method-is-valid) before using one you kept.
 
 <a id="property-data-transfer"></a>
 ### data_transfer: [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)
@@ -162,7 +173,7 @@ Accessors: `get_data_transfer()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-The data of the drag, on every drag and drop event.
+The data of the drag, on every drag and drop event (`dragstart`, `drag`, `dragenter`, `dragover`, `dragleave`, `drop`, `dragend`). `null` on every other event. A target accepts a drop only if [`prevent_default`](#method-prevent-default) is called in `dragover`.
 
 <a id="property-default-prevented"></a>
 ### default_prevented: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
@@ -176,14 +187,14 @@ If `true`, [`prevent_default`](#method-prevent-default) was called on a cancelab
 
 Accessors: `get_delta()`
 
-Wheel scroll in pixels.
+How far something moved, as a [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) in pixels. `wheel`: one notch is 48 pixels (times the event's factor, so a trackpad gives fractions); positive `y` scrolls the page down and positive `x` to the right, as in the DOM, and Shift turns a vertical notch into a horizontal one. `-godot-swipe`: the whole movement of the finger; `-godot-pan`: the movement of this step. `transitionend` and `animationend`: `x` is the elapsed time in *seconds* (`elapsedTime` in the DOM) and [`key`](#property-key) names the property or animation. `Vector2(0, 0)` on every other event.
 
 <a id="property-detail"></a>
 ### detail: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
 Accessors: `get_detail()`
 
-Click count.
+The click count: `1` on a `click` (also one made by the keyboard, a gamepad or [`HtmlElement.click`](HTML-CSS-UI-Class-HtmlElement#method-click)), `2` on the second click of a double click and on `dblclick`. `0` on every other event.
 
 <a id="property-direction"></a>
 ### direction: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -199,14 +210,14 @@ Accessors: `get_direction()`
 
 Accessors: `get_event_phase()`
 
-1 capture, 2 at target, 3 bubble.
+Which step of dispatch the event is in, as a [`Phase`](#enum-phase): [`PHASE_CAPTURING`](#constant-phase-capturing) (1), [`PHASE_AT_TARGET`](#constant-phase-at-target) (2) or [`PHASE_BUBBLING`](#constant-phase-bubbling) (3). [`PHASE_NONE`](#constant-phase-none) (0) before the event is dispatched and after it has finished.
 
 <a id="property-input-event"></a>
 ### input_event: [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html)
 
 Accessors: `get_input_event()`
 
-The Godot input event this came from, or `null`.
+The Godot [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) this came from, or `null` when none did: an event made by script ([`create`](#method-create)), by [`HtmlElement.click`](HTML-CSS-UI-Class-HtmlElement#method-click), by the engine (a transition ending, a popover toggling) or by activating an element with the keyboard. Its own position is in the local space of the view, as the view received it.
 
 <a id="property-input-name"></a>
 ### input_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -227,14 +238,14 @@ Whether this is the first finger down (always `true` for the mouse).
 
 Accessors: `get_key()`
 
-The DOM `key` value.
+The DOM `key` value: what the key means on the player's layout (`"a"`, `"A"` with Shift, `"Enter"`, `"ArrowLeft"`, `" "` for the space bar). For `transitionend` and `animationend` it holds the name of the property (as CSS spells it, such as `"opacity"`) or of the animation that ended. Empty on every other event that is not a key event.
 
 <a id="property-keycode"></a>
 ### keycode: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
 
 Accessors: `get_keycode()`
 
-The Godot `Key`.
+The Godot `Key` the player pressed, on the player's layout. `@GlobalScope.KEY_NONE` (`0`) on events that are not key events. See [`code`](#property-code) for the physical key.
 
 <a id="property-message"></a>
 ### message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -297,14 +308,14 @@ Accessors: `get_pointer_type()`
 
 Accessors: `get_position()`
 
-Mouse position in the view.
+Where a pointer event happened, as a [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) in pixels from the view's top-left corner, with scrolling applied (see the description: the same space as [`HtmlElement.get_bounding_rect`](HTML-CSS-UI-Class-HtmlElement#method-get-bounding-rect)). Set on mouse, pointer, wheel, touch and gesture events (for a gesture, where it began or the centre of the touches), and on `contextmenu`. An element activated by the keyboard or a gamepad (`click`, or `contextmenu` from the Menu key) reports the centre of its border box, or the centre of the view for a `contextmenu` with nothing focused. `Vector2(0, 0)` on events that have no position (keys, focus, `action`, `input`).
 
 <a id="property-pressure"></a>
 ### pressure: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
 
 Accessors: `get_pressure()`
 
-The pen pressure, or 0.5 while a mouse button or finger is down and 0 otherwise.
+The pressure of the pointer, from `0.0` to `1.0`: the pen's own pressure, `0.5` while a mouse button or finger is down, `0.0` otherwise. `0.0` on events that are not pointer events.
 
 <a id="property-progress"></a>
 ### progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
@@ -343,7 +354,7 @@ Accessors: `get_rotation()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-Gestures: the angle in radians the two touches have turned since the gesture began, clockwise on screen.
+Gestures: the angle in radians the two touches have turned since the gesture began, clockwise on screen. `0.0` outside gestures.
 
 <a id="property-rotation-delta"></a>
 ### rotation_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
@@ -352,7 +363,7 @@ Accessors: `get_rotation_delta()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-`-godot-rotate`: the angle of this step alone.
+`-godot-rotate`: the angle of this step alone, in radians, clockwise on screen. `0.0` on every other event.
 
 <a id="property-scale"></a>
 ### scale: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
@@ -361,7 +372,7 @@ Accessors: `get_scale()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-Gestures: the factor of the pinch since the gesture began (1 at the start).
+Gestures: the factor of the pinch since the gesture began (`1.0` at the start, above 1 once the fingers have moved apart). A multiplier, not a distance. `1.0` outside gestures.
 
 <a id="property-scale-delta"></a>
 ### scale_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
@@ -370,7 +381,7 @@ Accessors: `get_scale_delta()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-`-godot-pinch`: the factor of this step alone, so zoom can be multiplied by it.
+`-godot-pinch`: the factor of this step alone, so zoom can be multiplied by it (`zoom *= event.scale_delta`). `1.0` on every other event.
 
 <a id="property-shift-key"></a>
 ### shift_key: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
@@ -418,7 +429,7 @@ For `action` events: how far the input is pressed, 0 to 1.
 
 Accessors: `get_target()`
 
-The element the event was dispatched to.
+The element the event was dispatched to: for a mouse or touch event the deepest element under the pointer, for a key event the focused element (the body when nothing is focused). A handle, invalid if the element has been removed since, so check [`HtmlElement.is_valid`](HTML-CSS-UI-Class-HtmlElement#method-is-valid) before using one you kept.
 
 <a id="property-touch-count"></a>
 ### touch_count: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
@@ -434,7 +445,7 @@ Gestures: how many fingers are down (0 for a trackpad gesture).
 
 Accessors: `get_type()`
 
-The event type, for example `"click"`.
+The event type, for example `"click"`: the DOM's lower-case name, or a game event such as `"action"` or `"-godot-swipe"`.
 
 <a id="property-velocity"></a>
 ### velocity: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) = `Vector2(0, 0)`
@@ -443,7 +454,7 @@ Accessors: `get_velocity()`
 
 **Experimental:** this property may be changed or removed in future versions.
 
-`-godot-swipe`: the speed of the swipe in pixels per second.
+`-godot-swipe`: the speed of the swipe in pixels per second, per axis (`Vector2(0, 0)` on every other event). A swipe is reported only above the speed set by the project setting `html_ui/gestures/swipe_velocity` (250 by default).
 
 <a id="property-view-transition"></a>
 ### view_transition: [HtmlViewTransition](HTML-CSS-UI-Class-HtmlViewTransition)
@@ -457,22 +468,22 @@ For `pageswap` and `pagereveal` events: the view transition the page change runs
 <a id="method-create"></a>
 ### [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent) create(type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), bubbles: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, cancelable: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) static
 
-Creates an event to pass to [`HtmlElement.dispatch_event`](HTML-CSS-UI-Class-HtmlElement#method-dispatch-event).
+Creates an event of the given `type` (any string, such as `"pulse"`) to pass to [`HtmlElement.dispatch_event`](HTML-CSS-UI-Class-HtmlElement#method-dispatch-event). All other members start at their defaults. `bubbles` and `cancelable` are fixed here: an event made with the defaults does not reach the target's ancestors, and [`prevent_default`](#method-prevent-default) on it does nothing.
 
 <a id="method-prevent-default"></a>
 ### void prevent_default()
 
-Cancels the default action (for example a checkbox toggling). Ignored when [`cancelable`](#property-cancelable) is `false`.
+Cancels the default action (for example a checkbox toggling, or a link being followed). Ignored, without an error, when [`cancelable`](#property-cancelable) is `false`. After it, [`default_prevented`](#property-default-prevented) is `true`.
 
 <a id="method-stop-immediate-propagation"></a>
 ### void stop_immediate_propagation()
 
-Stops the event from reaching further elements and from running the remaining listeners of the current one.
+Stops the event from reaching further elements and from running the remaining listeners of the current one. Does not cancel the default action: for that, call [`prevent_default`](#method-prevent-default).
 
 <a id="method-stop-propagation"></a>
 ### void stop_propagation()
 
-Stops the event from reaching further elements.
+Stops the event from reaching further elements; the other listeners of the current element still run. Does not cancel the default action: for that, call [`prevent_default`](#method-prevent-default).
 
 ---
 *Generated from `modules/html_ui/doc_classes/HtmlEvent.xml` by `modules/html_ui/docs/make_wiki_class_ref.py`. Edit the XML, not this page.*

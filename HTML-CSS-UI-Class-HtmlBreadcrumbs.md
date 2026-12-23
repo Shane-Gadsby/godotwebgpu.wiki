@@ -1,6 +1,6 @@
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-Keeps the breadcrumb trail of a code editor and places its [HtmlBreadcrumbBar](HTML-CSS-UI-Class-HtmlBreadcrumbBar).
+Keeps the breadcrumb trail of a code editor and places its [HtmlBreadcrumbBar](HTML-CSS-UI-Class-HtmlBreadcrumbBar). Editor only, internal.
 
 ## Description
 

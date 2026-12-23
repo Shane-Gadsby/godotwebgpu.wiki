@@ -113,7 +113,7 @@ input[type=range] { width: 100%; }
 .message { min-height: 1.2em; margin: 0.75rem 0 0; color: #22c55e; font-size: 0.9rem; }
 ```
 
-The controls take most of the properties a `div` does: `padding`, `border`, `border-radius`, `background` and `color`. States are selectors as before (`input[type=text]:focus`), and `::placeholder` styles the hint text. Not every browser styling hook exists here, see [CSS Support](HTML-CSS-UI-CSS-Support#not-supported-yet).
+The controls take most of the properties a `div` does: `padding`, `border`, `border-radius`, `background` and `color`. States are selectors as before (`input[type=text]:focus`), and `::placeholder` styles the hint text. Not every browser styling hook exists here, see [CSS Support](HTML-CSS-UI-CSS-Support#not-supported).
 
 ## 3. The script
 

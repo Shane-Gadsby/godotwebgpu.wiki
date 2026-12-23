@@ -1,6 +1,6 @@
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The bar under an `.html` or `.css` text that shows where the caret is, as a trail of elements or rules.
+The bar under an `.html` or `.css` text that shows where the caret is, as a trail of elements or rules. Editor only, internal.
 
 ## Description
 

@@ -1,6 +1,6 @@
 **Inherits:** [EditorDock](https://docs.godotengine.org/en/stable/classes/class_editordock.html)
 
-The bottom panel that lists where a name is used in the project's HTML and CSS, grouped by file.
+The bottom panel that lists where a name is used in the project's HTML and CSS, grouped by file. Editor only, internal.
 
 ## Description
 
