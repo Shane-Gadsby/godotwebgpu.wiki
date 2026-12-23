@@ -16,6 +16,8 @@ A screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CS
 
 **Mouse input.** The stack takes no mouse input itself, only its screens do: a full rectangle stack with no screens on it lets every click through to what is under it (a game's own controls, `Node._unhandled_input`), so set nothing on it. Each screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView) and has its own `Control.mouse_filter`. A screen that is leaving (after [`pop`](#method-pop) or [`replace`](#method-replace), until its transition ends) lets the pointer through as well, so the screen below or the game answers at once.
 
+**Freeing screens.** A screen is an ordinary node: `free()` or `queue_free()` on it (for example `stack.get_top().free()`) takes it off the stack, with no [`screen_popped`](#signal-screen-popped) or [`screen_removed`](#signal-screen-removed), and the screen under it becomes the top and the active one again at the next frame. A handler that runs inside the stack (an action, `screen-leave`, `screen-enter`, [`screen_removed`](#signal-screen-removed)) may push, pop, clear or free screens: the stack goes on with the screens that are still there.
+
 ## Properties
 
 | Type | Name | Default |
