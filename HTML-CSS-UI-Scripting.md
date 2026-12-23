@@ -404,6 +404,12 @@ func _on_health_changed(hp: int, max_hp: int) -> void:
 	health_text.text_content = "%d / %d" % [hp, max_hp]
 ```
 
+Data bindings follow the same rule: call `notify_changed()` when the model changes, but not for a value from inside something a
+binding reads. A method used by `bind:if="shown() and n >= 0"` that calls `notify_changed("n")` marks its own binding dirty on every
+evaluation, which is a cycle. An update stops after 64 passes and drops the rest of that update, and the first binding still
+waiting is reported once in the log and the view's console, with the binding, the page file and line, and the element path. A
+method that changes another value once and announces it is not a cycle, and still updates what reads it.
+
 Cache the elements you update often in variables (in `_ready()`) instead of calling `query_selector` each time. A CSS
 `transition` on the `width` makes the bar slide without any tween code.
 

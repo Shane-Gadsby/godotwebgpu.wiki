@@ -72,7 +72,7 @@ That is a typo in a handler name. It is printed the first time the event fires, 
 
 ### The same page in Chrome DevTools
 
-Chrome's DevTools can attach to the page open on the UI screen. Turn on **Editor Settings > Network > Html Ui Devtools > Enable** (off by default), open `chrome://inspect` in Chrome, choose **Configure...**, add `localhost:9333`, and click **inspect** on the page.
+Chrome's DevTools can attach to the page open on the UI screen. Turn on **Editor Settings > Network > Html Ui Devtools > Enable** (off by default; a one-shot command-line run such as `--import` or `--export-release` never opens the listener), open `chrome://inspect` in Chrome, choose **Configure...**, add `localhost:9333`, and click **inspect** on the page.
 
 - **Elements and Styles** read and edit the page; **Computed** reads it. Selection, hover and the pick tool are shared with the UI screen, and every edit goes into your file as one undo step.
 - **Layout** draws grid and flex overlays. **Rendering** tries light or dark, reduced motion and more contrast, and puts your settings back when it closes.

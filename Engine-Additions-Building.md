@@ -37,6 +37,10 @@ The script prints the time each step took when it finishes. It also prints how l
 
 `EDITORS_DIR` and `TPZ_COPY_DIR` set the two folders outside the source tree that `build-linux.sh` also installs the editor and the `.tpz` into; a folder that does not exist is skipped.
 
+### Building without 3D
+
+`disable_3d=yes` (export templates only) builds with the fork's modules. The fork's own 3D nodes are left out of such a build: `WaterSurface3D`, `Swimmer3D`, `Weather3D`, `VehicleSpray3D`, `HtmlView3D` and `HtmlPointer3D` do not exist in it. Their resources (`WeatherPreset`, `SandMaterial3D`) stay.
+
 ### ccache
 
 `build-linux.sh` uses ccache by default. `--no-ccache` disables it through `CCACHE_DISABLE=1` while leaving the compiler path unchanged, so switching it off and on again does not cause a full rebuild. Run `ccache -C` to clear the cache.

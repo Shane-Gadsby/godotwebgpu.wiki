@@ -145,6 +145,22 @@ restyles without a restart. Script changes still need a restart, as for any scen
 - On the web, input method editors (for Chinese, Japanese and Korean text) and the virtual keyboard's exact behaviour in
   text fields have had less testing than the rest.
 
+### Fixed limits
+
+Besides the `max_*` limits of `HtmlView`, a few are built in, so one odd line of CSS cannot crash or freeze the game. A page that
+stays inside them never notices, and where one is passed there is one warning.
+
+- `An+B` numbers in selectors such as `:nth-child()` are clamped to the range of a 32-bit integer.
+- A grid line number or span is clamped to 10000, a track list keeps at most 10000 tracks, and a grid of more than 16 million
+  cells gets no occupancy table (auto-placement then no longer avoids overlaps for items outside it).
+- A table has at most 1000 columns: a cell that starts past the last stacks on it, and a `colspan` stops there.
+- Conditions in `@media`, `@container` and `@supports` nest at most 32 parentheses deep. A deeper one is unknown (never true), or
+  false for `@supports`.
+- Custom properties chain at most 256 `var()` references deep, and a value made by `var()` has at most 65536 tokens. Past either
+  the property is invalid at computed-value time.
+- The `@import` rules of a page load at most 256 style sheets in all.
+- `bind:for` reads at most `max_dom_nodes` items.
+
 ## Pages
 
 | Page | Contents |

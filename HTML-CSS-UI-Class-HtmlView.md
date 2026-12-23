@@ -498,7 +498,7 @@ Accessors: `set_focus_mode(value)`, `get_focus_mode()`
 
 Accessors: `set_focus_on_click(value)`, `get_focus_on_click()`
 
-Whether clicking an element takes Godot focus for the view.
+Whether clicking an element takes Godot focus for the view. A view whose `Control.focus_mode` is `Control.FOCUS_NONE` never takes it: its elements still get the click, quietly, as with any other [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) (a HUD of buttons that must not take the keyboard).
 
 <a id="property-font-load-delay"></a>
 ### font_load_delay: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`

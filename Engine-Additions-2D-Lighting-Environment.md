@@ -12,6 +12,8 @@ Add a `LightingEnvironment2D` to a scene. Every `CanvasItem` in the same viewpor
 
 The ambient term (the `CanvasModulate` colour) is multiplied by a factor that is 1 inside an occluder and, at a distance `d` outside one, `mix(1, pow(smoothstep(0, radius, d), power), intensity)`. A crate on a floor gets a soft contact shadow where no light reaches. It reads the viewport's signed distance field, so it needs `LightOccluder2D` nodes with `sdf_collision` on (the default), and the field is kept rendered while AO is on. Lights are added on top of the darkened ambient term, so a light still lights a surface fully: the AO does not fight the light.
 
+Ambient occlusion applies only to a canvas that holds an enabled `LightOccluder2D` with `sdf_collision` and a polygon of its own. The world's canvas does. A HUD on its own `CanvasLayer`, with no occluders on it, is left alone, so a mana bar is not darkened where a wall of the world lies behind it on the screen. A layer with its own `CanvasModulate` and no occluders gets no occlusion either. If a game keeps the world's occluders on one layer and its sprites on another, it moves the occluders to the sprites' layer. There is no property for this: the rule is the canvas the occluders are on.
+
 Items with the unshaded light mode, and a shader's `LIGHT_ONLY` items, are not darkened. The distance field is stored at `rendering/2d/sdf/scale` of the screen size (the default quarter), so a radius under a couple of its texels is blurred.
 
 ## Volumetric light beams
