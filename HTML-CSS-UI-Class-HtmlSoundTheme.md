@@ -1,11 +1,15 @@
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 The named sounds an [HtmlView](HTML-CSS-UI-Class-HtmlView) plays for hover, press, focus, dialogs, value changes, drags and errors.
 
 ## Description
 
 A style sheet says *when* a sound plays and which one: `button { -godot-sound-hover: tick; -godot-sound-press: click }`. A sound theme says what `tick` and `click` are. Assign one to [`HtmlView.sound_theme`](HTML-CSS-UI-Class-HtmlView#property-sound-theme), or set it for every view with the project setting `html_ui/audio/sound_theme`. A view's theme is asked first; a name it does not have is looked up in the project's. A `url(res://sounds/tick.ogg)` value skips the theme.
+
 The sounds play on the bus named by [`bus`](#property-bus), the view's [`HtmlView.sound_bus`](HTML-CSS-UI-Class-HtmlView#property-sound-bus) or the project setting `html_ui/audio/bus` (`"UI"` by default, `Master` if the project has no such bus), so a settings screen can offer a UI volume slider. They are played with [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), which on a web export uses the Sample driver like any other sound.
+
 The same sound is not started again within [`min_interval`](#property-min-interval), and no more than [`max_polyphony`](#property-max-polyphony) copies of it overlap, so a held D-pad or a pointer swept over a row of buttons does not machine-gun.
 
 ## Properties

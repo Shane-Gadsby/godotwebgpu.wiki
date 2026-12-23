@@ -1,20 +1,24 @@
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 Drives an [HtmlView](HTML-CSS-UI-Class-HtmlView) the way a player does, for a game's own tests.
 
 ## Description
 
 Finds elements by CSS selector, clicks, hovers, types, presses actions, drags, waits, asserts on the page and compares pictures with goldens, so the UI of a game can be tested in continuous integration, from GUT, GdUnit or a plain script.
+
 The tester owns the view's clock. Time moves only when the tester steps it ([`step`](#method-step), [`advance`](#method-advance), [`settle`](#method-settle), [`wait_for`](#method-wait-for) and every input call run frames of [`get_frame_time`](#method-get-frame-time)), so a transition, an animation or a long press takes the same frames on every machine and a wait for three seconds takes none. The caret does not blink. Fonts are the project's: use `@font-face` fonts from `res://` in pages that are compared with goldens, never system fonts.
+
 Calls return `true` or `false` and never stop the test: a failure is added to [`get_failures`](#method-get-failures) with what was looked for and what the page held (an outline of the page when a selector matched nothing), and printed as an error unless [`set_print_failures`](#method-set-print-failures) is off.
 
 ```
 func test_play_button_starts_the_game():
-var ui := HtmlUITester.create($HtmlView)
-assert_true(ui.click("#play"))
-assert_true(ui.wait_for("#hud", 2.0))
-assert_true(ui.assert_text("#score", "0"))
-assert_true(ui.compare_golden("res://tests/golden/hud.png", 0.001))
+    var ui := HtmlUITester.create($HtmlView)
+    assert_true(ui.click("#play"))
+    assert_true(ui.wait_for("#hud", 2.0))
+    assert_true(ui.assert_text("#score", "0"))
+    assert_true(ui.compare_golden("res://tests/golden/hud.png", 0.001))
 ```
 
 Layout, style, DOM, events and input run `--headless`, from [`from_html`](#method-from-html) or a view in a scene. Pictures need a window ([`capture`](#method-capture)); on a build server run the tests under `xvfb-run` with a real or software Vulkan device.

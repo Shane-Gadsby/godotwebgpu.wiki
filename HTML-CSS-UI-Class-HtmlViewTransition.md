@@ -5,6 +5,7 @@ A running view transition of an [HtmlView](HTML-CSS-UI-Class-HtmlView): the page
 ## Description
 
 Returned by [`HtmlView.start_view_transition`](HTML-CSS-UI-Class-HtmlView#method-start-view-transition). A view transition captures the page as it is (the page itself, and each element with a `view-transition-name` on its own), runs the callback that changes the page, captures the new state and animates between the two, by default a cross-fade of 0.25 seconds with the named elements moving and growing from where they were to where they are.
+
 While it runs the view adds a tree of elements to the document, the pseudo-elements, and hides the page behind them. They are styled and animated by the ordinary cascade, so a stylesheet restyles the transition with the selectors CSS defines for it:
 
 ```text
@@ -16,7 +17,9 @@ While it runs the view adds a tree of elements to the document, the pseudo-eleme
 ```
 
 `root` is the page without the named elements; `*` matches every name. Only the root part may come before the pseudo-element (`html::view-transition-old(card)`, `:root::view-transition-old(card)`). For example `::view-transition-group(card) { animation-duration: 600ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }` slows the card's move, and `::view-transition-old(root) { animation: none; }` keeps the old page until the transition ends. The default animations are user agent rules, so any author rule wins over them. A group is animated with `left`, `top`, `width` and `height` (an author keyframes rule may use `transform` and `opacity` too).
+
 The new image is live: it is drawn again whenever the page changes while the transition runs (an animation inside the element, a hover), and the group moves towards where the element is now, not where it was when the transition began. The old and the new image add (`mix-blend-mode: plus-lighter` in the isolated image pair), so a cross-fade of complementary opacities is an exact mix of the two.
+
 Differences from a browser: the animations of the pseudo-elements start with the update, there is no `getAnimations()` to hold them; the images are textures drawn at the view's pixel scale, so a very large element (more than 8192 device pixels) is drawn less sharp.
 
 ## Properties

@@ -1,13 +1,19 @@
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 The data of one drag and drop in an [HtmlView](HTML-CSS-UI-Class-HtmlView), shared by every drag event.
 
 ## Description
 
 A drag starts when the pointer moves with the button down on an element that has `draggable="true"`, when a touch is held on one (a long press), or when a focused one is picked up with the keyboard or a gamepad (see [`HtmlView.pick_up`](HTML-CSS-UI-Class-HtmlView#method-pick-up)). The page sees `dragstart`, `drag` and `dragend` on the dragged element, and `dragenter`, `dragover`, `dragleave` and `drop` on the elements it is carried over, in the order of the HTML Standard's drag and drop processing model. Every one of those events has this object as [`HtmlEvent.data_transfer`](HTML-CSS-UI-Class-HtmlEvent#property-data-transfer).
+
 An element accepts a drop by canceling `dragover` ([`HtmlEvent.prevent_default`](HTML-CSS-UI-Class-HtmlEvent#method-prevent-default)) while the data is over it. The element that canceled gets the CSS pseudo-class `:-godot-drop-target`, the dragged element `:-godot-dragging`.
+
 Unlike a browser's `DataTransfer` this holds any [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), Objects and Resources included, and [`get_data`](#method-get-data) works in every drag event, so a target can look at the item before it decides to accept it. The data stays inside the engine: nothing is serialized.
+
 Godot's own drag and drop takes over where the pointer leaves the view. A normal [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) under the pointer is asked `_can_drop_data` and `_drop_data` with this object as the `data` argument. In the other direction, a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) that drags a value over an [HtmlView](HTML-CSS-UI-Class-HtmlView) gives the page `dragenter`, `dragover` and `drop` with a transfer that holds that value as `"application/x-godot-variant"` (and as `"text/plain"` when it is a [String](https://docs.godotengine.org/en/stable/classes/class_string.html), and one entry per [String](https://docs.godotengine.org/en/stable/classes/class_string.html) key when it is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)).
+
 **Styling the drag image.** The default drag image is a translucent snapshot of the dragged element, drawn under the pointer ([`HtmlView.drag_ghost_opacity`](HTML-CSS-UI-Class-HtmlView#property-drag-ghost-opacity)). It is captured with the pseudo-class `:-godot-drag-image` set on the element (or on the element given to [`set_drag_image`](#method-set-drag-image)), so `.card:-godot-drag-image { transform: rotate(4deg); box-shadow: 0 8px 16px #0008; }` restyles the ghost without touching the original.
 
 ## Properties

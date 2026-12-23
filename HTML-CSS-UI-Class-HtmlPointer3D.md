@@ -5,7 +5,9 @@ A laser pointer for [HtmlView3D](HTML-CSS-UI-Class-HtmlView3D) panels: an XR con
 ## Description
 
 Its `-Z` axis is the ray. Every frame it finds the nearest panel the ray hits and moves that panel's pointer ([`HtmlView3D.pointer_move`](HTML-CSS-UI-Class-HtmlView3D#method-pointer-move)), presses and releases the left button with the controller's trigger, scrolls with its thumbstick, and shows a thin beam and a dot where it lands. Put it under an [XRController3D](https://docs.godotengine.org/en/stable/classes/class_xrcontroller3d.html) and it reads [`button_action`](#property-button-action) and [`scroll_action`](#property-scroll-action) from it; anywhere else, drive it with [`set_pressed`](#method-set-pressed) and [`set_scroll_input`](#method-set-scroll-input) (a hand-tracking pinch, a gamepad-aimed laser, a test). A held button keeps the panel it went down on, so a drag carries on past the edge. Give each pointer its own [`pointer_id`](#property-pointer-id) (the mouse is `0`).
+
 There is no pinch input of its own: aim the node along the hand (the wrist through a knuckle that a pinch does not move works well) and call [`set_pressed`](#method-set-pressed) while the thumb and index tips are close, with some hysteresis between pressing and releasing. Pulling the stick back scrolls down.
+
 The trigger and thumbstick actions and a hand-tracking pinch are tested end to end against Monado's simulated OpenXR devices (an XR action map, [XRController3D](https://docs.godotengine.org/en/stable/classes/class_xrcontroller3d.html) and [XRHandTracker](https://docs.godotengine.org/en/stable/classes/class_xrhandtracker.html) in a running OpenXR session); it has not been tried on a real headset.
 
 ## Properties

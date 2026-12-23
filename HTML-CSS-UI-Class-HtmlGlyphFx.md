@@ -1,5 +1,7 @@
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 One glyph of a text, as an [HtmlTextEffect](HTML-CSS-UI-Class-HtmlTextEffect) sees it.
 
 ## Description

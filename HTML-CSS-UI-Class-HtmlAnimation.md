@@ -5,6 +5,7 @@ One animation of an [HtmlView](HTML-CSS-UI-Class-HtmlView): the Web Animations `
 ## Description
 
 Returned by [`HtmlElement.animate`](HTML-CSS-UI-Class-HtmlElement#method-animate), and by [`HtmlElement.get_animations`](HTML-CSS-UI-Class-HtmlElement#method-get-animations) and [`HtmlView.get_animations`](HTML-CSS-UI-Class-HtmlView#method-get-animations), which also list the CSS animations and CSS transitions that are running (their [`get_kind`](#method-get-kind) is `"css_animation"` or `"css_transition"`). The model, the timing and the interpolation are the ones CSS animations use: one clock (the view's), one cascade, one set of rules for how values blend, and the behavior follows Chrome's.
+
 Times are milliseconds, as in the browsers. A script animation starts on the frame after it is made ([`is_pending`](#method-is-pending) is `true` until then). [`current_time`](#property-current-time) and [`start_time`](#property-start-time) are `null` when they have no value (an idle animation has no current time; a paused one has no start time).
 
 ```
@@ -13,6 +14,7 @@ await anim.finished
 ```
 
 Everything the engine keeps lives in the view, so an animation goes on when the script drops its last reference to this object, and one that has played out with no effect left is freed. An animation that has finished and fills forwards is replaced (its [`get_replace_state`](#method-get-replace-state) becomes `"removed"`) once later animations cover everything it animates, so animating every frame does not pile them up; [`persist`](#method-persist) keeps one.
+
 **Await.** [`finished`](#signal-finished) is emitted when the play state becomes `"finished"`. Await it on an animation that is still running; after the fact there is nothing to wait for (check [`play_state`](#property-play-state)).
 
 ## Properties

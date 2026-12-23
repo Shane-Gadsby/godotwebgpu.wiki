@@ -5,10 +5,15 @@ An [HtmlView](HTML-CSS-UI-Class-HtmlView) page on a surface in the 3D world: a p
 ## Description
 
 Owns a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) with an [HtmlView](HTML-CSS-UI-Class-HtmlView) in it ([`get_view`](#method-get-view)) and a mesh that shows the viewport's texture, and turns a ray into the mouse events the page would get on a 2D screen. Set [`document`](#property-document) (or call [`load_html_string`](#method-load-html-string)), [`size`](#property-size) in meters and [`resolution`](#property-resolution) in pixels, and pick a [`shape`](#property-shape).
+
 **Rendering.** The page is drawn into the viewport only when it changed: the viewport updates once after the page painted (or a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) in one of its slots drew) and never otherwise, so an idle panel costs nothing per frame, and a panel no camera sees is not drawn and its page is paused until it is seen ([`redraw_when_offscreen`](#property-redraw-when-offscreen)). With [`mipmaps`](#property-mipmaps) on (the default, on the Forward+ and Mobile renderers) each redraw is copied into a texture with a mip chain (a [DrawableTexture2D](https://docs.godotengine.org/en/stable/classes/class_drawabletexture2d.html)) once the frame is over, and the surface samples that with anisotropic filtering, so small text stays readable at a slant and from a distance; the copy shows one frame after the viewport drew. The Compatibility renderer and headless runs sample the viewport's own texture, which has no mipmaps.
+
 **Input.** A pointer is a ray in world space with an id: id `0` is the mouse, which is read from the camera ([`camera_path`](#property-camera-path), or the viewport's current [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html); a captured mouse points through the middle of the screen), and anything else (an XR controller, see [HtmlPointer3D](HTML-CSS-UI-Class-HtmlPointer3D), a gaze or a pinch) calls [`pointer_move`](#method-pointer-move), [`pointer_button`](#method-pointer-button) and [`pointer_scroll`](#method-pointer-scroll). The ray is mapped through the surface's UV to a page position and pushed into the viewport as ordinary mouse events, so hover, `:hover`, `:active`, click, double click, drag, wheel scrolling, text selection and focus behave exactly as in 2D. A press while a button is down on the panel keeps it, and the page follows the pointer past the edge (a flat or curved surface only). A panel in front of another on the same ray takes the pointer, and [`occlusion_mask`](#property-occlusion-mask) lets physics bodies in front block it too. Only one pointer drives the page at a time; of several the one that moved last wins, and one holding a button keeps it.
+
 **Gamepad and keyboard.** While the panel has focus ([`grab_focus`](#method-grab-focus), or a press on it with [`focus_on_click`](#property-focus-on-click)) key, joypad and action events go to the page, so the D-pad moves focus between elements, accept presses, and the right stick scrolls, as on a 2D screen. One panel at a time has focus. Events the page does not handle go on to the game.
+
 **HDR.** [`paper_white`](#property-paper-white) sets the nits the page's white is shown at on an HDR display, as [`HtmlView.paper_white`](HTML-CSS-UI-Class-HtmlView#property-paper-white) does for a screen-space view. SDR output is unchanged.
+
 The surface faces `+Z` (the side to look at), is one sided unless [`double_sided`](#property-double-sided), and is lit by nothing but itself unless [`shading`](#property-shading) is [`SHADING_LIT`](#constant-shading-lit).
 
 ## Properties
@@ -92,42 +97,55 @@ A pointer left the page.
 <a id="enum-shape"></a>
 ### enum Shape
 
+<a id="constant-shape-quad"></a>
 - **SHAPE_QUAD** = `0`  
   A flat rectangle.
+<a id="constant-shape-curved"></a>
 - **SHAPE_CURVED** = `1`  
   An arc of a cylinder ([`curve_angle`](#property-curve-angle)).
+<a id="constant-shape-custom"></a>
 - **SHAPE_CUSTOM** = `2`  
   [`custom_mesh`](#property-custom-mesh).
 
 <a id="enum-redrawmode"></a>
 ### enum RedrawMode
 
+<a id="constant-redraw-on-change"></a>
 - **REDRAW_ON_CHANGE** = `0`  
   The viewport draws once after the page changed.
+<a id="constant-redraw-always"></a>
 - **REDRAW_ALWAYS** = `1`  
   The viewport draws every frame, as a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) does by default.
+<a id="constant-redraw-manual"></a>
 - **REDRAW_MANUAL** = `2`  
   The viewport draws only on [`request_redraw`](#method-request-redraw).
 
 <a id="enum-shading"></a>
 ### enum Shading
 
+<a id="constant-shading-emissive"></a>
 - **SHADING_EMISSIVE** = `0`  
   The page is the surface's own light, like a screen.
+<a id="constant-shading-lit"></a>
 - **SHADING_LIT** = `1`  
   The page is the surface's albedo, like a sign, shaded by the scene's lights.
 
 <a id="enum-anisotropy"></a>
 ### enum Anisotropy
 
+<a id="constant-anisotropy-default"></a>
 - **ANISOTROPY_DEFAULT** = `0`  
   The viewport's own level.
+<a id="constant-anisotropy-2x"></a>
 - **ANISOTROPY_2X** = `1`  
   2x.
+<a id="constant-anisotropy-4x"></a>
 - **ANISOTROPY_4X** = `2`  
   4x.
+<a id="constant-anisotropy-8x"></a>
 - **ANISOTROPY_8X** = `3`  
   8x.
+<a id="constant-anisotropy-16x"></a>
 - **ANISOTROPY_16X** = `4`  
   16x.
 
@@ -271,6 +289,8 @@ Physics layers whose bodies in front of the panel block pointers. `0` checks not
 
 Accessors: `set_paper_white(value)`, `get_paper_white()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 The luminance in nits the page's white is shown at on an HDR display, for an emissive surface: the emission is scaled by paper white over the window's reference luminance. `0` uses the project setting `html_ui/hdr/paper_white_nits`, then the reference white. The scene's tonemapper still shapes what reaches the display: the Linear tonemapper keeps it exact. SDR output is unchanged. A lit surface is lit by the scene, not scaled.
 
 <a id="property-redraw-mode"></a>
@@ -341,16 +361,21 @@ Whether the page's transparency shows (blended, premultiplied). Off draws it ove
 <a id="method-get-blit-count"></a>
 ### [int](https://docs.godotengine.org/en/stable/classes/class_int.html) get_blit_count() const
 
+**Experimental:** this method may be changed or removed in future versions.
+
 How many times the mipmapped copy was made.
 
 <a id="method-get-drag-route"></a>
 ### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) get_drag_route(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0) const
 
 The state of an HTML drag that this panel's pointer carries off its surface, or an empty dictionary when there is none. While the ray is off the panel, the drag is handed to whatever it points at: another panel's page (as a drag from outside, so its `dragenter`, `dragover` and `drop` run), or a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) of the viewport the panel is in (`_can_drop_data` and `_drop_data`, found through the ray's position on the screen of the panel's [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html)), and a ghost of the dragged element follows the ray on a quad in the world.
+
 Keys: `active` (`true`), `target_panel` (an [HtmlView3D](HTML-CSS-UI-Class-HtmlView3D) or `null`), `target_control` (a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) that accepts the drag, or `null`), `ghost` (the [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html) carrying the ghost, or `null`), `ghost_quad` (its [MeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_meshinstance3d.html)) and `screen` (the ray's position on the screen).
 
 <a id="method-get-hdr-multiplier"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_hdr_multiplier() const
+
+**Experimental:** this method may be changed or removed in future versions.
 
 The factor [`brightness`](#property-brightness) is multiplied by for HDR output: paper white over the window's reference luminance while the window's HDR output is on, `1.0` otherwise.
 
@@ -371,6 +396,8 @@ Where the pointer is on the page, in page pixels.
 
 <a id="method-get-redraw-count"></a>
 ### [int](https://docs.godotengine.org/en/stable/classes/class_int.html) get_redraw_count() const
+
+**Experimental:** this method may be changed or removed in future versions.
 
 How many times the viewport was asked to draw. For tuning and tests.
 
@@ -456,6 +483,8 @@ Draws the viewport again (soon). The only thing that does in [`REDRAW_MANUAL`](#
 
 <a id="method-set-hdr-test-environment"></a>
 ### void set_hdr_test_environment(active: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html), enabled: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, reference_nits: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0)
+
+**Experimental:** this method may be changed or removed in future versions.
 
 For tests and tools: answers as if the window's HDR output were `enabled` with the given reference luminance. `active` `false` asks the display again.
 

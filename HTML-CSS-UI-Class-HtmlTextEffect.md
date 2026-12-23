@@ -1,5 +1,7 @@
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 A text effect written in a script, for `-godot-text-effect`.
 
 ## Description
@@ -8,18 +10,19 @@ The script hook of `-godot-text-effect`, in the manner of [RichTextEffect](https
 
 ```
 class Shimmer extends HtmlTextEffect:
-func _process_glyph(fx):
-var t = fx.elapsed * fx.args[0] + fx.index * 0.7
-fx.offset = Vector2(0, sin(t) * 2.5)
-fx.color = Color.from_hsv(0.55 + sin(t * 0.5) * 0.1, 0.45, 1.0)
-fx.replace_color = true
-return true
+    func _process_glyph(fx):
+        var t = fx.elapsed * fx.args[0] + fx.index * 0.7
+        fx.offset = Vector2(0, sin(t) * 2.5)
+        fx.color = Color.from_hsv(0.55 + sin(t * 0.5) * 0.1, 0.45, 1.0)
+        fx.replace_color = true
+        return true
 
 view.register_text_effect("shimmer", Shimmer.new())
 # in the style sheet: .title { -godot-text-effect: shimmer(4) }
 ```
 
 Under reduced motion an effect that moves things is not run (see [`motion`](#property-motion)); an effect that only changes color or opacity sets [`motion`](#property-motion) to `false` and is run with [`HtmlGlyphFx.reduced_motion`](HTML-CSS-UI-Class-HtmlGlyphFx#property-reduced-motion) `true`, where it should show its colors at rest.
+
 Effects written as CSS (`wave()`, `transform(...)` with `calc()` and `char-index()`) are cheaper than a script call per glyph per frame; use a script for what CSS cannot say.
 
 ## Properties

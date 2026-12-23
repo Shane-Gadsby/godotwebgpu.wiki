@@ -5,6 +5,7 @@ A DOM event delivered to listeners and `on:` handlers of an [HtmlView](HTML-CSS-
 ## Description
 
 Events follow the DOM Standard dispatch: a capture phase from the document down to the target, the target, then a bubble phase for events that bubble. Event types: click, dblclick, contextmenu, mousedown, mouseup, mousemove, mouseover, mouseout, mouseenter, mouseleave, pointerdown, pointerup, pointermove, wheel, keydown, keyup, focus, blur, focusin, focusout, input, change, submit, scroll, scrollend, scrollsnapchange, scrollsnapchanging, transitionend and animationend. Screens and input add action, actionup, holdstart, holdprogress, holdcomplete, holdcancel, cancel and close (a `<dialog>`), and screen-enter and screen-leave (the document element of a screen in an [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)).
+
 Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dragover, dragleave and drop on the elements it passes over (all bubble; see [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)). Gestures: `-godot-long-press`, `-godot-doubletap`, `-godot-swipe`, `-godot-gesturestart`, `-godot-pinch`, `-godot-rotate`, `-godot-gestureend` and `-godot-pan`; they are dispatched at the element under the gesture's start and bubble, and every one but `-godot-gestureend` is cancelable. [`prevent_default`](#method-prevent-default) on `-godot-long-press` stops the context menu and the pick-up of a draggable, on `-godot-gesturestart` stops that gesture's pinch and rotate events, on `-godot-pan` stops the scroll it would make. The thresholds are project settings under `html_ui/gestures/`.
 
 ## Properties
@@ -74,12 +75,16 @@ Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dr
 <a id="enum-phase"></a>
 ### enum Phase
 
+<a id="constant-phase-none"></a>
 - **PHASE_NONE** = `0`  
   The event is not being dispatched.
+<a id="constant-phase-capturing"></a>
 - **PHASE_CAPTURING** = `1`  
   The event is going down from the document to the target, so listeners added with `capture` set to `true` on the ancestors of the target are called.
+<a id="constant-phase-at-target"></a>
 - **PHASE_AT_TARGET** = `2`  
   The event is at its target, the element it was dispatched on.
+<a id="constant-phase-bubbling"></a>
 - **PHASE_BUBBLING** = `3`  
   The event is going back up from the target to the document, so ordinary listeners of the ancestors are called. Only events with [`bubbles`](#property-bubbles) set to `true` do this.
 
@@ -90,6 +95,8 @@ Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dr
 
 Accessors: `get_action()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 For `action`, `actionup` and `hold*` events: the [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) action. `action` fires when the action is pressed (with [`repeat`](#property-repeat) set for auto-repeat), `actionup` when it is released; both bubble, and `action` is cancelable.
 
 <a id="property-alt-key"></a>
@@ -97,7 +104,7 @@ For `action`, `actionup` and `hold*` events: the [InputMap](https://docs.godoten
 
 Accessors: `get_alt_key()`
 
-If `true`, [kbd]Alt[/kbd] was held when the event happened. Set for keyboard and pointer events.
+If `true`, <kbd>Alt</kbd> was held when the event happened. Set for keyboard and pointer events.
 
 <a id="property-bubbles"></a>
 ### bubbles: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `false`
@@ -139,7 +146,7 @@ The DOM `code` value.
 
 Accessors: `get_ctrl_key()`
 
-If `true`, [kbd]Ctrl[/kbd] was held when the event happened. Set for keyboard and pointer events.
+If `true`, <kbd>Ctrl</kbd> was held when the event happened. Set for keyboard and pointer events.
 
 <a id="property-current-target"></a>
 ### current_target: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
@@ -152,6 +159,8 @@ The element whose listener is running.
 ### data_transfer: [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)
 
 Accessors: `get_data_transfer()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 The data of the drag, on every drag and drop event.
 
@@ -180,6 +189,8 @@ Click count.
 ### direction: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
 
 Accessors: `get_direction()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 `-godot-swipe`: `"left"`, `"right"`, `"up"` or `"down"`, the axis the finger traveled most along. [`delta`](#property-delta) is the whole movement.
 
@@ -223,7 +234,7 @@ The DOM `key` value.
 
 Accessors: `get_keycode()`
 
-The Godot [`Key`](#enum-key).
+The Godot `Key`.
 
 <a id="property-message"></a>
 ### message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -237,7 +248,7 @@ For the `statemachinecustom` (a `FireCustomEvent` action), `statemachineerror` a
 
 Accessors: `get_meta_key()`
 
-If `true`, the meta key ([kbd]Cmd[/kbd] on macOS, the Windows key on Windows) was held when the event happened. Set for keyboard and pointer events.
+If `true`, the meta key (<kbd>Cmd</kbd> on macOS, the Windows key on Windows) was held when the event happened. Set for keyboard and pointer events.
 
 <a id="property-new-state"></a>
 ### new_state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -300,6 +311,8 @@ The pen pressure, or 0.5 while a mouse button or finger is down and 0 otherwise.
 
 Accessors: `get_progress()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 For `holdstart`, `holdprogress`, `holdcomplete` and `holdcancel`: how much of the hold-to-confirm time has passed, 0 to 1.
 
 <a id="property-related-target"></a>
@@ -328,12 +341,16 @@ For `close` events of a `<dialog>`: its return value.
 
 Accessors: `get_rotation()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 Gestures: the angle in radians the two touches have turned since the gesture began, clockwise on screen.
 
 <a id="property-rotation-delta"></a>
 ### rotation_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.0`
 
 Accessors: `get_rotation_delta()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 `-godot-rotate`: the angle of this step alone.
 
@@ -342,12 +359,16 @@ Accessors: `get_rotation_delta()`
 
 Accessors: `get_scale()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 Gestures: the factor of the pinch since the gesture began (1 at the start).
 
 <a id="property-scale-delta"></a>
 ### scale_delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
 
 Accessors: `get_scale_delta()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 `-godot-pinch`: the factor of this step alone, so zoom can be multiplied by it.
 
@@ -356,12 +377,14 @@ Accessors: `get_scale_delta()`
 
 Accessors: `get_shift_key()`
 
-If `true`, [kbd]Shift[/kbd] was held when the event happened. Set for keyboard and pointer events.
+If `true`, <kbd>Shift</kbd> was held when the event happened. Set for keyboard and pointer events.
 
 <a id="property-snap-target-block"></a>
 ### snap_target_block: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
 
 Accessors: `get_snap_target_block()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 `scrollsnapchange` and `scrollsnapchanging`: the element the scroll container is (or would be) snapped to on the block (vertical) axis, or `null`.
 
@@ -369,6 +392,8 @@ Accessors: `get_snap_target_block()`
 ### snap_target_inline: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)
 
 Accessors: `get_snap_target_inline()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 The same on the inline (horizontal) axis.
 
@@ -384,6 +409,8 @@ For `beforetoggle` and `toggle` events of a popover that a button with `popovert
 
 Accessors: `get_strength()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 For `action` events: how far the input is pressed, 0 to 1.
 
 <a id="property-target"></a>
@@ -398,6 +425,8 @@ The element the event was dispatched to.
 
 Accessors: `get_touch_count()`
 
+**Experimental:** this property may be changed or removed in future versions.
+
 Gestures: how many fingers are down (0 for a trackpad gesture).
 
 <a id="property-type"></a>
@@ -411,6 +440,8 @@ The event type, for example `"click"`.
 ### velocity: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) = `Vector2(0, 0)`
 
 Accessors: `get_velocity()`
+
+**Experimental:** this property may be changed or removed in future versions.
 
 `-godot-swipe`: the speed of the swipe in pixels per second.
 

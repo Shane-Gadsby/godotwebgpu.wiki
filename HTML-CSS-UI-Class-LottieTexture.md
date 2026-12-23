@@ -1,5 +1,7 @@
 **Inherits:** [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 A Lottie animation as a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html), for 2D and 3D, with no [HtmlView](HTML-CSS-UI-Class-HtmlView) needed.
 
 ## Description
@@ -14,6 +16,7 @@ $Sprite2D.texture = tex
 ```
 
 The texture keeps one RID however the file, the size or the frame change, so a material that took it keeps working. It follows the main loop's frames while it plays, scaled by `Engine.time_scale`; use [`advance`](#method-advance) to drive it yourself.
+
 It is drawn without expressions and without image files read by path (a dotLottie keeps its images in the zip, which works). It does not know whether anything shows it: a texture nobody sees keeps drawing its frames, so [`pause`](#method-pause) it, or set [`playing`](#property-playing), when it is off screen.
 
 ## Properties
@@ -174,7 +177,7 @@ The size the animation is drawn at, in pixels, which is also the texture's size.
 
 Accessors: `set_local_to_scene(value)`, `is_local_to_scene()`
 
-*No description.*
+Overrides the property of [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) with the same name; only its default differs here.
 
 <a id="property-speed"></a>
 ### speed: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
@@ -294,7 +297,7 @@ Whether this build can play Lottie at all (the `lottie` build option). Without i
 <a id="method-load-from-buffer"></a>
 ### `Error` load_from_buffer(json: [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html))
 
-Loads a Lottie animation from the text of its JSON (a dotLottie zip needs a file: use [`file`](#property-file)). Returns an [`Error`](#enum-error); [`ERR_PARSE_ERROR`](#constant-err-parse-error) when ThorVG cannot read it.
+Loads a Lottie animation from the text of its JSON (a dotLottie zip needs a file: use [`file`](#property-file)). Returns an `Error`; `ERR_PARSE_ERROR` when ThorVG cannot read it.
 
 <a id="method-load-state-machine"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) load_state_machine(id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))

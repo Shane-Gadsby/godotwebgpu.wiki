@@ -4,7 +4,7 @@ Go to declaration, find usages, and rename in the code of an `.html` or `.css` t
 
 ## Description
 
-Resolves the name under the caret or the mouse (a class, ID, custom property, component, and so on) against the project index, and opens its declaration, lists its usages, or starts a rename across the project. It also underlines a name that has somewhere to go when the mouse is over it with [kbd]Ctrl[/kbd] ([kbd]Cmd[/kbd] on macOS) held. It is used internally by the editor.
+Resolves the name under the caret or the mouse (a class, ID, custom property, component, and so on) against the project index, and opens its declaration, lists its usages, or starts a rename across the project. It also underlines a name that has somewhere to go when the mouse is over it with <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS) held. It is used internally by the editor.
 
 ## Methods
 

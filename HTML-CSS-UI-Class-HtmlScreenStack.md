@@ -1,13 +1,20 @@
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 A stack of [HtmlView](HTML-CSS-UI-Class-HtmlView) screens: the top one is active, the ones below are inert and keep their focus.
 
 ## Description
 
 Pushes, pops and replaces screens, each an [HtmlView](HTML-CSS-UI-Class-HtmlView) with its own document, focus and scroll state, the way a game UI's stack of activatable screens works. The top screen takes input; the screens below are made inert (unless pushed with `blocks_input: false`, for overlays such as a HUD) and keep what they had focused, which comes back when the screen above is popped.
+
 A screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CSS-UI-Class-HtmlDocument), the path of a `.html` file or the tag of a registered component. The stack is a node of its own, rather than a role of one [HtmlView](HTML-CSS-UI-Class-HtmlView), so every screen keeps its own DOM, focus and scroll position and its own transition, screens built from documents and components work unchanged, and overlays are plain Godot controls drawn in tree order.
+
 **Transitions.** The document element of every screen carries a class and a `data-state` attribute: `-godot-screen-entering` (`entering`) for the first frames after a push, `-godot-screen-active` (`active`) for the top screen, `-godot-screen-inactive` (`inactive`) for a screen that is covered, and `-godot-screen-leaving` (`leaving`) for one that was popped. CSS transitions on them are the enter and leave animations (for example `html.-godot-screen-entering { opacity: 0 } html { transition: opacity 0.2s }`). A popped screen stays until its transition has finished, or until [`transition_timeout`](#property-transition-timeout); while it does it is inert and takes no mouse input, so a click on the screen below it is not lost. The document element also receives `screen-enter` when the screen becomes the active one (pushed, or revealed again by a pop) and `screen-leave` when it stops being it.
+
 **Input.** Input actions are routed to the top screen first and then down through the active screens, until a handler stops one (see [`HtmlView.route_action`](HTML-CSS-UI-Class-HtmlView#method-route-action)). A key that closes the last screen has its release seen too, so the next press of it is a new press. `ui_cancel` and the Android back button go back: [`back`](#method-back) closes a modal dialog on the top screen first, then gives the screen a cancelable `cancel` event (a screen that handles `cancel` by calling [`HtmlEvent.prevent_default`](HTML-CSS-UI-Class-HtmlEvent#method-prevent-default) stays), and pops it otherwise.
+
+**Mouse input.** The stack takes no mouse input itself, only its screens do: a full rectangle stack with no screens on it lets every click through to what is under it (a game's own controls, `Node._unhandled_input`), so set nothing on it. Each screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView) and has its own `Control.mouse_filter`. A screen that is leaving (after [`pop`](#method-pop) or [`replace`](#method-replace), until its transition ends) lets the pointer through as well, so the screen below or the game answers at once.
 
 ## Properties
 
@@ -61,12 +68,16 @@ Emitted just before a popped screen is freed.
 <a id="enum-state"></a>
 ### enum State
 
+<a id="constant-state-entering"></a>
 - **STATE_ENTERING** = `0`  
   Just pushed: the entering class is on for the first frames.
+<a id="constant-state-active"></a>
 - **STATE_ACTIVE** = `1`  
   The top screen.
+<a id="constant-state-inactive"></a>
 - **STATE_INACTIVE** = `2`  
   Covered by another screen: inert, with its focus remembered.
+<a id="constant-state-leaving"></a>
 - **STATE_LEAVING** = `3`  
   Popped, waiting for its leave transition.
 
@@ -91,7 +102,7 @@ Whether `ui_cancel` and the Android back button call [`back`](#method-back).
 
 Accessors: `set_mouse_filter(value)`, `get_mouse_filter()`
 
-The stack takes no mouse input itself, only its screens do: a full rectangle stack with no screens on it lets every click through to what is under it (a game's own controls, `Node._unhandled_input`). Each screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView) and has its own `Control.mouse_filter`.
+Overrides the property of [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) with the same name; only its default differs here.
 
 <a id="property-stylesheets"></a>
 ### stylesheets: [CssStyleSheet](HTML-CSS-UI-Class-CssStyleSheet)[] = `[]`

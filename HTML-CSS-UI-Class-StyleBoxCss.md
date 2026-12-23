@@ -1,11 +1,15 @@
 **Inherits:** [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)
 
+**Experimental:** this class may be changed or removed in future versions.
+
 The [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) a `Theme.stylesheet` makes for a box that a [StyleBoxFlat](https://docs.godotengine.org/en/stable/classes/class_styleboxflat.html) cannot show.
 
 ## Description
 
 A Theme style sheet makes a [StyleBoxFlat](https://docs.godotengine.org/en/stable/classes/class_styleboxflat.html) for a box with a color, a border, rounded corners and one shadow. When the rule asks for more, it makes a [StyleBoxCss](HTML-CSS-UI-Class-StyleBoxCss): an `inset` `box-shadow`, more than one `box-shadow`, and a `linear-gradient()`, `radial-gradient()` or `url()` background on a box that has a border, rounded corners or a shadow.
+
 It draws, bottom first: the outer shadows (the last one in the rule first), the background color, the background layers, the inner shadows, the border. A shadow's blur is a Gaussian edge with a standard deviation of half the blur radius, as in CSS, approximated by eight rings of vertex colors. An outer shadow is cut out of the border box when the box is not opaque; an inner shadow is clipped to the padding box. It needs no material of its own, so any [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) can draw it.
+
 It is made by the style sheet and is not saved with a theme: the sheet makes it again on load.
 
 ## Methods
