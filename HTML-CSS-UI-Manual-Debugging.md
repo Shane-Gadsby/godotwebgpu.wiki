@@ -94,7 +94,18 @@ The preview does not run your scripts, so a handler can only fail in the running
 
 **See the page inside DevTools.** The screencast button at the top of DevTools shows the page as a live picture, for the UI screen's page and for a running game. Hover, clicks, the wheel and keys in the picture go to the page, and the pick tool works on it. Nothing is captured while the picture is closed. It needs something to show: there is no picture of a hidden view or a minimised window. On the UI screen, the picture includes the editor's own highlight, and a click also selects the element, as it does in the preview.
 
-An exported game cannot be inspected.
+**An exported game on a device** can be inspected too, only when the export asks for it: see [DevTools on a device](#devtools-on-a-device) below.
+
+### DevTools on a device
+
+You tune a screen best on the screen it is for. An exported game on a phone, a handheld or another PC can show its pages in the same DevTools list, with the same editing, and a change to a rule is written into your style sheet by the editor. The game never writes a file, and it listens on nothing: it connects *out* to the editor, so there is no port to open on the device. Turn on **Editor Settings > Network > Html Ui Devtools > Enable** first.
+
+- **A debug export** carries it by default. The export option **Html Ui > Devtools > Enable** is on (the export dialog warns while it is), and the game connects to the editor's remote debugger: `--remote-debug tcp://<editor>:6007`, **Deploy with Remote Debug**, or with a cable `adb reverse tcp:6007 tcp:6007`. Untick it to leave it out.
+- **A release export** has no remote debugger, so it carries DevTools **only when you ask**. On that export preset turn on **Html Ui > Devtools > Enable In Release** and set **Release Editor Address** (`host:port`, by default `127.0.0.1:9334`, which a cable reaches with `adb reverse tcp:9334 tcp:9334`; on a network, your PC's address). Then turn on **Editor Settings > Network > Html Ui Devtools > Device Link Enable**; the editor then listens on **Device Link Bind Address** and **Device Link Port** (`127.0.0.1` and 9334; give it the PC's own address, or `*`, for a device on your network). Until you do both, nothing in a release export or in the editor listens or connects, and a release export made with the option off opens no network connection at all. The release template has to have been built with the scons option `html_ui_release_devtools`, which is on by default.
+
+Each export carries a token that the editor of the project remembers. A game is listed only when it has proved it holds one of your project's tokens, and the editor proves the same to the game, so a wrong token on either side gets nothing and a wrong proof ends the connection. An export takes one DevTools client at a time, and the Layout panel's overlays are not drawn on the device. The connection is not encrypted: use a cable or a network you trust, and **never give players a build that was exported with DevTools on**, because whoever holds it holds the token.
+
+On the web, a release export can reach `ws://127.0.0.1` from any page, but a page loaded over `https` cannot connect to another address: load it over `http`, or use the loopback.
 
 ## 8. Ask the page from a script
 
