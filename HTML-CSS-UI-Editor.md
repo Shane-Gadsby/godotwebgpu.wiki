@@ -82,6 +82,18 @@ row does two things at once:
 An existing handler shows its method name, which you can edit; **Disconnect** removes the attribute and leaves the
 method in the script.
 
+## Preview matrix
+
+The **Matrix** button on the toolbar (Ctrl+Alt+X, Cmd+Option+X on macOS, or **Preview Matrix** in the command palette) shows
+the open page in a grid of live previews. An edit shows in every cell, a click selects the element in all of them, and a
+double-click goes back to the single preview at that cell's size.
+
+**Show a set...** fills the grid with screen sizes (TV safe zone, ultrawide, handheld, notched phone), themes, languages
+(long and right-to-left pseudo-locales, the project's translations), accessibility settings (200% text, high contrast,
+reduced motion), states of the selected element, or input prompts. **Add Cell** adds a size, and a cell's **⋮** menu changes
+that cell alone. Text that does not fit its box is outlined in red and counted. There are at most 12 cells, those out of
+sight are paused, and each project keeps its own matrix. **Design** and **Pick Element** go back to the single preview.
+
 ## Tips
 
 - Keep the preview at **Fit** while designing and switch to 100 percent when you check one-pixel details.
