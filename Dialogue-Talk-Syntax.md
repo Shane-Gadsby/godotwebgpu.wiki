@@ -38,8 +38,7 @@ node keeper  when Quest.met_keeper {
     } else {
         marra: Welcome.  #id:mar-0011
     }
-    // Runs another node, then comes back here.
-    call shared:crew_groan
+    call shared:crew_groan // Runs another node, then comes back here.
 }
 
 // Barks: one line is picked, not played in order.
@@ -56,12 +55,46 @@ A file is a list of these, in any order.
 
 | Construct | Meaning |
 | --- | --- |
-| `// text` | A comment, on a line of its own, kept by the tools. A `//` after something else on the line is part of that line (it is not a comment), so write comments above |
+| `// text` | A comment, on a line of its own or after code on a line (see "Comments after code"), kept by the tools |
 | `//: text` | A note for the translator, attached to the next line or choice |
 | `use cast "path"` | Loads speakers from a `.cast` file |
 | `speaker id "Name" key:value...` | Declares someone who can speak |
 | `node name [when expr] {` | A named block of the conversation |
 | `pool name [rules] {` | A set of bark lines, one of which is picked |
+
+## Comments after code
+
+A comment can follow code on the same line. It is kept by the tools like any other comment, and the graph editor and the writer put it back where it was.
+
+```text
+speaker marra "Marra" portrait:res://art/marra.png // The path holds a // and it is not a comment.
+
+node start  when Quest.open { // A header takes one after its `{`.
+    set Player.coins -= 3 // The oil.
+    do Lighthouse.dim_lamp() // Quoted text is not read: do Game.open("http://x // y")
+    cue camera close_up marra // The shot.
+    call crew // Runs it, then comes back.
+    if Player.coins > 3 { // So does an `if`.
+        marra: Take it.  #id:com-0001 // After a line's ID.
+    } else if Player.coins > 0 { // And an `else if`.
+        marra: Take half.  [once]  #id:com-0002 // After a modifier.
+    }
+    - I will.  [once]  #id:com-0003 { // On a choice with a body.
+        -> END // At a jump.
+    }
+}
+
+node crew {
+    marra: See http://example.com // This stays in the line, it is speech.  #id:com-0004
+    -> END
+}
+```
+
+- **Code** (`use`, `speaker`, `node`, `pool`, `if`, `else if`, `set`, `do`, `cue`, `call` and `->`): a `//` that has white space before it, and is outside double quotes (outside single quotes too in an expression), starts a comment. `res://a.png` and `http://x` have no white space before their `//`, so they stay as they are.
+- **Speech** (a line, or a choice's text): speech can hold a `//` (a web address, a pause mark), so a `//` in it is text. A comment after a line or choice starts at a `//` with white space before it **that follows a modifier (`[once]`), a tag or an ID (`#id:mar-0001`), or the `{` of a choice with a body**. Without one of those, `marra: Hi // note` says `Hi // note`. The writer puts every comment of a line after its ID, so a file that has IDs always has a place for one.
+- **An escape for speech.** If a `//` in speech follows a word that looks like a tag or a modifier (`Look #cool // that`), write `\//`: `marra: Look #cool \// that`. The backslash is dropped when the file is read, and the writer adds it by itself where it is needed. Speech that really holds a backslash and then `//` after white space is written with one more backslash, which the writer does for you.
+- **`}` lines** (`}`, `} else {`) cannot take a comment. The checker says so (`parse.close`). Put it on the line that opens the block, or above.
+- A comment on a line that is not a comment line is the text after the `//`, with no `//` of its own. The scripting API's `get_statement()` returns it under `comment`, and `add_statement()` and `update_statement()` take it. A line or choice with nothing for the comment to follow (no modifier, tag or ID) has it written on a line above instead, because writing it after the text would make it part of the speech.
 
 Two footer lines are kept by the tools: `//@layout name x y` (a node's place in the graph) and `//@next-id N` (the highest line ID given). A writer can leave them alone.
 
