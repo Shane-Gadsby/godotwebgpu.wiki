@@ -74,6 +74,14 @@ In a Control UI every box is a node, and layout is the job of Container nodes th
 | `Tween` of a property | A CSS `transition`, or still a `Tween` ([Animating](HTML-CSS-UI-Manual-Animating-from-GDScript)) |
 | `AnimationPlayer` on a Control | `@keyframes` with `animation`, for properties that CSS can animate |
 
+## Converting a scene
+
+An existing scene of Controls can become a first page. Right-click the `.tscn` in the FileSystem dock and choose **Convert to HTML UI...**, or run `godot --headless --scene-to-html res://menu.tscn res://ui/menu`, or call `HtmlSceneConverter.convert_scene()` from an `EditorScript`. It writes `menu.html`, `menu.css`, `menu.gd` (a script stub with a method for every signal the scene connects) and `menu_theme.css`, with `menu_assets/` beside them.
+
+The page looks like the scene before anyone edits it. Every control is drawn from the theme the engine uses for it (the node's overrides, the themes above it, the project's theme and Godot's default theme), written as a complete rule set so that no browser style shows through. A `StyleBoxFlat` becomes CSS; any other style box is saved as a `.tres` file and drawn with `-godot-stylebox`, so it is the theme's own box. The hover, pressed, disabled and focus looks are pseudo-classes, fonts and icons are copied beside the page, and a look shared by several nodes is one class in `menu_theme.css`: change the class and every node that has it follows. Layout is mapped as in the table above (anchors to `calc()`, boxes to flex, grids to grid), including the minimum sizes the controls report and the split offset of a `SplitContainer`.
+
+What a page cannot copy is listed in the result and in the console: the items of a `Tree` and of a `MenuButton` (a script makes them), a `GraphEdit` (the page has a labelled empty box) and the indeterminate `ProgressBar`. Text can sit a pixel off the scene, because the page and the controls rasterise a glyph on slightly different sub-pixel positions.
+
 ## Signals to handlers
 
 | Godot | HTML UI |
