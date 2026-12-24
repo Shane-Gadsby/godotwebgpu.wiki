@@ -115,7 +115,20 @@ Three levels, from cheapest to most work.
 .dlg[data-mood="afraid"] .dlg-text { color: #ff9a9a; }
 ```
 
-**3. A rule for a part.** Add a sheet after the template's (`box.stylesheets.append(preload("my.css"))`, or a `<link>` in your copy of the page) and write `.dlg-box .dlg-portrait { border-radius: 0; }`.
+**3. A rule for a part.** Add a sheet after the template's, or put a `<link>` in your copy of the page, and write `.dlg-box .dlg-portrait { border-radius: 0; }`. `stylesheets` is an array property and its getter returns a copy, so `box.stylesheets.append(sheet)` changes nothing. Take the array, add to it and assign it back:
+
+```gdscript
+func add_sheet(box, sheet: CssStyleSheet) -> void:
+    var sheets: Array[CssStyleSheet] = box.stylesheets
+    if not sheets.has(sheet):
+        sheets.append(sheet)
+        box.stylesheets = sheets
+
+add_sheet(box, preload("res://ui/my.css"))
+box.kit.style_changed.connect(func(_s): add_sheet(box, preload("res://ui/my.css")))
+```
+
+The template rebuilds `stylesheets` (the kit's sheets and the `dialogue_theme` sheet) when it enters the tree, when `dialogue_theme` is set and when the kit's style changes, and that drops a sheet you added. So add yours after the node is in the tree and after `dialogue_theme` is set, and again from `kit.style_changed` (the template's own handler is connected first, so yours runs after it).
 
 A sheet a page links beats the view's stylesheets, so a `--dlg-*` set on `:root` in such a sheet hides a theme. Themes and variables go in `dialogue_theme` sheets, or in a rule for `.dlg`.
 

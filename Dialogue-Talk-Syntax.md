@@ -138,7 +138,7 @@ node start {
 | `#id:lin-0006` | The line's ID, for translations and voice-over |
 | `#camera:wide`, `#important` | Tags. `#key:value` or a bare `#word`; they reach the game in `line["tags"]` (a bare tag's value is an empty string) |
 
-Modifiers in square brackets and tags can come in any order at the end of the line. A bracketed word that is not a modifier is left in the text, so BBCode works.
+A tag is one word: `#dir:soft and slow` is not a tag, and stays in the line's text together with every tag before it (an `#id` too, so the line has no ID); write `#dir:soft` and put a longer direction in a `//:` note. Modifiers in square brackets and tags can come in any order at the end of the line. A bracketed word that is not a modifier is left in the text, so BBCode works.
 
 The text is shown as HTML for a page (`html`: BBCode as markup), as plain text for a log or a screen reader (`plain`), and as written (`text`, with `{expression}` already replaced). The kit's box turns `[b] [i] [u] [s] [color] [font_size]` and the like into markup, `[pause=500]` into a typewriter pause of that many milliseconds, `[wait]` into a pause until accept, and drops `[speed=..]`.
 

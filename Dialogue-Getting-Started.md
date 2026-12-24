@@ -217,7 +217,7 @@ var loaded: Dictionary = FileAccess.open("user://talk.save", FileAccess.READ).ge
 var err := runner.set_save_state(loaded, preload("res://dialogue/lantern.talk"), {"Quest": quest, "Player": player})
 ```
 
-`set_save_state()` puts the player back at the line or the choices they were at, without counting them twice. A save is only good for the file it was made from: if the file changed so that the saved place is gone, it returns `ERR_INVALID_DATA`, so keep the `.talk` path with the save and fall back to `start()`.
+`set_save_state()` puts the player back at the line or the choices they were at, without counting them twice. A save is only good for the file it was made from: it returns `ERR_INVALID_DATA` (and restores nothing) when the file you pass is not the one the save was made from, and also when the file changed so that the saved place is gone. Keep the `.talk` path with the save, pass `load(path)` with it, and fall back to `start()` on an error.
 
 ## Where next
 
