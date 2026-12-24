@@ -407,7 +407,6 @@ A declaration, rule or selector with one of these is dropped, `get_css_warnings(
 | Missing | Instead |
 | --- | --- |
 | `zoom` | Scale with `transform`. |
-| `all: unset` | Reset properties by name. |
 | `will-change` | Nothing: the engine decides. |
 | `interpolate-size`, `calc-size()` | Give a panel that opens a fixed height to animate to. |
 | `field-sizing: content` | Size the field yourself. |

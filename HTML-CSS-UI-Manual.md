@@ -30,6 +30,7 @@ The older pages, [HTML and CSS UI](HTML-CSS-UI), [Scripting](HTML-CSS-UI-Scripti
 | [Exporting to the web](HTML-CSS-UI-Manual-Exporting-to-the-Web) | Get the page, its stylesheets and its fonts into the export |
 | [Performance tips](HTML-CSS-UI-Manual-Performance-Tips) | Measured costs, and what to do about them |
 | [Migrating from Control-based UI](HTML-CSS-UI-Manual-Migrating-from-Control-UI) | Where each Container, Theme and signal goes |
+| [From Figma to a working screen](HTML-CSS-UI-Manual-From-Figma) | Bringing a designer's screen and design tokens in |
 
 ## Conventions
 

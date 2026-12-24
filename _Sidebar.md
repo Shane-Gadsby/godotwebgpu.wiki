@@ -43,6 +43,7 @@
   - [Exporting to the web](HTML-CSS-UI-Manual-Exporting-to-the-Web)
   - [Performance tips](HTML-CSS-UI-Manual-Performance-Tips)
   - [Migrating from Control UI](HTML-CSS-UI-Manual-Migrating-from-Control-UI)
+  - [From Figma](HTML-CSS-UI-Manual-From-Figma)
 - [Scripting](HTML-CSS-UI-Scripting)
 - [CSS Support](HTML-CSS-UI-CSS-Support)
 - [Editor](HTML-CSS-UI-Editor)
