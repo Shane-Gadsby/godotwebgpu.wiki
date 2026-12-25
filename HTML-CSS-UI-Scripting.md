@@ -388,6 +388,14 @@ items costs what about 15 rows cost.
 On the container element: `scroll_to_index(index, "start" | "center" | "end" | "nearest")`, `get_virtual_range()`
 and `get_virtual_row(index)`.
 
+### A model that announces itself
+
+Extend `HtmlModel` and mark variables `@observable` (or `@observable` before `extends` for all), and assignments
+announce themselves: `gold += 10` updates what reads `gold`, with no `notify_changed()`. An Array or Dictionary changed
+in place is still announced by hand (`notify_changed(&"items")`), and Dictionary rows need
+`notify_changed("items[3].count")`. A derived property or method call on the model is evaluated on every announcement.
+Any object with a `property_changed(name)` signal works too.
+
 ## Timers and the lifetime of a screen
 
 When you leave a screen, its `HtmlView` is freed and every element handle from it becomes invalid. A
