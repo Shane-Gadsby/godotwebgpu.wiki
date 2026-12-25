@@ -60,10 +60,29 @@ not part of your forms.
 
 `mod.add_style_sheets(view)` adds the mod's `sheets` to a view of yours. For a confined mod the view needs
 `sandbox` on.
-A style sheet can restyle, cover or hide anything in its view.
 
 What you pass to a sandboxed mod's component with `bind:attr.` arrives as copies of arrays and dictionaries;
 objects, `Callable`, and `Signal` values arrive as `null`.
+
+On your page a confined mod's component stays inside its own box. Its component element gets
+`contain: layout style paint`, so nothing in it paints or is clicked outside it, `position: fixed` is fixed to the
+component, and `z-index` counts inside it. An inline component is laid out as `inline-block`. The component's style
+sheets apply inside it only, and on the component element they set size, padding, border, background, font, flex, grid,
+and text properties, but nothing that moves it, stacks it, or paints outside it. Position the component from your own
+CSS. Its markup opens no popover over your page.
+
+Your queries (`get_element_by_id()`, `query_selector()`) do not find the
+elements of a confined mod, so a mod cannot take one of your ids. To read one, query from the mod's component element:
+
+```gdscript
+view.get_element_by_id("shop-card").query_selector("#price")
+```
+
+A sandboxed mod's script sets no `id`, `name`, or style on an element you wrote, and does not animate one.
+
+`add_style_sheets()` styles the whole view: a sheet added with it can restyle, cover, or hide anything, so use it only
+where the mod may change how your page looks. Never read a mod's `.css` file and pass it to
+`add_stylesheet_string()`: the view takes that text as your own.
 
 ## What a sandboxed script can do
 
