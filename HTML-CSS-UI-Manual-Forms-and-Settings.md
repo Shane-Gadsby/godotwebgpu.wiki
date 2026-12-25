@@ -249,6 +249,13 @@ or add a setting named `game/difficulty` in the Project Settings dialog. The scr
 
 > **Note:** The form validation attributes (`required`, `pattern`, `minlength`, `min`, `max`, `step`) and the `:valid` and `:invalid` selectors work too, with `check_validity()` and `get_validation_message()` for script. The Apply button above does its own check so that a name of nothing but spaces counts as empty.
 
+## The context menu of a text field
+
+A text field opens its own menu (Cut, Copy, Paste, Undo, Redo, Select All) on a right click, the Menu key or
+Shift+F10, the pad's Y button and a long press. Turn it off for one field with `data-godot-context-menu="off"`, or
+call `prevent_default()` on its `contextmenu` event. Style it with `::-godot-context-menu`, `::-godot-context-item`
+and `::-godot-context-separator`. On the web the browser asks for permission the first time the menu pastes.
+
 ## What you learned
 
 - Fill a form with `value` and `checked`, and read them back as strings and bools.
