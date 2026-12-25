@@ -172,6 +172,9 @@ returns or emits arrives as `null` unless you have granted it to that mod too. A
 of yours arrives as `null`. `revoke("api")` takes the grant back at once, as `unload()` does. A method that uses
 `await` returns `null` to the mod, so report its result with a signal.
 
+Markup your method writes while the mod calls it is trusted as your own, so never put a string from the mod into it:
+use `text_content`, not `inner_html`.
+
 ## What it stops and what it only limits
 
 The sandbox is meant to **stop** a mod script from reaching outside: the engine, your scripts, files, the
