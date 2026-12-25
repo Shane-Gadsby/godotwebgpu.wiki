@@ -292,6 +292,9 @@ scroll-driven animation see [Transitions and animations](#transitions-and-animat
 
 ## Forms
 
+The colour picker's parts include `::-godot-color-alpha` and `::-godot-color-alpha-handle` (with the `alpha`
+attribute). `<input type="file">` takes `file-mode="open|save|folder"` and `webkitdirectory`.
+
 Form controls are drawn by the view and styled by CSS, with the native look as the default and `appearance: none` to take
 it away. They have parts that take style, named as the browsers name them (`::-webkit-slider-thumb`,
 `::-webkit-progress-value`, `::file-selector-button`, `::picker(select)`, ...) or with a `::-godot-*` name from

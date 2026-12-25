@@ -256,6 +256,15 @@ Shift+F10, the pad's Y button and a long press. Turn it off for one field with `
 call `prevent_default()` on its `contextmenu` event. Style it with `::-godot-context-menu`, `::-godot-context-item`
 and `::-godot-context-separator`. On the web the browser asks for permission the first time the menu pastes.
 
+## Colours and files
+
+- `<input type="color" alpha value="#ff000080">` adds an opacity bar (`::-godot-color-alpha` and
+  `::-godot-color-alpha-handle`) and gives `#rrggbbaa`. `colorspace="display-p3"` writes `color(display-p3 r g b)`
+  (with `/ a` under `alpha`); the picker itself is drawn in sRGB. There is no eyedropper.
+- `<input type="file" file-mode="save">` opens a save dialog and `file-mode="folder"` (or `webkitdirectory`) a folder
+  dialog; the field holds the folder's path. A `file_dialog_requested` handler reads the attribute, and on the web only
+  such a handler can answer a save or a folder. A sandboxed page is given only paths inside its `allowed_roots`.
+
 ## What you learned
 
 - Fill a form with `value` and `checked`, and read them back as strings and bools.
