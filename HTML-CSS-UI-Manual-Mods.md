@@ -1,0 +1,94 @@
+# Mods that ship scripts
+
+A mod is a folder, usually under `user://mods`, with a `mod.json` manifest. It can hold pages, style sheets,
+components, and the scripts of both. HtmlMods finds and loads mods, and **you**, not the mod,
+decide what its scripts may do.
+
+```json
+{
+  "id": "dark-shop",
+  "api": 1,
+  "scripts": "sandboxed",
+  "pages": { "shop": { "html": "shop.html", "script": "shop.gd" } },
+  "components": { "card": { "html": "card.html", "script": "card.gd" } }
+}
+```
+
+```gdscript
+HtmlMods.set_source_policy("user://mods/workshop", HtmlMods.SCRIPTS_SANDBOXED)
+HtmlMods.set_source_policy("res://official_mods", HtmlMods.SCRIPTS_FULL)
+var mod := HtmlMods.load_mod("user://mods/workshop/dark-shop")
+mod.load_page($HtmlView, "shop")
+```
+
+## The three policies
+
+| Policy | What the mod's scripts get |
+| --- | --- |
+| `SCRIPTS_NONE` (default) | Nothing. They are not even compiled. |
+| `SCRIPTS_SANDBOXED` | They run in GDScript's safe mode, with limits. |
+| `SCRIPTS_FULL` | Everything your own code can do. Only for mods you wrote or reviewed. |
+
+A mod that asks for `"sandboxed"` is run sandboxed even where your policy is `FULL`. A mod that asks for more
+than the policy gives runs no script.
+
+## What a sandboxed script can do
+
+It is ordinary GDScript (or braced GDScript) that knows nothing of the engine. A component script extends
+`HtmlComponent` (or `RefCounted`), a page script `RefCounted`. It may use the built-in value types, math
+functions, `print`, and the following of the three classes it is handed:
+
+- `HtmlElement`: attributes, classes, text and inner HTML, styles, its own descendants (`query_selector()`,
+  `get_children()`), form values, focus, event listeners, `animate()` and media `play()`/`pause()`.
+- `HtmlEvent`: what the event carries (type, target, key, position and so on) and `stop_propagation()` and
+  `prevent_default()`.
+- `HtmlComponent`: `host`.
+
+There is no `get_parent()`, `closest()` or sibling access, no `get_model()` or `get_component()`, no files,
+resources, nodes, singletons, `load()` or `preload()`, and no method or property that is not listed.
+
+```gdscript
+extends HtmlComponent
+
+var clicks := 0
+
+func _ready(h: HtmlElement):
+    h.add_event_listener("click", _on_click)
+
+func _on_click(event: HtmlEvent):
+    clicks += 1
+    host.query_selector(".count").text_content = str(clicks)
+```
+
+Sandboxed scripts run only in views with sandbox on. The pages of a mod
+always are. A game page that uses a sandboxed mod's component must turn the sandbox on itself, and then the
+component's expressions can reach whatever that view's `sandbox_allowed_calls` allows.
+
+## What it stops and what it only limits
+
+The sandbox is meant to **stop** a mod script from reaching outside: the engine, your scripts, files, the
+network. It is built from allow lists, so what the engine gains later is refused until it is listed.
+
+It only **limits** a mod that tries to hog the game. A mod that passes a limit has its scripts switched off, with one
+error that says why (HtmlMod.is_disabled()); loading it again turns them
+back on.
+
+| Setting (**Html Ui > Mods > Sandbox**) | Limits |
+| --- | --- |
+| `max_script_size_kb` (128) | The size of a script file. |
+| `instruction_budget` (4,000,000) | Instructions in one call into a script. An endless loop ends here. |
+| `frame_budget_msec` (8) | Time in a frame. 30 frames over it within 120 switch the mod off. |
+| `frame_spike_msec` (100) | Time in one frame that switches the mod off at once. |
+| `memory_limit_mb` (64) | What its variables hold, and what one call builds up. |
+| `log_lines_per_second` (50) | Lines printed (also capped at 64 KiB a second). |
+
+One String is at most 4 MiB characters and one array, dictionary or packed array 1 MiB elements. Twenty refused
+operations also switch the mod off.
+
+These limits are not a guarantee. A single engine operation cannot be interrupted, so a mod can still make one
+frame long (comparing or printing a deeply shared structure, for example). The memory figures are estimates of what
+the scripts hold, not what the process uses. Compiling a script is not timed. A script error in a mod is printed
+each time it happens. Run mods you do not trust at all, and want no risk from, with `SCRIPTS_NONE`.
+
+On the web, `SCRIPTS_FULL` is refused unless `html_ui/mods/allow_full_on_web` is on. `SANDBOXED` works
+there as everywhere.

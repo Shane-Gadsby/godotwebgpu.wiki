@@ -22,6 +22,7 @@ The older pages, [HTML and CSS UI](HTML-CSS-UI), [Scripting](HTML-CSS-UI-Scripti
 | [Events and input](HTML-CSS-UI-Manual-Events-and-Input) | `on:` handlers, listeners, event delegation, the keyboard, gamepad focus and touch |
 | [Forms and settings screens](HTML-CSS-UI-Manual-Forms-and-Settings) | Read and write sliders, checkboxes, selects and text fields, and keep them in a `ConfigFile` |
 | [Components](HTML-CSS-UI-Manual-Components) | Your own tags, with attributes, slots, scoped styles and a script |
+| [Mods that ship scripts](HTML-CSS-UI-Manual-Mods) | Mod folders, the script policy, the sandbox and what it does not promise |
 | [Hosting Godot nodes](HTML-CSS-UI-Manual-Hosting-Godot-Nodes) | A 3D preview and a minimap inside the page with `<godot-slot>` |
 | [Changing the page from script](HTML-CSS-UI-Manual-Changing-the-Page-from-Script) | The `HtmlElement` API, and building lists from data |
 | [Localisation](HTML-CSS-UI-Manual-Localisation) | What works today for translated text, languages and right to left scripts |
