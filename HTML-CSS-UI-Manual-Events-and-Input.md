@@ -190,6 +190,10 @@ func _on_level(level: int) -> void:
 	print(level)
 ```
 
+In debug builds a bare method named by `on:` is looked up when the page loads; a missing one is reported with its file
+and line and the nearest name (`Did you mean 'buy_item'?`), as in the editor's problems and `--html-check`.
+
+
 ### `add_event_listener()`
 
 ```gdscript
