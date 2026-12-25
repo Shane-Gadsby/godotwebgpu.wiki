@@ -97,6 +97,13 @@ had its page changed by script, or has children, a script or signal connections 
 `get_pool_refusal()` says why. Pages with form controls, media, `<canvas>`, `<iframe>`, `<godot-slot>`, components,
 `bind:html`, `bind:value` or `bind:checked` are never pooled. `HtmlView.clear_pool()` frees the kept views.
 
+## Style edits and script writes
+
+Editing a `<style>` or a theme variable restyles only what the changed rules match (`sheet_edits` and
+`sheet_edit_marked` in `get_update_stats()`; `sheet_rebuilds` counts the whole jobs). Keep rules that a script changes
+in their own sheet, outside `@media`. A number, length or colour that a script or Tween writes to an inline style is
+patched in place, so animating one from script is cheap.
+
 ## Keeping glyphs between runs
 
 A web page with large text spends part of its first frames making MSDF glyphs. The project setting `html_ui/text/glyph_cache_folder` (empty, so off, by default) keeps them, and the next run puts them back before the first draw, which saved about 60 ms on a page with a large heading and menu. The text looks exactly the same.
