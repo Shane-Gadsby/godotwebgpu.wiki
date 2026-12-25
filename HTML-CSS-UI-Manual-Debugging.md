@@ -159,6 +159,12 @@ Pressing F9 with the Play button focused prints:
 
 > **Tip:** Hide the debug key in a build you ship: wrap the block in `if OS.is_debug_build():`.
 
+## Checking every page from the command line
+
+`godot --headless --path <project> --html-check` checks every `.html` and `.css` of a project: syntax, missing files,
+unknown handlers, components and variables, and each page loaded at each `--size` and `--check-locale`. Name files to
+check only them.
+
 ## A checklist for "it does not look right"
 
 1. Select it in the UI screen. Is the box the size you meant? (Box model.)
