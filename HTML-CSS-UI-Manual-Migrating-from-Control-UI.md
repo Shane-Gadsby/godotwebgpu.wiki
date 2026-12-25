@@ -151,3 +151,9 @@ Keep a `Control` for what HTML is bad at and Godot is good at: a `GraphEdit`, a 
 - [Scripting](HTML-CSS-UI-Scripting), [CSS Support](HTML-CSS-UI-CSS-Support)
 - Class reference: [HtmlView](HTML-CSS-UI-Class-HtmlView), [HtmlElement](HTML-CSS-UI-Class-HtmlElement), [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent)
 - [Manual index](HTML-CSS-UI-Manual)
+
+## Tabs, splitters, menus and trees
+
+`TabContainer` and `TabBar` become `role="tablist"`/`tab`/`tabpanel`, `SplitContainer` a focusable `role="separator"`,
+`MenuBar` and `PopupMenu` `role="menubar"` and `role="menu"` popovers, and `Tree` the UI kit's `<ui-tree>`. See
+[Tabs, split panes, menus and trees](HTML-CSS-UI-Manual-Widgets).

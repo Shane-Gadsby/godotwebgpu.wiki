@@ -36,6 +36,7 @@
   - [Events and input](HTML-CSS-UI-Manual-Events-and-Input)
   - [Forms and settings](HTML-CSS-UI-Manual-Forms-and-Settings)
   - [Components](HTML-CSS-UI-Manual-Components)
+  - [Tabs, split panes, menus and trees](HTML-CSS-UI-Manual-Widgets)
   - [Mods](HTML-CSS-UI-Manual-Mods)
   - [Hosting Godot nodes](HTML-CSS-UI-Manual-Hosting-Godot-Nodes)
   - [Changing the page from script](HTML-CSS-UI-Manual-Changing-the-Page-from-Script)
