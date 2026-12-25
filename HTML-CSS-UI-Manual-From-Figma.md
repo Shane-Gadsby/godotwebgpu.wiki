@@ -15,7 +15,7 @@ A dark mode goes under `[data-theme="dark"]` (offered when the mode is named dar
 
 ## The layout
 
-- **Download fonts and images.** Nothing is fetched from the web, so a Google Fonts link or a plugin's CDN image draws nothing. `get_css_warnings()` reports a web style sheet.
+- **Download fonts and images.** Nothing is fetched from the web, so a Google Fonts link or a plugin's CDN image draws nothing. `get_css_warnings()` and the editor report every such address (`http:`, `https:` or `//`, in a `<link>`, `@import`, `url()`, `<img>`, `<source>`, `<video>`, `<audio>` or `<input type="image">`) as `remote-file`, with its line. `data:` URIs work.
 - **Tailwind output** needs building: run the Tailwind CLI and link the CSS.
 - **Absolute positioning** means the frame had no auto layout. Turn it on in Figma so the screen resizes with the window.
 - **Make clickable things `button`s**, so keyboard and gamepad focus work.
