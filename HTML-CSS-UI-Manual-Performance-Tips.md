@@ -158,7 +158,7 @@ Each distinct family, weight and size is shaped and cached once. More weights me
 
 Give your pages the same `@font-face` rules, in the same order. A new view whose page repeats the last one's rules keeps every font the other views already resolved, so a themed popup can be made as often as you like. A page with different rules clears the shared font caches, and every view resolves its fonts again.
 
-Link the same style sheet files from every view of a game. Views that link the same sheet files, with no `<style>` element, no generated sheet and no `@media`, `@layer`, `@scope` or `@container` rule in them, read one rule index, so making another view of the page (a ghost, a popup, a row of cards) styles it without registering the rules again. A new view is also styled once before its first frame, not twice. A sheet with `@media` rules gives each view its own index, as before.
+Use the same style sheets in every view of a game: the same linked files, `<style>` text, or `add_stylesheet_string()` text. Views with the same sheets, with no `@media`, `@layer`, `@scope`, `@container`, or `@counter-style` rule in them, parse them once and read one rule index, so making another view of the page (a ghost, a popup, a row of cards) styles it without registering the rules again. With `<style>` or string text, the views must also use the same page path. Editing one view's `<style>` gives that view its own copy. A new view is also styled once before its first frame, not twice. A sheet with `@media` rules gives each view its own index, as before.
 
 ### 9. Hide a closed panel instead of rebuilding it
 
