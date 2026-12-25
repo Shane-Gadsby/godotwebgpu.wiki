@@ -55,6 +55,12 @@ On a machine with more than one GPU the page asks for the high-performance one b
 - If the WebGPU device is lost, the page reloads once into the WebGL 2 build, and unsaved game state is lost. Return `false` from `onWebGPUDeviceLost(reason, message)` to stop that. The default HTML shell passes its own handler to `startGame()`, so change it there.
 - When WebGL 2 is drawn on the CPU, the `web_software_gl` feature tag is set and the page prints a console line, so feature overrides can lower settings.
 
+## Compatibility (WebGL 2) frames
+
+- A frame in which nothing changed is not drawn (`rendering/gl_compatibility/skip_unchanged_frames`, on by default on the web). Turn it off if the picture changes without the `RenderingServer` being told, for example when JavaScript draws into the canvas.
+- Without thread support the canvas is not kept between frames, so `canvas.toDataURL()` or `drawImage()` from page JavaScript outside the engine's frame may read it blank.
+- Shadow settings the project has not changed are lighter on the web: 2048 pixel atlases and the Hard filter. Add a `.web` override to keep the desktop values.
+
 ## Reading pixels back from the GPU
 
 On the web, the browser cannot make the CPU wait for the GPU. So `Texture2D.get_image()` on a texture the GPU draws (a `ViewportTexture` from `Viewport.get_texture()`, a `Texture2DRD`, a `DrawableTexture2D`, an `ImageTexture` in an exported project) returns `null` the first time, and later returns a copy that is a frame or more old. Natively it returns the pixels at once, so a project tested on the desktop can break on the web without an error. This is how the web behaves and is kept as it is; `RenderingServer.texture_2d_get()` does the same.
