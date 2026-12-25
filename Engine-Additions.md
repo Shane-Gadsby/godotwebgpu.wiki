@@ -56,6 +56,8 @@ The engine's class is still reachable by name. A class with static methods (`Flo
 - [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution): holds a frame rate by lowering and raising the 3D render scale, measured by GPU time (native and WebGPU) or frame time, and leaves it alone when the CPU is the limit.
 - [Camera White Balance](Engine-Additions-White-Balance): a colour temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 
+- **Compatibility glow follows its settings:** levels, strength, blend mode, mix and glow map have an effect, with a smaller blur filter than the other renderers. The threshold and Screen blend work on the sRGB-encoded scene, and bicubic upscaling is ignored.
+- **Compatibility shadowed lamps:** an object receives the shadows of at most 4 omni and spot lamps, the nearest ones (`rendering/limits/opengl/max_shadowed_lights_per_object`); the others light it unshadowed. Past **Max Renderable Lights**, the lamps nearest the camera are used.
 - **Settings the Compatibility renderer ignores:** it warns once when a project uses one (FSR sharpness, texture mipmap bias, a per-viewport anisotropy level, debanding, variable rate shading and others). `RenderingServer.is_dof_blur_supported()` and `RenderingServer.is_ssr_supported()` say whether to offer depth of field or screen-space reflections in a settings menu: both are `false` under Compatibility, and screen-space reflections under Mobile too.
 
 ## Importers

@@ -60,6 +60,20 @@ On a machine with more than one GPU the page asks for the high-performance one b
 - A frame in which nothing changed is not drawn (`rendering/gl_compatibility/skip_unchanged_frames`, on by default on the web). Turn it off if the picture changes without the `RenderingServer` being told, for example when JavaScript draws into the canvas.
 - Without thread support the canvas is not kept between frames, so `canvas.toDataURL()` or `drawImage()` from page JavaScript outside the engine's frame may read it blank.
 - Shadow settings the project has not changed are lighter on the web: 2048 pixel atlases and the Hard filter. Add a `.web` override to keep the desktop values.
+- On high pixel ratio and large screens the canvas is drawn smaller and stretched (`html/canvas_max_pixel_ratio` and `html/canvas_max_pixels`, see [Web Export Options](Engine-Additions-Web-Export-Options)).
+- `get_image()` returns the pixels but stops the main thread until the GPU has caught up; `get_image_async()` and `get_image_awaitable()` do not wait, and answer a frame or two later.
+
+## A lost WebGL context
+
+A browser can take the WebGL 2 context away from a running game (a GPU reset, or a phone reclaiming the GPU from a background tab). Upstream shows an alert and the canvas stays black. This fork stops drawing, keeps the game running, and reloads the page once when the context comes back.
+
+- A cancelable `godot-webgl-context-lost` event fires on `window`, so save there: unsaved progress is lost in the reload. `preventDefault()` keeps the page (the picture does not come back). In a thread-enabled export that is too late from GDScript, because the callback is deferred off the main thread.
+- `onWebGLContextLost(willReload)` in the Engine config lets a custom shell show its own message; return `false` to keep the page.
+- A second loss within a minute does not reload by itself; the default shell offers a **Reload** button.
+
+## Files of a fallback export
+
+A **WebGPU with WebGL 2 fallback** export has each build's JavaScript in its own file: `<name>.js` is the page's `Engine` class, and `<name>.webgpu.js` and `<name>.webgl.js` are the two builds. Upload all three; a custom shell still includes only `<name>.js`. A start on WebGL 2 downloads about half the script it used to.
 
 ## Reading pixels back from the GPU
 
