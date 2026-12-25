@@ -41,6 +41,8 @@ A mod that does not get `SCRIPTS_FULL` is confined, whether it ships scripts or 
   reported, and `for`, `popovertarget`, and submit buttons act only on the component's own elements. So it cannot read
   or call your model. Its own pages, loaded with `load_page()`, work as usual.
 - Pass it what it should show in a `<slot>` or in attributes. What you write in a slot is still your markup.
+- A sandboxed page, a mod's own included, cannot call a method whose name starts with `_`, so name the handlers in
+  component templates `on_buy`, not `_on_buy`. Earlier builds of this fork allowed it.
 - A sandboxed script shows values with `text_content` and listens with `add_event_listener()`. It may not set `on:`,
   `bind:`, `for`, `form`, `popovertarget`, or `href` on your elements.
 
@@ -82,7 +84,14 @@ view.get_element_by_id("shop-card").query_selector("#price")
 A sandboxed mod's script sets no `id`, `name`, `class`, or style on an element you wrote, and does not animate
 one.
 
-`add_style_sheets()` styles the whole view: a sheet added with it can restyle, cover, or hide anything, so use it only
+For a mod without `SCRIPTS_FULL`, the sheets that `add_style_sheets()` adds style only what the mod wrote inside its
+own components, as its component sheets do: not your elements, and not the picker of a `<select>` the mod wrote. Their
+`@keyframes` and `@font-face` rules lose to yours of the same name, they register no `@property`, and their `@layer`
+names are their own. Nothing is confined while the view shows the mod's own page. Earlier builds of this fork let
+these sheets style the whole view: if a mod themed your elements this way, link that sheet from your page yourself, if
+you trust it.
+
+The sheets of a `SCRIPTS_FULL` mod style the whole view and can restyle, cover, or hide anything, so add them only
 where the mod may change how your page looks. Never read a mod's `.css` file and pass it to
 `add_stylesheet_string()`: the view takes that text as your own.
 

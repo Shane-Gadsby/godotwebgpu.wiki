@@ -93,6 +93,8 @@ The script can extend `RefCounted` or `HtmlComponent`. `HtmlComponent` adds `hos
 | `_removed()` | When the element is removed or the page replaced |
 | any `_on_something(event)` | When the template has `on:click="_on_something"` |
 
+> **Note:** A sandboxed view (see [Mods that ship scripts](HTML-CSS-UI-Manual-Mods)) refuses a method whose name starts with `_`. Name a handler `on_something` there.
+
 > **Note:** Only `set_attribute()` and `remove_attribute()` report changes to `_attribute_changed`. Changing `class` through `add_class()` does not.
 
 ## 3. Use it
