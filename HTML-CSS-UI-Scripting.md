@@ -357,6 +357,37 @@ entries of a list only came, went or moved, call `notify_list_changed("items")`,
 every binding of every row. The table of attributes, the costs and the traps are in the
 Agent Guide (`modules/html_ui/docs/HTML-UI-Agent-Guide.md` in the repository).
 
+### Long lists
+
+`bind:virtual="48px"` beside `bind:for` builds only the rows in view and a few around them, so a list of 100,000
+items costs what about 15 rows cost.
+
+```html
+<div class="list">
+    <template bind:for="item in items" bind:key="item.id" bind:virtual="48px">
+        <div class="row">{{ item.name }}</div>
+    </template>
+</div>
+```
+
+```css
+.list { height: 480px; overflow: auto; }
+.row { height: 48px; }
+```
+
+- The template's parent is the scroll container (a height and `overflow: auto`): one virtual list to a container,
+  block or column flexbox layout only.
+- Every row is exactly the given height, a fixed number of pixels. `bind:overscan` sets the rows built beyond each
+  edge (4).
+- Rows are reused as they scroll: keep state in the model, and set `transition: none` on rows that change colour
+  with the item.
+- `:nth-child()` and `:first-child` count only built rows (stripe with `bind:class.odd="index % 2 == 1"`); find in
+  page and `query_selector_all()` see only built rows. A screen reader gets the real position and count.
+- The focused row's focus goes if it scrolls out of the window.
+
+On the container element: `scroll_to_index(index, "start" | "center" | "end" | "nearest")`, `get_virtual_range()`
+and `get_virtual_row(index)`.
+
 ## Timers and the lifetime of a screen
 
 When you leave a screen, its `HtmlView` is freed and every element handle from it becomes invalid. A
