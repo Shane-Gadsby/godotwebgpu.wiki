@@ -69,6 +69,12 @@ Found by comparing web and native WebRTC peers running the same scenes. Web and 
 | Bursts of packets (web) | A burst larger than the receive buffer lost packets; the buffer now grows. |
 | Unset channel options (web) | `get_max_packet_life_time()` and `get_max_retransmits()` returned 0 instead of -1 for an option the channel never set, `get_id()` returned 0 instead of 65535 before the channel opened, and `is_negotiated()` could be wrong. |
 
+## Compatibility renderer
+
+| Area | Fix |
+|---|---|
+| Texture filter in canvas shaders | A shader that reads the node's own texture through a second uniform with another filter drew `TEXTURE` with that filter from the second batch of one texture on. `TEXTURE` now keeps the node's filter in every batch. |
+
 ## See also
 
 - [Web Platform Behaviour](Engine-Additions-Web-Platform)
