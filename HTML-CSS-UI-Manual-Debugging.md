@@ -134,7 +134,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		print("<%s id=%s class=%s>" % [element.get_tag_name(), element.get_id(), element.get_attribute("class")])
 		print("  box: ", element.get_bounding_rect())
 		print("  display: ", element.get_computed_style("display"), ", color: ", element.get_computed_style("color"))
-		for d in get_matched_declarations(element):
+		for d in element.get_matched_declarations():
 			if d.kind != "ua" and not d.overridden:
 				print("  %s { %s: %s }  (%s)" % [d.selector, d.property, d.value, d.kind])
 ```
@@ -153,8 +153,8 @@ Pressing F9 with the Play button focused prints:
 
 - `get_bounding_rect()` is the border box in the view's space. Call `update_now()` first if you have only just changed the page.
 - `get_computed_style(property)` is what the cascade resolved to.
-- `HtmlView.get_matched_declarations(element)` lists, for one element, every declaration that matches it, as dictionaries with `kind` (`"style"`, `"link"`, `"ua"`), `selector`, `property`, `value`, `important` and `overridden`. It is what the Styles panel is made from.
-- `HtmlView.dump_layout()` is a dictionary of every box in the page (position, size, tag, path and text fragments). It is what the module's own tests compare with Chrome.
+- `HtmlElement.get_matched_declarations()` lists, for one element, every declaration that matches it, as dictionaries with `kind` (`"style"`, `"link"`, `"ua"`), `selector`, `property`, `value`, `important` and `overridden`. It is what the Styles panel is made from.
+- `HtmlView._dump_layout()` is a dictionary of every box in the page (position, size, tag, path and text fragments). It is what the module's own tests compare with Chrome.
 - `get_focused_element()` says where the focus is, which answers "why did Enter do that".
 
 > **Tip:** Hide the debug key in a build you ship: wrap the block in `if OS.is_debug_build():`.
@@ -176,5 +176,5 @@ Pressing F9 with the Play button focused prints:
 ## See also
 
 - [Editor](HTML-CSS-UI-Editor), the whole UI screen
-- Class reference: [HtmlView.get_matched_declarations()](HTML-CSS-UI-Class-HtmlView#method-get-matched-declarations), [HtmlView.dump_layout()](HTML-CSS-UI-Class-HtmlView#method-dump-layout), [HtmlElement.get_bounding_rect()](HTML-CSS-UI-Class-HtmlElement#method-get-bounding-rect)
+- Class reference: [HtmlElement.get_matched_declarations()](HTML-CSS-UI-Class-HtmlElement#method-get-matched-declarations), [HtmlView._dump_layout()](HTML-CSS-UI-Class-HtmlView#method-dump-layout), [HtmlElement.get_bounding_rect()](HTML-CSS-UI-Class-HtmlElement#method-get-bounding-rect)
 - [Manual index](HTML-CSS-UI-Manual)

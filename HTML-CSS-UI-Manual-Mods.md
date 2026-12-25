@@ -15,8 +15,8 @@ decide what its scripts may do.
 ```
 
 ```gdscript
-HtmlMods.set_source_policy("user://mods/workshop", HtmlMods.SCRIPTS_SANDBOXED)
-HtmlMods.set_source_policy("res://official_mods", HtmlMods.SCRIPTS_FULL)
+HtmlMods.set_source_script_policy("user://mods/workshop", HtmlMods.SCRIPTS_SANDBOXED)
+HtmlMods.set_source_script_policy("res://official_mods", HtmlMods.SCRIPTS_FULL)
 var mod := HtmlMods.load_mod("user://mods/workshop/dark-shop")
 mod.load_page($HtmlView, "shop")
 ```

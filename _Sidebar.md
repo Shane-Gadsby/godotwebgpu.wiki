@@ -28,6 +28,7 @@
 - [Internals](Dialogue-Internals)
 
 **[HTML and CSS UI](HTML-CSS-UI)**
+- [Deprecation policy](HTML-CSS-UI-Deprecation-Policy)
 - [Manual](HTML-CSS-UI-Manual)
   - [Your first HTML UI](HTML-CSS-UI-Manual-First-UI)
   - [Layout recipes](HTML-CSS-UI-Manual-Layout-Recipes)
