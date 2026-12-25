@@ -76,14 +76,17 @@ back on.
 | Setting (**Html Ui > Mods > Sandbox**) | Limits |
 | --- | --- |
 | `max_script_size_kb` (128) | The size of a script file. |
-| `instruction_budget` (4,000,000) | Instructions in one call into a script. An endless loop ends here. |
+| `instruction_budget` (4,000,000) | Loop turns and function calls in one call into a script. An endless loop ends here. |
 | `frame_budget_msec` (8) | Time in a frame. 30 frames over it within 120 switch the mod off. |
 | `frame_spike_msec` (100) | Time in one frame that switches the mod off at once. |
 | `memory_limit_mb` (64) | What its variables hold, and what one call builds up. |
 | `log_lines_per_second` (50) | Lines printed (also capped at 64 KiB a second). |
 
-One String is at most 4 MiB characters and one array, dictionary or packed array 1 MiB elements. Twenty refused
-operations also switch the mod off.
+A call that would make a String over 4 Mi characters or a container over 1 Mi elements (`repeat`, `lpad`,
+`format`, `resize`, `range`, `+`, and the like), or decompress more than 16 MiB, ends the function. Twenty
+refused operations also switch the mod off. Each mod is timed on its own, also when another mod's call reaches it. A
+sandboxed function ends at its first error in every build, release exports included, and `/ 0` on integers is an
+error.
 
 These limits are not a guarantee. A single engine operation cannot be interrupted, so a mod can still make one
 frame long (comparing or printing a deeply shared structure, for example). The memory figures are estimates of what
