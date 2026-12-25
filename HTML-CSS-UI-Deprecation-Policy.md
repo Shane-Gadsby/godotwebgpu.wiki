@@ -77,3 +77,4 @@ The old `SOUNDS_*` constants and the camel case timing keys work without a warni
 | The editor's own classes (`HtmlCodeEditor`, `HtmlBreadcrumbs` and the like) were exposed to scripts | They are internal now |
 | A sandboxed page could call a `_` method of its view, component or model | It is refused: rename the handler (`_on_buy` to `on_buy`) |
 | A confined mod's `add_style_sheets()` sheets styled the whole view | They style only what the mod wrote inside its own components |
+| `html_ui_release_devtools` was on by default | It is off: build the release template with `html_ui_release_devtools=yes` for DevTools on a release export |

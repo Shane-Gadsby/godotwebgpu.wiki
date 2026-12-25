@@ -122,6 +122,10 @@ A web page with large text spends part of its first frames making MSDF glyphs. T
 - A `user://` folder helps returning visitors. It is the browser's IndexedDB on the web.
 - A `res://` folder helps a first visit too. Fill it by running from the editor on the same engine build as the export template, and add `*.msdfcache` to the export preset's filters for non-resource files.
 
+## Source positions
+
+Every view remembers where each element, text node and attribute came from in the page's source, for DevTools and for the line numbers in binding warnings. A game that never opens those tools can turn off the `html_ui/debug/keep_source_spans` project setting (on by default). This saves about 44 bytes per element: a view of 401 elements went from 1,527,269 to 1,509,637 bytes (1.2%, measured in an editor build on x86-64). The page behaves the same, but warnings then give no line number and DevTools cannot show source positions or edit the page's HTML file. The editor's own previews always keep them.
+
 ## Layout accuracy
 
 A faster layout would be worth little if it were wrong, so the other number to know is the parity one. Every box of 288
