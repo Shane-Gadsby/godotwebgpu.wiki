@@ -303,6 +303,14 @@ A new player starts with nothing focused (the first push focuses one, or call `s
 - Not per player: an open `<select>` list or context menu, the virtual cursor, stick scrolling, drag and drop, text
   input. A modal dialog takes every player's focus. A second keyboard cannot be a player.
 
+### Directions and shortcuts
+
+- `nav-up`, `nav-down`, `nav-left`, `nav-right` (`auto` or `#id`) name where a direction goes from an element:
+  `#play { nav-down: #quit }`. A missing, hidden, disabled or inert target is ignored.
+- `accesskey="k"` acts on Alt+K (Ctrl+Alt+K on macOS). `data-shortcut="action"` clicks the element when that InputMap
+  action is pressed, while the view has focus or is the top screen (like `BaseButton.shortcut`). A focused text field
+  keeps the keys it types with.
+
 ## Touch
 
 On a touch screen:
