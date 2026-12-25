@@ -136,6 +136,8 @@ Cost, GPU milliseconds a frame (five cascades, Medium unless said). GTX 1080, 12
 
 The engine's own passes in Chrome on WebGPU (RTX 4080 SUPER, 1280 by 720, job 56): quarter 0.10 ms, half 0.22 ms, half High 0.42 ms, full 0.69 ms.
 
+Bouncing lights and occluders cost nothing until used (GTX 1080, Forward+, GI Half): 40 occluders add 5.6% GPU and 18.9% CPU (0.107 to 0.127 ms), 300 occluders 24% GPU and 110% CPU (0.107 to 0.225 ms), and 12 lights with `gi_contribute` 9% GPU (0.77 to 0.84 ms). With GI off, those lights cost nothing measurable.
+
 Phone: the probe measured 10.2 ms at Quarter with 4 cascades on a Razr 60 (Mali-G615), so it is an opt-in there; the engine's own passes on the same phone (Chrome, WebGPU, 1280 by 720, `webgpu_tests/lighting_2d_gi/run_bench_phone.mjs`) took 4.7 ms at Eighth, 7.6 ms at Quarter (the same at Low quality) and 20.9 ms at Half, so even Eighth is above what a phone can spare.
 
 A `TileMapLayer` takes `gi_mode`, `gi_emission_energy` and `gi_emit_color` on the layer itself: the setters are virtual and the layer copies them to the canvas items of its quadrants (a tile map set to Occluder blocks light; before this it blocked none, the quadrants being items of their own).
