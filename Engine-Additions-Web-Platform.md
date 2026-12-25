@@ -47,7 +47,13 @@ Capturing the mouse (`Input.MOUSE_MODE_CAPTURED`) no longer logs an unhandled pr
 
 ## GPU selection
 
-The page always asks the browser for its high-performance GPU adapter (`powerPreference: "high-performance"`) on systems with more than one. This is a hint that the browser may ignore.
+On a machine with more than one GPU the page asks for the high-performance one by default, under both WebGPU and WebGL 2. The export option `html/power_preference` (Engine config `powerPreference`) can ask for the low-power one or leave the choice to the browser. It is a hint that the browser may ignore.
+
+## Choosing the renderer (fallback exports)
+
+- `onChooseRenderer(adapter)` in the Engine config is called when WebGPU could run; return `'webgl'`, or a Promise of it, to run the WebGL 2 build instead. It is not called when `?godot_renderer=` forces a renderer.
+- If the WebGPU device is lost, the page reloads once into the WebGL 2 build, and unsaved game state is lost. Return `false` from `onWebGPUDeviceLost(reason, message)` to stop that. The default HTML shell passes its own handler to `startGame()`, so change it there.
+- When WebGL 2 is drawn on the CPU, the `web_software_gl` feature tag is set and the page prints a console line, so feature overrides can lower settings.
 
 ## Reading pixels back from the GPU
 

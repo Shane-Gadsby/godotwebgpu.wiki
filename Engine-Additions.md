@@ -56,6 +56,8 @@ The engine's class is still reachable by name. A class with static methods (`Flo
 - [Dynamic 3D Resolution](Engine-Additions-Dynamic-Resolution): holds a frame rate by lowering and raising the 3D render scale, measured by GPU time (native and WebGPU) or frame time, and leaves it alone when the CPU is the limit.
 - [Camera White Balance](Engine-Additions-White-Balance): a colour temperature and green-magenta tint on `CameraAttributes`, as on a real camera, in every rendering method and on the web.
 
+- **Settings the Compatibility renderer ignores:** it warns once when a project uses one (FSR sharpness, texture mipmap bias, a per-viewport anisotropy level, debanding, variable rate shading and others). `RenderingServer.is_dof_blur_supported()` and `RenderingServer.is_ssr_supported()` say whether to offer depth of field or screen-space reflections in a settings menu: both are `false` under Compatibility, and screen-space reflections under Mobile too.
+
 ## Importers
 
 - [MetaHuman Importer](Engine-Additions-MetaHuman-Importer): imports a MetaHuman DNA export as a rigged scene with clothing and hair.
