@@ -55,6 +55,7 @@ Incremental style and incremental layout are tested to give exactly the result o
   Batch the writes, call `update_now()` once, then read.
 - **Big shadows and gradients are paint cost, not layout cost.** Dozens of large blurred `box-shadow`s on a Mobile or web
   target are drawn like any other 2D shader work; keep them to the elements that need them.
+- **An idle view costs next to nothing.** A view with nothing changed or timed does no work of its own each frame. Focus, an animation or a transition, video, polled bindings, text effects, input prompts, an HDR 2D viewport and a screen reader keep it working every frame.
 - **Fonts:** one `@font-face` per weight you use. Every distinct family, weight and size is shaped and cached once.
 
 ## On the web
