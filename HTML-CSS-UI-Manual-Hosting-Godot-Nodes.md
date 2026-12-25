@@ -174,6 +174,12 @@ A `TextureRect` is all a minimap needs. The sample draws a 64 by 64 image in cod
 - The page sets the box; the Control fills it.
 - `own_world_3d` keeps a 3D preview out of the game's world.
 
+## Drawing inside an element
+
+`element.on_draw(callable)` draws a graph, radial meter or minimap with `CanvasItem`'s calls (the callback gets an
+`HtmlDrawContext`), and `queue_redraw()` draws it again. The drawing is part of the page: over the element's
+background, under its border and children, inside its clip, opacity and transform.
+
 ## See also
 
 - [Scripting](HTML-CSS-UI-Scripting#godot-slot)
