@@ -353,6 +353,13 @@ where the focus goes, so a grid navigates as a grid.
 
 ### Godot properties
 
+`-godot-layer: auto | view | viewport` says which rectangle an element in the top layer is laid out in. `viewport`
+lets a popup leave the view: it is laid out against the whole viewport (the window or `SubViewport`), so it flips and
+clamps at the screen's edge and a small view does not cut it off. `auto` (the default) is `viewport` for the built-in
+pickers, menus, bubbles and tooltips and for popovers placed against an anchor, and `view` for the rest (a dialog, a
+popover with no anchor, a fullscreen element). `HtmlView.popups_leave_view = false` keeps all of them in the view. A
+`Control` above the view that clips still cuts the popup, and a turned or skewed view keeps its popups inside.
+
 | Property | What it does |
 | --- | --- |
 | `-godot-focus-group`, `-godot-focus-wrap` | Keep arrow and D-pad focus inside a group, and wrap it at the ends |
