@@ -43,6 +43,7 @@
   - [Localisation](HTML-CSS-UI-Manual-Localisation)
   - [Animating from GDScript](HTML-CSS-UI-Manual-Animating-from-GDScript)
   - [Debugging](HTML-CSS-UI-Manual-Debugging)
+  - [Testing](HTML-CSS-UI-Manual-Testing)
   - [Exporting to the web](HTML-CSS-UI-Manual-Exporting-to-the-Web)
   - [Performance tips](HTML-CSS-UI-Manual-Performance-Tips)
   - [Migrating from Control UI](HTML-CSS-UI-Manual-Migrating-from-Control-UI)
