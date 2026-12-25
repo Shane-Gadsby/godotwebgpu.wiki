@@ -68,7 +68,8 @@ On your page a confined mod's component stays inside its own box. Its component 
 `contain: layout style paint`, so nothing in it paints or is clicked outside it, `position: fixed` is fixed to the
 component, and `z-index` counts inside it. An inline component is laid out as `inline-block`. The component's style
 sheets apply inside it only, and on the component element they set size, padding, border, background, font, flex, grid,
-and text properties, but nothing that moves it, stacks it, or paints outside it. Position the component from your own
+and text properties, but nothing that moves it, stacks it, or paints outside it. They cannot set `min-*`,
+`max-*`, or `vertical-align` there, and a table component element is laid out as a block. Position the component from your own
 CSS. Its markup opens no popover over your page.
 
 Your queries (`get_element_by_id()`, `query_selector()`) do not find the
@@ -78,11 +79,32 @@ elements of a confined mod, so a mod cannot take one of your ids. To read one, q
 view.get_element_by_id("shop-card").query_selector("#price")
 ```
 
-A sandboxed mod's script sets no `id`, `name`, or style on an element you wrote, and does not animate one.
+A sandboxed mod's script sets no `id`, `name`, `class`, or style on an element you wrote, and does not animate
+one.
 
 `add_style_sheets()` styles the whole view: a sheet added with it can restyle, cover, or hide anything, so use it only
 where the mod may change how your page looks. Never read a mod's `.css` file and pass it to
 `add_stylesheet_string()`: the view takes that text as your own.
+
+To cap a confined component's size, give its element a `max-width` and `max-height` in your CSS, in pixels or
+viewport units:
+
+```css
+shop-card {
+    max-width: 320px;
+    max-height: 40vh;
+}
+```
+
+They limit the whole border box: the mod cannot override them, and its padding and borders are cut to fit. Without them
+the component is as large as it asks.
+
+The picker of a `<select>` the mod wrote opens over your page, so it and its options are styled by the built-in style
+sheet and yours only, and inherit from where the component sits.
+
+Your style sheets also style what is inside the component, so a mod that uses your class names looks like your game. A
+sandboxed script cannot change the classes of the component element; it can set a `data-*` attribute and style it with
+`:host([data-open])`.
 
 ## What a sandboxed script can do
 
