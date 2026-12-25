@@ -110,6 +110,7 @@ Turn it on with `rendering/2d/gi/enabled` (every viewport) or `LightingEnvironme
 - `CanvasItem.gi_emission_energy` (1) scales what an emitter sends out, and `gi_emit_color` (on) adds the item's own colour to its `EMISSION`, so a plain sprite set to Emitter glows. The `RenderingServer` calls are `canvas_item_set_gi_mode()` and `canvas_item_set_gi_emission()`.
 - `LightingEnvironment2D.gi_bounce_strength` (1) scales the light the items take, and `gi_item_mask` (layer 1) decides which items take it: an item does when its `light_mask` shares a bit with it.
 - An item takes it as `base_color * irradiance * strength`, added after its lights. Without a normal map the irradiance is the mean of cascade 0's four direction bins. With one each bin is weighed by the normal against a light direction at 45 degrees of height, scaled so a flat normal gives the mean. Unshaded and light-only items take none.
+- `Light2D.gi_contribute` (off) makes a `PointLight2D` bounce with no item under it. Every `LightOccluder2D` blocks the bounce; `LightOccluder2D.gi_color` sets its surface colour and, by its alpha, how much it blocks (0: not in GI).
 
 Settings (all `rendering/2d/gi/`): `resolution` (Full, Half, Quarter, Eighth; Half costs about 0.35 ms at 1080p on an RTX 4080 SUPER), `cascades` (2 to 6, 5), `quality` (Low, Medium, High: iterations per interval, and the bilinear fix on High) and `occluder_bounce`. On a phone (the `mobile` feature, or a web export in a phone's browser) it does nothing unless `allow_on_mobile` is on, since the probe measured about 10 ms there at quarter resolution. On Compatibility it warns once and does nothing.
 
@@ -133,11 +134,13 @@ Cost, GPU milliseconds a frame (five cascades, Medium unless said). GTX 1080, 12
 | Half, High | 1.47 | 0.65 | 0.70 |
 | Full | 3.79 | 1.5 to 1.6 (6 cascades) | 1.62 (6 cascades) |
 
+The engine's own passes in Chrome on WebGPU (RTX 4080 SUPER, 1280 by 720, job 56): quarter 0.10 ms, half 0.22 ms, half High 0.42 ms, full 0.69 ms.
+
 Phone: the probe measured 10.2 ms at Quarter with 4 cascades on a Razr 60 (Mali-G615), so it is an opt-in there; the engine's own passes on the same phone (Chrome, WebGPU, 1280 by 720, `webgpu_tests/lighting_2d_gi/run_bench_phone.mjs`) took 4.7 ms at Eighth, 7.6 ms at Quarter (the same at Low quality) and 20.9 ms at Half, so even Eighth is above what a phone can spare.
 
 A `TileMapLayer` takes `gi_mode`, `gi_emission_energy` and `gi_emit_color` on the layer itself: the setters are virtual and the layer copies them to the canvas items of its quadrants (a tile map set to Occluder blocks light; before this it blocked none, the quadrants being items of their own).
 
-The authoring guide, with the cost by resolution and the limits, is the manual page 2D global illumination (`tutorials/2d/2d_global_illumination.rst`). The limits that are still open: one canvas feeds the passes, `LightOccluder2D` does not block GI, and a `Light2D` does not bounce (`gi_contribute` is not built: put an Emitter sprite under the light).
+The authoring guide, with the cost by resolution and the limits, is the manual page 2D global illumination (`tutorials/2d/2d_global_illumination.rst`). The limits that are still open: one canvas feeds the passes.
 
 Limits: one canvas of a viewport feeds the passes (the last drawn with marked items); items of canvases drawn after it still take the light. Items that clip children, sit in a canvas group or read the screen texture are left out of the capture. The targets of a viewport that was freed with GI on are freed the next time any canvas renders.
 
