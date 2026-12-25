@@ -288,6 +288,21 @@ Two bits of CSS in `events.css` are for the gamepad:
 
 > **Tip:** `focus_next_element()` and `move_focus()` on `HtmlView` move the focus from script, and `get_focused_element()` says where it is.
 
+## Local co-op and split screen
+
+`view.set_player_device(1, device_id)` gives a gamepad to player 1 (the `device` of its input events). Player 0 is the
+keyboard, mouse, touch and every other pad. Players 1 to 7 each have a focused element of their own, moved by their pad
+only, with their own `:focus`, `:focus-visible`, `focus`/`blur`, accept, `data-shortcut` and held-direction repeat.
+A new player starts with nothing focused (the first push focuses one, or call `set_player_focus(1, el)`).
+
+- `event.player` says whose an event is; `move_focus(dir, player)`, `focus_next_element(backward, player)` and
+  `route_action(..., player)` act for one player; `clear_players()` returns to one focus.
+- Style with `[data-focus-player~="1"]:focus-visible { outline-color: orange }` (players 1 to 7 are already ringed in a
+  colour each). `data-player="1 2"` on a panel lets only those players in. `<godot-input action="accept" player="1">`
+  shows that player's buttons.
+- Not per player: an open `<select>` list or context menu, the virtual cursor, stick scrolling, drag and drop, text
+  input. A modal dialog takes every player's focus. A second keyboard cannot be a player.
+
 ## Touch
 
 On a touch screen:
