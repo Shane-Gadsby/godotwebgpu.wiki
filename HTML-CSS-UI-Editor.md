@@ -33,45 +33,75 @@ cut and paste elements in the page and the tree, keeping their text as written, 
 
 | Area | What it does |
 | --- | --- |
-| Toolbar | The file's path, a **device** menu (1920 x 1080, 1280 x 720, 390 x 844 phone, or custom width and height), a **zoom** menu (Fit, 25 percent to 200 percent), the **Design** switch and the **Source** toggle |
-| Preview (centre) | The page, laid out and drawn by the same code as in the game. Hover highlights an element, a click selects it, and a box-model overlay shows its margin, border, padding and content |
-| HTML dock (left, below Scene) | The element tree and the palette of common elements. Select, and drag to move an element inside or beside another. **Delete**, **Duplicate**, **Up** and **Down** act on the selection, and the element list inserts a new element inside or after it (or double-click a row). Godot's dock system places, floats and remembers it like any other dock |
-| Inspector | The selected element, as a selected node is: `id` and `class`, its text when it holds only text, the beginner's groups for text, box, layout and look, and every other attribute. An edit writes one declaration into the element's `style` attribute (clearing the value takes it out) |
-| Panel (right) | Tabs for **Styles**, **Computed**, **Layout**, **Changes**, **Events** and **Accessibility**, and **Design** while the Design switch is on (an **Attributes** tab exists but is hidden, because the Inspector shows attributes) |
-| Source (bottom panel) | The text of the file in the script editor's own code editor, shown with the **Source** toggle: the **Edit**, **Search** and **Go To** menus, find and replace, Go to Line, zoom with Ctrl and the mouse wheel, the line commands, bookmarks, the text editor settings (word wrap included), and one undo history per file. Typing there reparses the page after a short pause |
+| Toolbar | The file's path, the icon tools **Pick Element**, **Design**, **Move and Resize** and **Snap**, the **Matrix** button, a **device** menu (1920 x 1080, 1280 x 720, 390 x 844 phone, or custom) and a **zoom** menu |
+| Preview | The page, which has the whole main screen, laid out and drawn by the same code as in the game. Hover highlights, a click selects, and a box-model overlay shows margin, border, padding and content |
+| HTML dock (left, below Scene) | The element tree with a filter, **Delete**, **Duplicate**, **Up** and **Down**, and the element palette |
+| Inspector | The selected element, as a selected node is |
+| HTML Source (bottom panel) | The file's text in the script editor's own code editor, with the file menu and the caret position above it |
+| HTML Styles (bottom panel) | Tabs for **Styles** (rules beside the box model), **Computed**, **Layout**, **Changes**, **Events**, **Warnings**, **Animations**, **Design** and **Accessibility** |
 
-The preview is the real thing, including hover, `:active`, focus and animations, so you can try a state by using it. The
-device menu sets the size of the page's viewport, which is what `@media (width ...)` and `vw` read, so it is how you check a
-phone layout.
+Source and the styles are tabs of Godot's bottom panel. The panel is closed when a page opens; click a tab, or press
+Ctrl+Alt+S (Source) or Ctrl+Alt+1 (Styles). Like any dock they can be moved or floated, and Editor > Editor Layout
+remembers. Ctrl+Alt+B floats the Source into a window you can put beside the page.
 
-## Styles panel
+The preview is the real thing, including hover, `:active`, focus and animations. The device size is what
+`@media (width ...)` and `vw` read, so it is how you check a phone layout.
 
-The Styles panel works like the one in a browser's developer tools. For the selected element it lists every rule that
-matches, from the most specific down, each with its selector and where it came from:
+### The HTML dock
 
-- the element's own **style attribute**;
-- a rule in a `<style>` block of the page;
-- a rule in a linked **stylesheet** (shown by file name);
-- the **user agent** defaults, which are read-only.
+A normal Godot dock: move, float or close it, and reopen it from **Editor > Docks > HTML** or the command "Open HTML
+Elements Dock". It comes to the front with the UI screen, and selection follows both ways. Drag a row to move an element,
+right-click for the page's menu, filter by tag, id or class, and use **+** (Ctrl+Shift+A) to add an element inside the
+selected one. Selecting an `HtmlView` in the Scene dock opens its page without changing screens.
 
-A declaration that another one overrides is shown in grey, as are the user agent's. Double-click a value to edit it and press
-Enter to write it; clearing the value removes the declaration. Type a property name and a value at the bottom and press
-**Add inline** to put a new property into the element's `style` attribute. Editing a declaration from a linked `.css` file edits that file, so the next element
-that uses the rule changes too, as in a browser, but permanently.
+### The Inspector
 
-A box-model diagram under the list shows the selected element's size and its margin, border and padding in pixels.
+The selected element's **Id** and **Classes**, then **Text**, **Box**, **Layout** and **Look** groups, then **Raw
+Attributes** (every other attribute, with remove and add). A colour is a picker beside the CSS text; a length is a number
+and a unit, **auto**, or **other** for anything CSS allows. A change writes one declaration into the element's `style`
+attribute, and the revert arrow removes it. Stylesheet rules are edited in the Styles tab.
 
-A rule the editor cannot patch safely is listed but not editable, and the status line says why.
+### Shortcuts and menus
 
-## Attributes and text
+Every action is one command with a shortcut and a command palette entry (type `html ui`), listed under **HTML UI** in
+Editor Settings > Shortcuts, and in the right-click menus. An action that cannot run is greyed with the reason.
 
-The **Attributes** tab lists the element's attributes. Edit a value in place, remove an attribute, or add a new name and
-value. The text box above the list sets the element's text when it holds only text. Class names are an ordinary
-`class` attribute here.
+| Action | Default key |
+| --- | --- |
+| Show or hide Source / float Source beside the page | Ctrl+Alt+S / Ctrl+Alt+B |
+| Next / previous file in Source | Ctrl+Alt+PageDown / PageUp |
+| Pick element / Design / Move and resize / Snap | Ctrl+Alt+I / D / M / N |
+| Preview at 1920 x 1080, 1280 x 720, phone | Ctrl+Alt+Shift+1 / 2 / 3 |
+| Zoom to fit / 100% / in / out | Ctrl+Alt+0 / Ctrl+Alt+Shift+0 / Ctrl+Alt+= / Ctrl+Alt+- |
+| Show the Styles ... Design panels | Ctrl+Alt+1 to 9 |
+| Duplicate / delete element; add inside | Ctrl+D / Delete; Ctrl+Shift+A |
+| Copy / cut / paste element | Ctrl+C / X / V |
+| Move element up / down | Alt+Up / Alt+Down |
+| Wrap in a box / select parent / add class / show in Source | Ctrl+Alt+G / Ctrl+Shift+Up / Ctrl+Alt+C / Ctrl+Alt+E |
+| Go to declaration / find usages / rename / docs / quick fix | Ctrl+B / Alt+F7 / Shift+F6 / Ctrl+F1 / Alt+Enter |
+
+Ctrl is Command on macOS.
+
+## Styles
+
+The **Styles** tab of HTML Styles works like a browser's developer tools. It lists the element's own `style` attribute,
+then every matching rule, strongest first, with file and line (click to open the source). Rules inside `@media`,
+`@supports`, `@layer` and `@container` show the condition. Overridden declarations are struck through, inherited ones are
+under **Inherited from**, and user agent defaults are read-only.
+
+- The tick beside a declaration switches it off (commented out in the file) and on.
+- Click a name or value to edit: Enter writes, Esc restores, Tab writes and moves on. A list offers properties, values
+  and `var(--name)`; Ctrl+Space opens it.
+- Colours have a swatch, **+ New rule** starts a rule, the top box filters, and **:hov** forces `:hover`, `:active` or
+  `:focus`.
+
+A rule the editor cannot patch safely is listed but not editable, and the status line says why. Every change is one undo
+step.
+
 
 ## Designing on the canvas
 
-The **Design** switch in the toolbar puts a designer over the preview, as in a vector editor. Click, Shift-click or drag a
+The **Design** tool in the toolbar puts a designer over the preview, as in a vector editor. Click, Shift-click or drag a
 marquee to select; drag a selected element to move it (an element placed by offsets moves by offsets, with snapping guides,
 and anything else is dragged to another place in the page; hold Alt to copy), drag the handles to size it, the grips to
 change padding and margin, and the bars between the children of a flex or grid container to change the gap. Align and
