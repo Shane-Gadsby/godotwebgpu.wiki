@@ -414,6 +414,13 @@ method that changes another value once and announces it is not a cycle, and stil
 Cache the elements you update often in variables (in `_ready()`) instead of calling `query_selector` each time. A CSS
 `transition` on the `width` makes the bar slide without any tween code.
 
+## Screens that cover the stack
+
+`HtmlScreenStack.push()` hides the screens under one that takes input and paints an opaque page (`html` or `body` with a
+solid background, not faded) over the whole stack, once its enter transition is over: they are not drawn, updated or
+ticked. `{"hide_below": false}` keeps them running, and `{"hide_below": true}` hides them below a screen that is not
+opaque.
+
 ## Components
 
 A component is a piece of UI you write once and use as its own tag: `<inventory-slot count="3">`. It is a `.html` file
