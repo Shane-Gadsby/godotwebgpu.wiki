@@ -65,6 +65,13 @@ layout run on the main thread with the game's scripts; paint submits canvas item
 draws. On a phone, the costs above are several times larger, so the same rules count for more: fixed sizes, few elements
 changing at once, `transform` for movement.
 
+## Keeping glyphs between runs
+
+A web page with large text spends part of its first frames making MSDF glyphs. The project setting `html_ui/text/glyph_cache_folder` (empty, so off, by default) keeps them, and the next run puts them back before the first draw, which saved about 60 ms on a page with a large heading and menu. The text looks exactly the same.
+
+- A `user://` folder helps returning visitors. It is the browser's IndexedDB on the web.
+- A `res://` folder helps a first visit too. Fill it by running from the editor on the same engine build as the export template, and add `*.msdfcache` to the export preset's filters for non-resource files.
+
 ## Layout accuracy
 
 A faster layout would be worth little if it were wrong, so the other number to know is the parity one. Every box of 288
