@@ -50,6 +50,7 @@
   - [From Figma](HTML-CSS-UI-Manual-From-Figma)
 - [Scripting](HTML-CSS-UI-Scripting)
 - [CSS Support](HTML-CSS-UI-CSS-Support)
+- [CSS Frameworks](HTML-CSS-UI-CSS-Frameworks)
 - [Editor](HTML-CSS-UI-Editor)
 - [Performance](HTML-CSS-UI-Performance)
 - [Jam Cheatsheet](HTML-CSS-UI-Jam-Cheatsheet)
