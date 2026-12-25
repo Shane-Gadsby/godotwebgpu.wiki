@@ -1,5 +1,8 @@
 Build game UI in HTML and CSS, drawn and driven by the engine, with no browser inside it.
 
+To try HTML and CSS before writing a project, use the [playground](https://apps.gakkle.com/godot-docs/tutorials/ui/html_ui/playground.html),
+which draws your text with an `HtmlView` beside your browser.
+
 `html_ui` is a module of this fork. An `HtmlView` node loads an `.html` file and its `.css` files, runs the style
 cascade and layout (block, inline, flex, grid, floats, tables, positioning) itself, and paints the result as ordinary canvas
 items. Mouse, touch, keyboard and gamepad input go through a DOM-style event system, and GDScript talks to the page through
