@@ -176,6 +176,21 @@ Components run in a game, and in the editor only when the script is a `@tool`. C
 - Attributes are the inputs, `<slot>` is where content goes, and a script beside it adds behaviour.
 - Create one from script by setting the attributes, then appending.
 
+## Component properties
+
+The exported variables of a component script (`@export var max_hp := 3`, C# `[Export]`) are its properties. The
+attribute of the same name in kebab-case (`max-hp`) sets one, converted to the variable's type, before `_ready()` and
+again whenever the attribute changes. A plain `var` cannot be reached from the page.
+
+- `int`, `float`, `String`, `StringName`, `NodePath`: the value. `bool`: `true`/`false`, `1`/`0`, `yes`/`no`,
+  `on`/`off`, or the attribute with no value. `Color`: any CSS colour. An enum: its name or number.
+- Vectors and `Rect2`: numbers separated by spaces or commas. `Array`, `Dictionary` and packed arrays: JSON. A
+  `Resource`: its `res://` path (not in a sandboxed view).
+- Removing the attribute puts the default back. A value that does not fit is one console problem.
+- `bind:attr.name="expr"` passes the real value (an Array or a Resource, not its text). It arrives after `_ready()`, so
+  react in the variable's `set` block or in `_attribute_changed()`, which runs after the variable is updated.
+- The Inspector and the code completion list them.
+
 ## See also
 
 - [Scripting](HTML-CSS-UI-Scripting#components)
