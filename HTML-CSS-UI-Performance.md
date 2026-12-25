@@ -65,6 +65,17 @@ layout run on the main thread with the game's scripts; paint submits canvas item
 draws. On a phone, the costs above are several times larger, so the same rules count for more: fixed sizes, few elements
 changing at once, `transform` for movement.
 
+## Pictures that change, and the image cache
+
+A picture file that changes on disk (a save thumbnail or avatar in `user://`, mod art) is read again by itself:
+its modified time and length are looked at about once a second, and a missing picture is tried again when the file
+turns up. Every view that uses it lays out and paints again. A file rewritten at the same length inside one second
+looks unchanged; call `view.reload_image("user://thumb.png")` for that.
+
+Loaded pictures are kept up to the project setting `html_ui/images/cache_megabytes` (64). Over that, pictures no
+view draws are dropped, least recently used first. A picture a view draws is never dropped, and `0` keeps nothing
+that is not drawn.
+
 ## Keeping glyphs between runs
 
 A web page with large text spends part of its first frames making MSDF glyphs. The project setting `html_ui/text/glyph_cache_folder` (empty, so off, by default) keeps them, and the next run puts them back before the first draw, which saved about 60 ms on a page with a large heading and menu. The text looks exactly the same.
