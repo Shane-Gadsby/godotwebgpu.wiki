@@ -58,6 +58,17 @@ Incremental style and incremental layout are tested to give exactly the result o
 - **An idle view costs next to nothing.** A view with nothing changed or timed does no work of its own each frame. Focus, an animation or a transition, video, polled bindings, text effects, input prompts, an HDR 2D viewport and a screen reader keep it working every frame.
 - **Fonts:** one `@font-face` per weight you use. Every distinct family, weight and size is shaped and cached once.
 
+## Offscreen passes, and switches for comparing
+
+A rounded `overflow: hidden` clip holding only boxes, text, images and simple layers takes no offscreen pass, nor does
+a `filter` of colour functions that cannot clamp (`brightness` up to 1, `grayscale`, `saturate` and `contrast` up to 1,
+`invert`). Another clip, a blur, a drop shadow, a mask, a material or a blend mode keeps it.
+
+Each shortcut has an environment switch (`0` turns it off; editor and debug templates only): `GODOT_HTML_UI_ORDER`
+(draw reordering), `_ATLAS` (image atlas), `_SHADOW_RING`, `_COPY_RECT` (copy only a layer's rectangle),
+`_QUIET_LAYERS` (render still layers once), `_GROW` (grow the data texture in place), `_SHADER_CLIP` and `_FOLD_FILTER`
+(the two above), and `_IMG_SHADOW`.
+
 ## On the web
 
 The module runs the same code in the wasm build, in the no-threads, threaded and separate render thread exports. Style and
