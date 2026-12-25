@@ -32,6 +32,18 @@ mod.load_page($HtmlView, "shop")
 A mod that asks for `"sandboxed"` is run sandboxed even where your policy is `FULL`. A mod that asks for more
 than the policy gives runs no script.
 
+## Confined mods
+
+A mod that does not get `SCRIPTS_FULL` is confined, whether it ships scripts or not.
+
+- Its components are shown only in views with `sandbox` on.
+- On a page of your own, the markup of its components is inert: `bind:`, `{{ }}`, and `on:` do nothing, links are not
+  reported, and `for`, `popovertarget`, and submit buttons act only on the component's own elements. So it cannot read
+  or call your model. Its own pages, loaded with `load_page()`, work as usual.
+- Pass it what it should show in a `<slot>` or in attributes. What you write in a slot is still your markup.
+- A sandboxed script shows values with `text_content` and listens with `add_event_listener()`. It may not set `on:`,
+  `bind:`, `for`, `form`, `popovertarget`, or `href` on your elements.
+
 ## What a sandboxed script can do
 
 It is ordinary GDScript (or braced GDScript) that knows nothing of the engine. A component script extends
@@ -61,8 +73,7 @@ func _on_click(event: HtmlEvent):
 ```
 
 Sandboxed scripts run only in views with sandbox on. The pages of a mod
-always are. A game page that uses a sandboxed mod's component must turn the sandbox on itself, and then the
-component's expressions can reach whatever that view's `sandbox_allowed_calls` allows.
+always are.
 
 ## What it stops and what it only limits
 
