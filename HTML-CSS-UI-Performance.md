@@ -76,6 +76,27 @@ Loaded pictures are kept up to the project setting `html_ui/images/cache_megabyt
 view draws are dropped, least recently used first. A picture a view draws is never dropped, and `0` keeps nothing
 that is not drawn.
 
+## Views made during play
+
+A new view costs the load, the parse and the first style and layout. A view that is made again and again and is
+driven by its model alone (damage numbers, name tags, pickups) can be kept:
+
+```gdscript
+var tag := HtmlView.from_pool("res://ui/damage_number.html")  # a kept view of the page, or a new one
+tag.model = {"amount": 12, "crit": true}
+tag.size = Vector2(120, 40)
+add_child(tag)
+# When it has done its job (an animationend, a timer):
+if not tag.release_to_pool():
+    tag.queue_free()
+```
+
+A pooled view is the same as a new one for the same model, and costs about a quarter less to make. After
+`release_to_pool()` returns `true` the view belongs to the pool: do not use or free it. A view that was given input,
+had its page changed by script, or has children, a script or signal connections is not taken, and
+`get_pool_refusal()` says why. Pages with form controls, media, `<canvas>`, `<iframe>`, `<godot-slot>`, components,
+`bind:html`, `bind:value` or `bind:checked` are never pooled. `HtmlView.clear_pool()` frees the kept views.
+
 ## Keeping glyphs between runs
 
 A web page with large text spends part of its first frames making MSDF glyphs. The project setting `html_ui/text/glyph_cache_folder` (empty, so off, by default) keeps them, and the next run puts them back before the first draw, which saved about 60 ms on a page with a large heading and menu. The text looks exactly the same.
