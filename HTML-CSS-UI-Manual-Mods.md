@@ -44,6 +44,27 @@ A mod that does not get `SCRIPTS_FULL` is confined, whether it ships scripts or 
 - A sandboxed script shows values with `text_content` and listens with `add_event_listener()`. It may not set `on:`,
   `bind:`, `for`, `form`, `popovertarget`, or `href` on your elements.
 
+A confined mod's markup places only its own components. To let it use one of yours, grant it before showing the mod's
+page:
+
+```gdscript
+mod.grant_component("game-button")
+```
+
+The component then does what you wrote it to do, with the attributes the mod gives it.
+
+Events from a confined mod's markup reach your handlers only when they are the player's input (pointer, mouse, touch,
+key, wheel, focus, and gesture events), with the mod's component element as `target`. `change`, `input`,
+`submit`, and the rest stop there. Give the mod an API to tell your game what was chosen. A confined mod's fields are
+not part of your forms.
+
+`mod.add_style_sheets(view)` adds the mod's `sheets` to a view of yours. For a confined mod the view needs
+`sandbox` on.
+A style sheet can restyle, cover or hide anything in its view.
+
+What you pass to a sandboxed mod's component with `bind:attr.` arrives as copies of arrays and dictionaries;
+objects, `Callable`, and `Signal` values arrive as `null`.
+
 ## What a sandboxed script can do
 
 It is ordinary GDScript (or braced GDScript) that knows nothing of the engine. A component script extends
