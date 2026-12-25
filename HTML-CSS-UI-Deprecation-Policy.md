@@ -19,6 +19,13 @@ The names did not change, so change each value.
 | `HtmlGlyphFx.elapsed`, `age`, and the times in `args` | milliseconds |
 | Every time `HtmlUITester` takes or returns (`advance()`, `wait_for()`, `get_time()` and the rest) | milliseconds |
 | Every `html_ui/*` project setting that is a time | milliseconds: multiply a value you had set by 1000 |
+| `CanvasItem.translate_to()`, `play_effect()`, `burst()` (every `Node2D` and `Control`): `duration`, `delay`, `stagger` | milliseconds |
+| `FloatingText.pop()` option `duration` (was 0.9) | milliseconds (900), or `"0.9s"` |
+| `SceneTree.transition_to_scene()` options `duration` and `uncover_duration` (was 0.3) | milliseconds (300), or `"0.3s"` |
+| `Camera2D.shake()` and `Camera3D.shake()`: `duration` (was 0.4) | milliseconds (400), or `"0.4s"` |
+| `SceneTree.hit_stop()`: `duration` (was 0.08) | milliseconds (80), or `"0.08s"` |
+
+`format_date()` still takes Unix time in seconds. A number above 0 and under 10 given to `FloatingText.pop()`, `shake()`, `hit_stop()`, `transition_to_scene()`, `translate_to()`, `play_effect()` or `burst()` warns that times are milliseconds.
 
 ## Renamed and moved
 
@@ -44,6 +51,7 @@ The old names work until 2.0 and warn once.
 | `HtmlElement.get_current_frame()`, `set_current_frame()`, `get_preserves_pitch()` | `get_frame()`, `set_frame()`, `is_preserves_pitch()` |
 | `HtmlAnimation` signal `cancelled` | `canceled` |
 | Timing keys such as `fillMode` in camel case | snake case (`fill_mode`); both are read, and no warning is printed |
+| The device and family strings given to `HtmlInputGlyphs.describe_action()` and `describe_bindings()` | the `HtmlUI.INPUT_DEVICE_*` and `HtmlUI.GAMEPAD_FAMILY_*` values |
 | `HtmlModel.notify_property()` | `notify_changed()` |
 | `HtmlSoundTheme.get_default()` | `get_active()` |
 | `LottieTexture.speed`, `seek_frame()`, `seek_progress()`, signal `internal_message` | `playback_rate`, `set_frame()` and the `frame` property, `set_progress()` and `progress`, signal `open_url_requested` |
@@ -52,6 +60,8 @@ The old names work until 2.0 and warn once.
 | `HtmlMods.set_mod_policy()`, `set_source_policy()` | `set_mod_script_policy()`, `set_source_script_policy()` |
 | Settings `html_ui/input/pad_repeat_delay`, `_interval` and `html_ui/drag/pad_repeat_delay`, `_interval` (seconds) | `gamepad_repeat_delay`, `gamepad_repeat_interval` (milliseconds; an old value is read and converted) |
 | Setting `html_ui/text/glyph_cache_dir` | `glyph_cache_folder` |
+
+The old `SOUNDS_*` constants and the camel case timing keys work without a warning, so search your scripts for them before 2.0.
 
 ## Changed with no alias
 
