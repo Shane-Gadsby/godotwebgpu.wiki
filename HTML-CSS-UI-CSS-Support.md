@@ -413,6 +413,15 @@ of 2,000 `<li>` rows costs a few dozen cascades, not 2,000. What defeats it, and
 an inline `style` attribute, a sibling combinator (`.a + .b`, `.a ~ .b`) that the element's cascade walked, `attr()` in a
 declaration of an element rule, and any container query or `cq` unit in the stylesheets. Zebra striping with `:nth-child(odd)` does not.
 
+## Sizing and staggering
+
+- `interpolate-size: allow-keywords` lets sizes animate to and from `auto` and the other keywords, and `calc-size()`
+  does arithmetic on them: `.panel { height: 0; overflow: hidden; transition: height .2s } .panel.open { height: auto }`.
+- `field-sizing: content` makes a text field, textarea or single-line select as big as what it shows.
+- `sibling-index()` and `sibling-count()` give an element its place in its parent, for a stagger:
+  `.card { transition-delay: calc(sibling-index() * 50ms) }`. Use a rule, not an inline `style` attribute.
+- `width` and `height` take `stretch`, and `will-change` works as in a browser.
+
 ## Not supported
 
 A declaration, rule or selector with one of these is dropped, `get_css_warnings()` says so, and the rest of the page works. Everything an earlier version of this page listed here (multi-column layout, subgrid, filters, `backdrop-filter`, `mix-blend-mode`, `clip-path`, masks, 3D transforms and the individual transform properties, `:has()`, `::first-line`, `::first-letter`, `::backdrop`, `@layer`, `@scope`, `@starting-style`, `@view-transition`, scroll snapping, `scroll-behavior`, scroll-driven animations, scrollbar styling, `appearance`, `accent-color`, `caret-color`, `resize`, list boxes, reset buttons, date, colour and file inputs, validation, vertical writing modes, `ruby`, `@font-face` `unicode-range`, `env()`, `image-set()`, `<canvas>`, `<video>`, `<iframe>` and `<svg>`) works now.
@@ -420,16 +429,12 @@ A declaration, rule or selector with one of these is dropped, `get_css_warnings(
 | Missing | Instead |
 | --- | --- |
 | `zoom` | Scale with `transform`. |
-| `will-change` | Nothing: the engine decides. |
-| `interpolate-size`, `calc-size()` | Give a panel that opens a fixed height to animate to. |
-| `field-sizing: content` | Size the field yourself. |
 | `text-box-trim`, `text-box-edge`, `initial-letter`, `text-autospace`, `hanging-punctuation`, `text-justify`, `font-synthesis`, `font-optical-sizing`, `font-size-adjust`, `font-palette` | Use another font or adjust the line height. |
 | `corner-shape` | Use `border-radius` or `clip-path`. |
 | `shape-outside`, `shape-margin` | Text does not wrap around a shape. |
-| `text-rendering`, `clip`, `empty-cells`, `image-orientation`, `font-variant-alternates`, `font-variant-emoji`, `print-color-adjust`, `scroll-initial-target`, `overlay`, `text-size-adjust`, `-webkit-font-smoothing`, `-webkit-tap-highlight-color`, `-webkit-overflow-scrolling` | Nothing: the engine decides, or the property is for a browser feature this engine does not have. |
+| `empty-cells`, `image-orientation`, `font-variant-alternates`, `font-variant-emoji`, `scroll-initial-target`, `overlay` | Nothing: the engine decides, or the property is for a browser feature this engine does not have. |
 | SVG-only properties (`flood-color`, `lighting-color`, `stop-color`, `dominant-baseline`, `text-anchor`, ...) | They are not CSS properties of an HTML page. An inline `<svg>` is drawn with its own attributes. |
-| `height: stretch`, `width: stretch` | Use a flex or grid layout. |
-| `if()`, `sibling-index()`, `sibling-count()`, `random()` | Pass an index as a custom property. |
+| `if()`, `random()` | Set a class or a custom property from script. |
 | `sin()`, `cos()`, `abs()`, `sign()`, `mod()`, `pow()`, `hypot()` and the other math functions beyond `calc()`, `min()`, `max()`, `clamp()` and `round()` | Compute the value in script. |
 | Relative colour syntax (`rgb(from red r g b)`) and `contrast-color()` | Use `color-mix()`. |
 | `attr()` outside `content` | Use a custom property. |
