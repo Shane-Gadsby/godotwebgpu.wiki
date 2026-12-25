@@ -109,6 +109,12 @@ distribute from the **Design** tab, and drop a new element from the palette onto
 your files and one undo step, like every other edit on this screen. A property goes into the strongest rule that already
 sets it, else into a rule for the element's id or class (made if there is none), else into its `style` attribute.
 
+## Layout presets and components
+
+**Pin to...** on the Design tab places the selection like `Control`'s anchor presets, and **Make it a...** turns it into
+a row, column, centred box or grid, writing into the element's rule. **Extract Component** turns the selection into a
+component (`.html`, `.css` and a script stub in the components folder) and replaces it with the new tag.
+
 ## Events
 
 The **Events** tab lists every event type (`click`, `mouseover`, `keydown`, `input`, `submit` and the rest). **Connect** on a
