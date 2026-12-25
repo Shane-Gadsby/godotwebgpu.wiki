@@ -1,7 +1,5 @@
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-**Experimental:** this class may be changed or removed in future versions.
-
 A stack of [HtmlView](HTML-CSS-UI-Class-HtmlView) screens: the top one is active, the ones below are inert and keep their focus.
 
 ## Description
@@ -26,7 +24,7 @@ A screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CS
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [handle_back](#property-handle-back) | `true` |
 | [MouseFilter](https://docs.godotengine.org/en/stable/classes/class_control.html#enum-control-mousefilter) | [mouse_filter](#property-mouse-filter) | `2` |
 | [CssStyleSheet](HTML-CSS-UI-Class-CssStyleSheet)[] | [stylesheets](#property-stylesheets) | `[]` |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [transition_timeout](#property-transition-timeout) | `1.0` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [transition_timeout](#property-transition-timeout) | `1000.0` |
 
 ## Methods
 
@@ -41,27 +39,27 @@ A screen is an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CS
 | [HtmlView](HTML-CSS-UI-Class-HtmlView) | [pop](#method-pop)(result: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | [HtmlView](HTML-CSS-UI-Class-HtmlView) | [push](#method-push)(screen: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
 | [HtmlView](HTML-CSS-UI-Class-HtmlView) | [replace](#method-replace)(screen: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [route_action](#method-route-action)(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), pressed: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true, strength: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 1.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [route_action](#method-route-action)(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), pressed: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true, strength: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 1.0, echo: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, player: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0) |
 
 ## Signals
 
 <a id="signal-back-requested"></a>
-### back_requested(screen: [Object](https://docs.godotengine.org/en/stable/classes/class_object.html))
+### back_requested(screen: [HtmlView](HTML-CSS-UI-Class-HtmlView))
 
 Emitted when [`back`](#method-back) was asked of the bottom screen and [`allow_pop_root`](#property-allow-pop-root) is off.
 
 <a id="signal-screen-popped"></a>
-### screen_popped(screen: [Object](https://docs.godotengine.org/en/stable/classes/class_object.html), result: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
+### screen_popped(screen: [HtmlView](HTML-CSS-UI-Class-HtmlView), result: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
 
 Emitted when a screen leaves the stack, with the `result` given to [`pop`](#method-pop). The screen is freed once its leave transition has finished ([`screen_removed`](#signal-screen-removed)).
 
 <a id="signal-screen-pushed"></a>
-### screen_pushed(screen: [Object](https://docs.godotengine.org/en/stable/classes/class_object.html))
+### screen_pushed(screen: [HtmlView](HTML-CSS-UI-Class-HtmlView))
 
 Emitted when a screen is pushed (also by [`replace`](#method-replace)).
 
 <a id="signal-screen-removed"></a>
-### screen_removed(screen: [Object](https://docs.godotengine.org/en/stable/classes/class_object.html))
+### screen_removed(screen: [HtmlView](HTML-CSS-UI-Class-HtmlView))
 
 Emitted just before a popped screen is freed.
 
@@ -114,11 +112,11 @@ Accessors: `set_stylesheets(value)`, `get_stylesheets()`
 Style sheets added to every screen the stack creates, for the look the screens share (and the screen transitions).
 
 <a id="property-transition-timeout"></a>
-### transition_timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
+### transition_timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1000.0`
 
 Accessors: `set_transition_timeout(value)`, `get_transition_timeout()`
 
-The longest a popped screen is kept for its leave transition, in seconds.
+The longest a popped screen is kept for its leave transition, in milliseconds.
 
 ## Method Descriptions
 
@@ -160,15 +158,15 @@ Pops the top screen: it becomes inert and leaves with its transition, the screen
 <a id="method-push"></a>
 ### [HtmlView](HTML-CSS-UI-Class-HtmlView) push(screen: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {})
 
-Pushes a screen: an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CSS-UI-Class-HtmlDocument), the path of a `.html` file, or the tag of a registered component. The screen below becomes inert and its focus is remembered. `options` may hold `blocks_input` (`true` by default; `false` leaves the screen below active) and `hide_below` (`true` stops drawing and updating the screens under this one once its enter transition is over, and shows them again as soon as it is popped; `false` keeps them; left out, the screens under stay out of the way by themselves when this screen takes input and paints an opaque page (`html` or `body` with a solid background that is not faded) over the whole stack, which a see-through or smaller screen never does). Returns the new screen's view.
+Pushes a screen: an [HtmlView](HTML-CSS-UI-Class-HtmlView), an [HtmlDocument](HTML-CSS-UI-Class-HtmlDocument), the path of a `.html` file, or the tag of a registered component. The screen below becomes inert and its focus is remembered. `options` may hold `blocks_input` (`true` by default; `false` leaves the screen below active) and `hide_below` (`true` stops drawing and updating the screens under this one once its enter transition is over, and shows them again as soon as it is popped; `false` keeps them; left out, the screens under stay out of the way by themselves when this screen takes input and paints an opaque page (`html` or `body` with a solid background that is not faded) over the whole stack, which a see-through or smaller screen never does). Returns the new screen's view. A key of `options` that is none of these two prints a warning that names it and the one it is probably meant to be (`hide_bellow` for `hide_below`); the option is ignored.
 
 <a id="method-replace"></a>
 ### [HtmlView](HTML-CSS-UI-Class-HtmlView) replace(screen: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {})
 
-Pops the top screen and pushes `screen` in its place; the screen below stays covered throughout.
+Pops the top screen and pushes `screen` in its place; the screen below stays covered throughout. `options` are those of [`push`](#method-push), and a misspelt key is warned about the same way.
 
 <a id="method-route-action"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) route_action(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), pressed: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true, strength: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 1.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) route_action(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), pressed: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true, strength: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 1.0, echo: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, player: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0)
 
 Routes an action as if the player pressed or released it, top screen first. A `ui_cancel` press that nothing handled goes back ([`back`](#method-back)) when [`handle_back`](#property-handle-back) is set. The stack does this for the input events it receives; call it to drive the stack from script.
 

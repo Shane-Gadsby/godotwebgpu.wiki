@@ -66,6 +66,9 @@ The surface faces `+Z` (the side to look at), is one sided unless [`double_sided
 | [HtmlView](HTML-CSS-UI-Class-HtmlView) | [get_view](#method-get-view)() const |
 | void | [grab_focus](#method-grab-focus)() |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_focus](#method-has-focus)() const |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_gamepad_input](#method-has-gamepad-input)() const |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_mipmaps](#method-has-mipmaps)() const |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_mouse_input](#method-has-mouse-input)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_on_screen](#method-is-on-screen)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_pointer_inside](#method-is-pointer-inside)(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) const |
 | void | [load_html_string](#method-load-html-string)(html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), base_path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
@@ -238,7 +241,7 @@ Whether a press on the panel calls [`grab_focus`](#method-grab-focus), and a cli
 <a id="property-gamepad-input"></a>
 ### gamepad_input: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
 
-Accessors: `set_gamepad_input(value)`, `has_gamepad_input()`
+Accessors: `set_gamepad_input(value)`, `is_gamepad_input()`
 
 Whether a focused panel gets key, joypad and action events.
 
@@ -266,14 +269,14 @@ The most redraws per second. A change that comes sooner waits. `0` is unlimited.
 <a id="property-mipmaps"></a>
 ### mipmaps: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
 
-Accessors: `set_mipmaps(value)`, `has_mipmaps()`
+Accessors: `set_mipmaps(value)`, `is_mipmaps()`
 
 Whether the surface samples a mipmapped copy of the page (see the class description).
 
 <a id="property-mouse-input"></a>
 ### mouse_input: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
 
-Accessors: `set_mouse_input(value)`, `has_mouse_input()`
+Accessors: `set_mouse_input(value)`, `is_mouse_input()`
 
 Whether the mouse is read through the camera. Other pointers are unaffected.
 
@@ -425,6 +428,21 @@ Sends key, joypad and action events to the page, and focuses its first element w
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) has_focus() const
 
 Whether the page has the keyboard and gamepad.
+
+<a id="method-has-gamepad-input"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) has_gamepad_input() const
+
+Old name of `is_gamepad_input()`.
+
+<a id="method-has-mipmaps"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) has_mipmaps() const
+
+Old name of `is_mipmaps()`.
+
+<a id="method-has-mouse-input"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) has_mouse_input() const
+
+Old name of `is_mouse_input()`.
 
 <a id="method-is-on-screen"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_on_screen() const

@@ -1,7 +1,5 @@
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-**Experimental:** this class may be changed or removed in future versions.
-
 Drives an [HtmlView](HTML-CSS-UI-Class-HtmlView) the way a player does, for a game's own tests.
 
 ## Description
@@ -21,18 +19,21 @@ func test_play_button_starts_the_game():
     assert_true(ui.compare_golden("res://tests/golden/hud.png", 0.001))
 ```
 
+A target is a CSS selector, an [HtmlElement](HTML-CSS-UI-Class-HtmlElement), or a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) `{"role": "button", "name": "Buy"}`: the first element the accessibility tree gives that role and that accessible name (the whole name; add `"contains": true` for a part of it). A role and a name say what a player sees and survive a change of markup. [`wait_for`](#method-wait-for) takes the same three kinds of condition, and [HtmlUIRecorder](HTML-CSS-UI-Class-HtmlUIRecorder) writes scripts that use them.
+
 Layout, style, DOM, events and input run `--headless`, from [`from_html`](#method-from-html) or a view in a scene. Pictures need a window ([`capture`](#method-capture)); on a build server run the tests under `xvfb-run` with a real or software Vulkan device.
 
 ## Methods
 
 | Returns | Method |
 | --- | --- |
-| void | [advance](#method-advance)(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
+| void | [advance](#method-advance)(msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_attribute](#method-assert-attribute)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_exists](#method-assert-exists)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), count: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = -1) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_focused](#method-assert-focused)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_missing](#method-assert-missing)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_rect](#method-assert-rect)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), expected: [Rect2](https://docs.godotengine.org/en/stable/classes/class_rect2.html), tolerance: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.5) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_screen](#method-assert-screen)(document: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_shown_text](#method-assert-shown-text)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), contains: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_style](#method-assert-style)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [assert_text](#method-assert-text)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), contains: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
@@ -42,11 +43,12 @@ Layout, style, DOM, events and input run `--headless`, from [`from_html`](#metho
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [cancel](#method-cancel)() |
 | [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) | [capture](#method-capture)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | void | [clear_failures](#method-clear-failures)() |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [click](#method-click)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), button: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 1) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [click](#method-click)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), button: `MouseButton` = 1) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [compare_golden](#method-compare-golden)(golden_path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), tolerance: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0, target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [compare_image_golden](#method-compare-image-golden)(image: [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), golden_path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), tolerance: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0) |
 | [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [count](#method-count)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [HtmlUITester](HTML-CSS-UI-Class-HtmlUITester) | [create](#method-create)(view: [HtmlView](HTML-CSS-UI-Class-HtmlView)) static |
+| [HtmlUITester](HTML-CSS-UI-Class-HtmlUITester) | [create_for_stack](#method-create-for-stack)(stack: [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)) static |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [diff_images](#method-diff-images)(expected: [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), actual: [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), channel_threshold: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.01) static |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [double_click](#method-double-click)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [drag](#method-drag)(from: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), to: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), steps: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 8) |
@@ -65,6 +67,7 @@ Layout, style, DOM, events and input run `--headless`, from [`from_html`](#metho
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_output_dir](#method-get-output-dir)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [get_print_failures](#method-get-print-failures)() const |
 | [Rect2](https://docs.godotengine.org/en/stable/classes/class_rect2.html) | [get_rect](#method-get-rect)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_screen](#method-get-screen)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_shown_text](#method-get-shown-text)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [get_strict_hit_test](#method-get-strict-hit-test)() const |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_time](#method-get-time)() const |
@@ -73,34 +76,37 @@ Layout, style, DOM, events and input run `--headless`, from [`from_html`](#metho
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [hover](#method-hover)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_deterministic](#method-is-deterministic)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [pick_up](#method-pick-up)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [press_action](#method-press-action)(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), hold_seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [press_action](#method-press-action)(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), hold_msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0, player: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [press_key](#method-press-key)(keycode: `Key`, shift: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, ctrl: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, alt: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [put_down](#method-put-down)() |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [query](#method-query)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] | [query_all](#method-query-all)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [query_selector](#method-query-selector)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] | [query_selector_all](#method-query-selector-all)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [scroll](#method-scroll)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [scroll_into_view](#method-scroll-into-view)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | void | [set_channel_threshold](#method-set-channel-threshold)(threshold: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [set_deterministic](#method-set-deterministic)(deterministic: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
-| void | [set_frame_time](#method-set-frame-time)(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
+| void | [set_frame_time](#method-set-frame-time)(msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [set_output_dir](#method-set-output-dir)(dir: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [set_print_failures](#method-set-print-failures)(print: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
 | void | [set_strict_hit_test](#method-set-strict-hit-test)(strict: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
 | void | [set_update_goldens](#method-set-update-goldens)(update: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
 | void | [set_view](#method-set-view)(view: [HtmlView](HTML-CSS-UI-Class-HtmlView)) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [settle](#method-settle)(max_seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 10.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [settle](#method-settle)(max_msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 10000.0) |
 | void | [step](#method-step)(delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = -1.0) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [type_text](#method-type-text)(text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_for](#method-wait-for)(condition: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_for_text](#method-wait-for-text)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_until_gone](#method-wait-until-gone)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_for](#method-wait-for)(condition: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_for_screen](#method-wait-for-screen)(document: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_for_text](#method-wait-for-text)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [wait_until_gone](#method-wait-until-gone)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0) |
 
 ## Method Descriptions
 
 <a id="method-advance"></a>
-### void advance(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
+### void advance(msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-Runs frames until `seconds` have passed. A transition of one second is at its end after `advance(1.0)`, whatever the machine's speed.
+Runs frames until `msec` milliseconds have passed. A transition of one second is at its end after `advance(1000)`, whatever the machine's speed.
 
 <a id="method-assert-attribute"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) assert_attribute(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -126,6 +132,11 @@ Whether nothing matches `selector`.
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) assert_rect(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), expected: [Rect2](https://docs.godotengine.org/en/stable/classes/class_rect2.html), tolerance: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.5)
 
 Whether the border box of `target` is `expected`, give or take `tolerance` pixels.
+
+<a id="method-assert-screen"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) assert_screen(document: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Whether the top screen of the stack ([`create_for_stack`](#method-create-for-stack)) is `document`: the end of its document path, or its node name when it has none. On a tester made for a view, the view's own document or name.
 
 <a id="method-assert-shown-text"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) assert_shown_text(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), expected: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), contains: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false)
@@ -173,7 +184,7 @@ The picture of the whole view, or of `target`, as the window drew it. Needs the 
 Forgets the failures.
 
 <a id="method-click"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) click(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), button: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 1)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) click(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), button: `MouseButton` = 1)
 
 Scrolls `target` into view and clicks its center: `mousemove`, press, a frame, release, a frame. `button` is 1 (left), 2 (right) or 3 (middle). Fails like [`hover`](#method-hover). With [`set_strict_hit_test`](#method-set-strict-hit-test) off, the click goes to whatever is on top.
 
@@ -196,6 +207,11 @@ How many elements match `selector`.
 ### [HtmlUITester](HTML-CSS-UI-Class-HtmlUITester) create(view: [HtmlView](HTML-CSS-UI-Class-HtmlView)) static
 
 Makes a tester for `view`. The tester takes over the view's clock ([`HtmlView.set_manual_clock`](HTML-CSS-UI-Class-HtmlView#method-set-manual-clock)), so animations, transitions and held presses move only when the tester steps them, and stops the caret blinking. The view stays the caller's.
+
+<a id="method-create-for-stack"></a>
+### [HtmlUITester](HTML-CSS-UI-Class-HtmlUITester) create_for_stack(stack: [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)) static
+
+Makes a tester for a whole [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack): it drives whichever screen is on top, so a script can open and close screens and go on with the next one ([`wait_for_screen`](#method-wait-for-screen) waits for it). [`press_action`](#method-press-action) reaches the stack the way a player's button does, so a `ui_cancel` goes back. The clock works as in [`create`](#method-create). This is what a script written by [HtmlUIRecorder](HTML-CSS-UI-Class-HtmlUIRecorder) on a stack plays on.
 
 <a id="method-diff-images"></a>
 ### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) diff_images(expected: [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), actual: [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), channel_threshold: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.01) static
@@ -287,6 +303,11 @@ Whether failures are printed.
 
 The border box of `target` (a selector or an [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) in the view's coordinates, scroll applied, where it is drawn: the box of its corners with every transform and perspective applied (what `getBoundingClientRect()` reports). [`click`](#method-click) and [`hover`](#method-hover) aim at the center of the part of this box inside the view.
 
+<a id="method-get-screen"></a>
+### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_screen() const
+
+What the top screen is called to [`wait_for_screen`](#method-wait-for-screen): its document path, or its node name when it has none. For a tester of a single view, the view's own.
+
 <a id="method-get-shown-text"></a>
 ### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_shown_text(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
 
@@ -300,7 +321,7 @@ Whether the hit test is strict.
 <a id="method-get-time"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_time() const
 
-Seconds the tester has advanced the view by since it started.
+Milliseconds the tester has advanced the view by since it started.
 
 <a id="method-get-update-goldens"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) get_update_goldens() const
@@ -328,9 +349,9 @@ Whether the tester is deterministic.
 The keyboard and gamepad way to start a drag ([`HtmlView.pick_up`](HTML-CSS-UI-Class-HtmlView#method-pick-up)).
 
 <a id="method-press-action"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) press_action(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), hold_seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) press_action(action: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), hold_msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 0.0, player: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0)
 
-Presses the action as the player does ([InputEventAction](https://docs.godotengine.org/en/stable/classes/class_inputeventaction.html) through the view's input), runs `hold_seconds` of frames, and releases it: `action` events, the focused element's activation (`ui_accept` clicks it, or starts its hold-to-confirm) and a modal dialog's cancel all happen. For hold-to-confirm, pass the hold time.
+Presses the action as the player does ([InputEventAction](https://docs.godotengine.org/en/stable/classes/class_inputeventaction.html) through the view's input), runs `hold_msec` milliseconds of frames, and releases it: `action` events, the focused element's activation (`ui_accept` clicks it, or starts its hold-to-confirm) and a modal dialog's cancel all happen. For hold-to-confirm, pass the hold time. With a `player` from 1 to 7 the press is that player's pad ([`HtmlView.set_player_device`](HTML-CSS-UI-Class-HtmlView#method-set-player-device)): its own focus moves and its own `action` events run, and the first player's focus does not. [HtmlUIRecorder](HTML-CSS-UI-Class-HtmlUIRecorder) writes the player of a pad that belongs to one.
 
 <a id="method-press-key"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) press_key(keycode: `Key`, shift: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, ctrl: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false, alt: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false)
@@ -345,10 +366,20 @@ Drops what [`pick_up`](#method-pick-up) carries.
 <a id="method-query"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) query(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-The first element matching the CSS `selector`, or `null`.
+Old name of [`query_selector`](#method-query-selector).
 
 <a id="method-query-all"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] query_all(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Old name of [`query_selector_all`](#method-query-selector-all).
+
+<a id="method-query-selector"></a>
+### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) query_selector(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+The first element matching the CSS `selector`, or `null`.
+
+<a id="method-query-selector-all"></a>
+### [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] query_selector_all(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 Every element matching `selector`, in document order.
 
@@ -373,9 +404,9 @@ How far a color channel may be off (0 to 1) before the pixel counts as different
 On by default: the caret does not blink and time moves only by the tester's frames. Off, the caret blinks as it does for a player.
 
 <a id="method-set-frame-time"></a>
-### void set_frame_time(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
+### void set_frame_time(msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-The length of one frame the clock steps by. The default is 1/60 s.
+The length of one frame the clock steps by. In milliseconds; the default is 1/60 s (`16.667`).
 
 <a id="method-set-output-dir"></a>
 ### void set_output_dir(dir: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -403,14 +434,14 @@ Whether [`compare_golden`](#method-compare-golden) writes the golden instead of 
 Points the tester at another [HtmlView](HTML-CSS-UI-Class-HtmlView).
 
 <a id="method-settle"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) settle(max_seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 10.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) settle(max_msec: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 10000.0)
 
-Runs frames until nothing animates any more, or `max_seconds` have passed. `false` when something still runs (an infinite animation): a golden of such a page is then taken at a fixed time, which is still repeatable.
+Runs frames until nothing animates any more, or `max_msec` milliseconds have passed. `false` when something still runs (an infinite animation): a golden of such a page is then taken at a fixed time, which is still repeatable.
 
 <a id="method-step"></a>
 ### void step(delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = -1.0)
 
-Runs one frame of `delta` seconds (a negative value is the frame time): transitions, animations, held presses, drags, the update.
+Runs one frame of `delta` milliseconds (a negative value is the frame time): transitions, animations, held presses, drags, the update.
 
 <a id="method-type-text"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) type_text(text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null)
@@ -418,17 +449,22 @@ Runs one frame of `delta` seconds (a negative value is the frame time): transiti
 Types `text` with key events into what has focus; with `target`, focuses it first. `false` when nothing has focus.
 
 <a id="method-wait-for"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_for(condition: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_for(condition: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0)
 
-Runs frames until `condition` holds, up to `timeout` seconds of the tester's clock. A selector holds when it matches a visible element; a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) holds when it returns `true`. `false` on a timeout, with what was waited for in [`get_last_error`](#method-get-last-error). The clock is virtual, so a three second wait takes no real time.
+Runs frames until `condition` holds, up to `timeout` milliseconds of the tester's clock. A selector or a `{"role", "name"}` [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) holds when it matches a visible element; a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) holds when it returns `true`. `false` on a timeout, with what was waited for in [`get_last_error`](#method-get-last-error). The clock is virtual, so a three second wait takes no real time.
+
+<a id="method-wait-for-screen"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_for_screen(document: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0)
+
+Runs frames until the top screen of the stack ([`create_for_stack`](#method-create-for-stack)) is `document` (the end of its document path, or its node name when it has none) and has finished entering, up to `timeout` milliseconds of the tester's clock. `false` on a timeout, with the screen that was on top in [`get_last_error`](#method-get-last-error). Fails at once on a tester that was not made for a stack.
 
 <a id="method-wait-for-text"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_for_text(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_for_text(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), text: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0)
 
 Runs frames until the first element matching `selector` holds `text`.
 
 <a id="method-wait-until-gone"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_until_gone(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5.0)
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) wait_until_gone(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), timeout: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = 5000.0)
 
 Runs frames until nothing visible matches `selector`.
 

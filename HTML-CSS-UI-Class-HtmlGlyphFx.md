@@ -34,14 +34,14 @@ What [`HtmlTextEffect._process_glyph`](HTML-CSS-UI-Class-HtmlTextEffect#method--
 
 Accessors: `get_age()`
 
-Seconds since the glyph was shown: the same as [`elapsed`](#property-elapsed) without a typewriter, and since the typewriter showed it with one.
+Milliseconds since the glyph was shown: the same as [`elapsed`](#property-elapsed) without a typewriter, and since the typewriter showed it with one.
 
 <a id="property-args"></a>
 ### args: [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) = `[]`
 
 Accessors: `get_args()`
 
-The numbers after the effect's name in the style sheet: for `-godot-text-effect: shimmer(4, 0.5)`, `[4.0, 0.5]`. Lengths are in px and times in seconds.
+The numbers after the effect's name in the style sheet: for `-godot-text-effect: shimmer(4, 0.5)`, `[4.0, 0.5]`. Lengths are in px and times in milliseconds (`0.5s` and `500ms` both arrive as `500`); a bare number is as written.
 
 <a id="property-color"></a>
 ### color: [Color](https://docs.godotengine.org/en/stable/classes/class_color.html) = `Color(1, 1, 1, 1)`
@@ -62,7 +62,7 @@ How many glyphs the element's text has.
 
 Accessors: `get_elapsed()`
 
-Seconds since the element's text appeared (or [`HtmlElement.typewriter_restart`](HTML-CSS-UI-Class-HtmlElement#method-typewriter-restart) was called).
+Milliseconds since the element's text appeared (or [`HtmlElement.typewriter_restart`](HTML-CSS-UI-Class-HtmlElement#method-typewriter-restart) was called).
 
 <a id="property-index"></a>
 ### index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`

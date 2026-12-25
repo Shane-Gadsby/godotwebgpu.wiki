@@ -54,10 +54,15 @@ Everything the engine keeps lives in the view, so an animation goes on when the 
 
 ## Signals
 
+<a id="signal-canceled"></a>
+### canceled(animation: [HtmlAnimation](HTML-CSS-UI-Class-HtmlAnimation))
+
+Emitted when the animation is canceled.
+
 <a id="signal-cancelled"></a>
 ### cancelled(animation: [HtmlAnimation](HTML-CSS-UI-Class-HtmlAnimation))
 
-Emitted when the animation is canceled.
+Old name of [`canceled`](#signal-canceled).
 
 <a id="signal-finished"></a>
 ### finished(animation: [HtmlAnimation](HTML-CSS-UI-Class-HtmlAnimation))

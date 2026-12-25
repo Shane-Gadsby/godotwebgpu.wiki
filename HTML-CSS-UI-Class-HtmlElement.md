@@ -4,7 +4,7 @@ A script handle to one element of an [HtmlView](HTML-CSS-UI-Class-HtmlView).
 
 ## Description
 
-The same element always gives the same handle object while it is alive. Methods on a removed element print an error; the mutating ones ([`set_attribute`](#method-set-attribute), [`add_class`](#method-add-class), [`set_style`](#method-set-style) and similar) do nothing silently, so a timer that fires after its element was removed is harmless. [`get_children`](#method-get-children) and the sibling methods list elements only.
+The same element always gives the same handle object while it is alive. Methods on a removed element print an error; the mutating ones ([`set_attribute`](#method-set-attribute), [`add_class`](#method-add-class), [`set_style`](#method-set-style) and similar) do nothing, so a timer that fires after its element was removed is harmless, and print one warning (about the first such call of each method, however often it repeats) that names the call and says to check [`is_valid`](#method-is-valid) first. [`get_children`](#method-get-children) and the sibling methods list elements only.
 
 ## Properties
 
@@ -12,13 +12,21 @@ The same element always gives the same handle object while it is alive. Methods 
 | --- | --- | --- |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [checked](#property-checked) |  |
 | [HtmlCss](HTML-CSS-UI-Class-HtmlCss) | [css](#property-css) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [current_time](#property-current-time) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [frame](#property-frame) |  |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [fullscreen](#property-fullscreen) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [inner_html](#property-inner-html) |  |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [model](#property-model) |  |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [muted](#property-muted) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [outer_html](#property-outer-html) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [playback_rate](#property-playback-rate) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [popover](#property-popover) |  |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [preserves_pitch](#property-preserves-pitch) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [progress](#property-progress) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [return_value](#property-return-value) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [text_content](#property-text-content) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [value](#property-value) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [volume](#property-volume) |  |
 
 ## Methods
 
@@ -36,6 +44,7 @@ The same element always gives the same handle object while it is alive. Methods 
 | void | [close](#method-close)(return_value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [closest](#method-closest)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [dispatch_event](#method-dispatch-event)(event: [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [fire_state_machine_event](#method-fire-state-machine-event)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [focus](#method-focus)() |
 | void | [follow](#method-follow)(target: [Object](https://docs.godotengine.org/en/stable/classes/class_object.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
 | [HtmlAnimation](HTML-CSS-UI-Class-HtmlAnimation)[] | [get_animations](#method-get-animations)(subtree: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) const |
@@ -49,9 +58,10 @@ The same element always gives the same handle object while it is alive. Methods 
 | [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [get_client_size](#method-get-client-size)() const |
 | [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) | [get_component](#method-get-component)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_computed_style](#method-get-computed-style)(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
+| [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [get_computed_styles](#method-get-computed-styles)() |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_current_frame](#method-get-current-frame)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_current_src](#method-get-current-src)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_current_time](#method-get-current-time)() const |
+| [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_default_computed_properties](#method-get-default-computed-properties)() |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_duration](#method-get-duration)() const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_files](#method-get-files)() const |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_first_child](#method-get-first-child)() const |
@@ -59,20 +69,23 @@ The same element always gives the same handle object while it is alive. Methods 
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_frame_rate](#method-get-frame-rate)() const |
 | [HtmlView](HTML-CSS-UI-Class-HtmlView) | [get_frame_view](#method-get-frame-view)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_id](#method-get-id)() const |
+| [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)[] | [get_inherited_declarations](#method-get-inherited-declarations)() |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_last_child](#method-get-last-child)() const |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)[] | [get_markers](#method-get-markers)() const |
+| [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)[] | [get_matched_declarations](#method-get-matched-declarations)() |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_next_sibling](#method-get-next-sibling)() const |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_parent](#method-get-parent)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_playback_rate](#method-get-playback-rate)() const |
+| [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_part_computed_style](#method-get-part-computed-style)(part: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [get_preserves_pitch](#method-get-preserves-pitch)() const |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_previous_sibling](#method-get-previous-sibling)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_progress](#method-get-progress)() const |
+| [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [get_scroll_offset](#method-get-scroll-offset)() const |
 | [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [get_scroll_position](#method-get-scroll-position)() const |
 | [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [get_scroll_size](#method-get-scroll-size)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_selected_text](#method-get-selected-text)() const |
 | [Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html) | [get_selection_range](#method-get-selection-range)() const |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [get_shader_parameter](#method-get-shader-parameter)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_state_machine_ids](#method-get-state-machine-ids)() const |
+| [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [get_state_machine_input](#method-get-state-machine-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [get_state_machine_inputs](#method-get-state-machine-inputs)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_state_machine_state](#method-get-state-machine-state)() const |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_state_machine_status](#method-get-state-machine-status)() const |
@@ -84,18 +97,18 @@ The same element always gives the same handle object while it is alive. Methods 
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_validation_message](#method-get-validation-message)() const |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [get_validity](#method-get-validity)() const |
 | [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) | [get_video_player](#method-get-video-player)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_volume](#method-get-volume)() const |
+| [Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html) | [get_virtual_range](#method-get-virtual-range)() const |
+| [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [get_virtual_row](#method-get-virtual-row)(index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_attribute](#method-has-attribute)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_class](#method-has-class)(class_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_ended](#method-has-ended)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [has_pointer_capture](#method-has-pointer-capture)(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) const |
 | void | [hide_popover](#method-hide-popover)() |
+| void | [insert_adjacent_html](#method-insert-adjacent-html)(position: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [insert_before](#method-insert-before)(child: [HtmlElement](HTML-CSS-UI-Class-HtmlElement), reference: [HtmlElement](HTML-CSS-UI-Class-HtmlElement)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_following](#method-is-following)() const |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_fullscreen](#method-is-fullscreen)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_inert](#method-is-inert)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_modal](#method-is-modal)() const |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_muted](#method-is-muted)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_open](#method-is-open)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_paused](#method-is-paused)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_popover_open](#method-is-popover-open)() const |
@@ -103,48 +116,56 @@ The same element always gives the same handle object while it is alive. Methods 
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_typewriter_running](#method-is-typewriter-running)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_typewriter_waiting](#method-is-typewriter-waiting)() const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_valid](#method-is-valid)() const |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [load_state_machine](#method-load-state-machine)(id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [load_state_machine_data](#method-load-state-machine-data)(json: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [matches](#method-matches)(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
+| void | [notify_bound_changed](#method-notify-bound-changed)(attribute: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
 | void | [notify_changed](#method-notify-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "") |
 | void | [notify_list_changed](#method-notify-list-changed)(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| void | [on_draw](#method-on-draw)(callback: [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [override_state_machine_state](#method-override-state-machine-state)(state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), tick: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
 | void | [pause](#method-pause)() |
 | void | [play](#method-play)() |
 | [CanvasItemMotion](https://docs.godotengine.org/en/stable/classes/class_canvasitemmotion.html) | [play_effect](#method-play-effect)(effect: [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [play_sound](#method-play-sound)(event: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [play_ui_sound_for](#method-play-ui-sound-for)(event: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| void | [post_pointer_event](#method-post-pointer-event)(kind: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)) |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement) | [query_selector](#method-query-selector)(selectors: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] | [query_selector_all](#method-query-selector-all)(selectors: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
+| void | [queue_draw](#method-queue-draw)() |
+| void | [queue_redraw](#method-queue-redraw)() |
 | void | [release_pointer_capture](#method-release-pointer-capture)(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) |
 | void | [remove](#method-remove)() |
 | void | [remove_attribute](#method-remove-attribute)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [remove_class](#method-remove-class)(class_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [remove_event_listener](#method-remove-event-listener)(type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), callback: [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html), capture: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
-| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [report_validity](#method-report-validity)() const |
-| void | [request_submit](#method-request-submit)() const |
-| void | [reset_form](#method-reset-form)() const |
-| void | [scroll_by](#method-scroll-by)(delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [report_validity](#method-report-validity)() |
+| void | [request_submit](#method-request-submit)() |
+| void | [reset_form](#method-reset-form)() |
+| void | [reset_state_machine_input](#method-reset-state-machine-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| void | [scroll_by](#method-scroll-by)(delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0) |
 | void | [scroll_into_view](#method-scroll-into-view)() |
-| void | [scroll_to](#method-scroll-to)(position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0) |
+| void | [scroll_to](#method-scroll-to)(position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [scroll_to_index](#method-scroll-to-index)(index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html), align: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "start") |
 | void | [set_attribute](#method-set-attribute)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [set_canvas_texture](#method-set-canvas-texture)(texture: [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)) |
 | void | [set_canvas_viewport](#method-set-canvas-viewport)(viewport: [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html), resize_to_box: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false) |
 | void | [set_current_frame](#method-set-current-frame)(frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
-| void | [set_current_time](#method-set-current-time)(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [set_custom_validity](#method-set-custom-validity)(message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | void | [set_files](#method-set-files)(paths: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), emit_events: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true) |
-| void | [set_fullscreen](#method-set-fullscreen)(fullscreen: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_marker](#method-set-marker)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
-| void | [set_muted](#method-set-muted)(muted: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
-| void | [set_playback_rate](#method-set-playback-rate)(rate: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [set_pointer_capture](#method-set-pointer-capture)(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) |
-| void | [set_preserves_pitch](#method-set-preserves-pitch)(preserves: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)) |
-| void | [set_progress](#method-set-progress)(progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
+| void | [set_scroll_offset](#method-set-scroll-offset)(offset: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_segment](#method-set-segment)(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [set_selection_range](#method-set-selection-range)(start: [int](https://docs.godotengine.org/en/stable/classes/class_int.html), end: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) |
 | void | [set_shader_parameter](#method-set-shader-parameter)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_state_machine_input](#method-set-state-machine-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
+| void | [set_state_machine_open_url_policy](#method-set-state-machine-open-url-policy)(whitelist: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), require_user_interaction: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true) |
 | void | [set_style](#method-set-style)(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
-| void | [set_volume](#method-set-volume)(volume: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [show](#method-show)() |
 | void | [show_modal](#method-show-modal)() |
 | void | [show_popover](#method-show-popover)(source: [HtmlElement](HTML-CSS-UI-Class-HtmlElement) = null) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [start_state_machine](#method-start-state-machine)() |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [state_machine_fire](#method-state-machine-fire)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [state_machine_get_input](#method-state-machine-get-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [state_machine_load](#method-state-machine-load)(id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
@@ -157,6 +178,7 @@ The same element always gives the same handle object while it is alive. Methods 
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [state_machine_start](#method-state-machine-start)() |
 | void | [state_machine_stop](#method-state-machine-stop)() |
 | void | [stop_following](#method-stop-following)() |
+| void | [stop_state_machine](#method-stop-state-machine)() |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [toggle_class](#method-toggle-class)(class_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), force: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [toggle_popover](#method-toggle-popover)(force: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null, source: [HtmlElement](HTML-CSS-UI-Class-HtmlElement) = null) |
 | [CanvasItemMotion](https://docs.godotengine.org/en/stable/classes/class_canvasitemmotion.html) | [translate_to](#method-translate-to)(target: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = {}) |
@@ -183,6 +205,27 @@ Accessors: `set_css(value)`, `get_css()`
 
 The element's CSS properties as Object properties, for [Tween](https://docs.godotengine.org/en/stable/classes/class_tween.html) and [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html): `tween_property(element, "css:opacity", 0.0, 0.3)`. See [HtmlCss](HTML-CSS-UI-Class-HtmlCss). Also reachable as `css/<property>` and `style/<property>` on the element itself.
 
+<a id="property-current-time"></a>
+### current_time: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_current_time(value)`, `get_current_time()`
+
+The position of a video, audio or Lottie element, in milliseconds. Setting it seeks.
+
+<a id="property-frame"></a>
+### frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_frame(value)`, `get_frame()`
+
+Returns the frame a `<lottie>` (or an `<img>` of a `.json` Lottie file) shows, as a frame of the animation (0 is its first). During playback that is a whole frame; after [`set_current_frame`](#method-set-current-frame) it is the exact one asked for. 0 when no animation is loaded.
+
+<a id="property-fullscreen"></a>
+### fullscreen: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
+
+Accessors: `set_fullscreen(value)`, `is_fullscreen()`
+
+Whether a video element fills the screen.
+
 <a id="property-inner-html"></a>
 ### inner_html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
 
@@ -197,6 +240,13 @@ Accessors: `set_model(value)`, `get_model()`
 
 A model for the bindings of this element's descendants, taking the place of the view's [`HtmlView.model`](HTML-CSS-UI-Class-HtmlView#property-model) there (and of nothing for the element's own attributes, which belong to the scope around it). A component element already uses its script object as the model of its template; setting this on it overrides that. Set it to `null` to remove it. Its bindings are re-read when it is set.
 
+<a id="property-muted"></a>
+### muted: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
+
+Accessors: `set_muted(value)`, `is_muted()`
+
+Whether a video or audio element is silent.
+
 <a id="property-outer-html"></a>
 ### outer_html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
 
@@ -204,12 +254,33 @@ Accessors: `get_outer_html()`
 
 The HTML of the element itself, including its tag, its attributes, and its content, as text. Read-only.
 
+<a id="property-playback-rate"></a>
+### playback_rate: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_playback_rate(value)`, `get_playback_rate()`
+
+How fast a video, audio or Lottie element plays: `1` is its own speed.
+
 <a id="property-popover"></a>
 ### popover: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
 
 Accessors: `set_popover(value)`, `get_popover()`
 
 The popover kind of the element: `"auto"` (light dismiss, Escape or ui_cancel closes it, opening another unrelated one closes it), `"hint"` (a tooltip: opening one closes the other hints, not the auto popovers), `"manual"` (only the script closes it) or `""` for none. Sets the `popover` attribute; an empty string or `"none"` removes it.
+
+<a id="property-preserves-pitch"></a>
+### preserves_pitch: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
+
+Accessors: `set_preserves_pitch(value)`, `is_preserves_pitch()`
+
+Returns `preservesPitch` of a `<video>`: `true` (the default, as in a browser) when its audio keeps its pitch at a [`playback_rate`](#property-playback-rate) other than 1. See [`preserves_pitch`](#property-preserves-pitch).
+
+<a id="property-progress"></a>
+### progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_progress(value)`, `get_progress()`
+
+Where a Lottie element is in its animation, from `0` to `1`. Setting it seeks.
 
 <a id="property-return-value"></a>
 ### return_value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)
@@ -232,6 +303,13 @@ Accessors: `set_value(value)`, `get_value()`
 
 The live value of a form control. For `input` and `textarea` it is the text (and is also what the `value` attribute or the textarea's text content holds); for a range it is the sanitized number; for a `select` it is the value of the selected option. Setting it does not fire `input` or `change`.
 
+<a id="property-volume"></a>
+### volume: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_volume(value)`, `get_volume()`
+
+The volume of a video or audio element, from `0` to `1`.
+
 ## Method Descriptions
 
 <a id="method-add-class"></a>
@@ -242,7 +320,7 @@ Adds `class_name` to the element's `class` attribute. Does nothing if the elemen
 <a id="method-add-event-listener"></a>
 ### void add_event_listener(type: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), callback: [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html), capture: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false)
 
-Adds a listener; the callable receives an [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent) unless it takes no arguments.
+Adds a listener; the callable receives an [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent) unless it takes no arguments. `type` is the event's name as the page's `on:` attributes spell it (`"click"`, `"pointerdown"`, and so on), or the name of a custom event that a script sends with [`dispatch_event`](#method-dispatch-event). A name that no event of the engine has but that is one slip away from one that does (`"clck"`, `"Click"`, `"onclick"`) prints a warning with the name that was probably meant, once; the listener is added all the same, so a custom event with a similar name still works. A name that is near no known one, such as `"inventory-full"` or `"clicked"`, is taken as a custom event and is not warned about.
 
 <a id="method-animate"></a>
 ### [HtmlAnimation](HTML-CSS-UI-Class-HtmlAnimation) animate(keyframes: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), options: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null)
@@ -284,7 +362,7 @@ burst(preload("res://steam.tscn"))
 
 `look` is `"sparkle"`, `"confetti"`, `"puff"` or `"coins"`, or a [PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html) with [CPUParticles2D](https://docs.godotengine.org/en/stable/classes/class_cpuparticles2d.html) or [GPUParticles2D](https://docs.godotengine.org/en/stable/classes/class_gpuparticles2d.html) nodes, each of which plays once.
 
-For the built-in looks, `options` can have `count` (by default more for a larger area), `colors` (a [PackedColorArray](https://docs.godotengine.org/en/stable/classes/class_packedcolorarray.html)), `texture`, `duration` (seconds or `"800ms"`), `strength` and `size` (factors), `direction` and `spread` (degrees).
+For the built-in looks, `options` can have `count` (by default more for a larger area), `colors` (a [PackedColorArray](https://docs.godotengine.org/en/stable/classes/class_packedcolorarray.html)), `texture`, `duration` (milliseconds, or a string such as `"0.8s"`), `strength` and `size` (factors), `direction` and `spread` (degrees).
 
 Returns the node, which stays where it started, or `null` if the user has asked their system for less motion.
 
@@ -317,6 +395,11 @@ Returns the nearest element, starting with this one and going up through its anc
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) dispatch_event(event: [HtmlEvent](HTML-CSS-UI-Class-HtmlEvent))
 
 Dispatches an event; returns `false` if a listener called [`HtmlEvent.prevent_default`](HTML-CSS-UI-Class-HtmlEvent#method-prevent-default).
+
+<a id="method-fire-state-machine-event"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) fire_state_machine_event(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Fires an Event input, which a transition with an Event guard waits for, and looks for the transition. `false` when there is no Event input of that name.
 
 <a id="method-focus"></a>
 ### void focus()
@@ -417,25 +500,30 @@ The script instance of a component element, or `null` when the element is not a 
 
 Returns the computed value serialized like `getComputedStyle()`. Runs a pending update first.
 
+<a id="method-get-computed-styles"></a>
+### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) get_computed_styles()
+
+Returns the computed values of every supported CSS property of this element, as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) from property name to value text. Properties that have no value text are left out. Applies pending changes to the page first. Prints an error and returns an empty dictionary if the element is not valid.
+
 <a id="method-get-current-frame"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_current_frame() const
 
-Returns the frame a `<lottie>` (or an `<img>` of a `.json` Lottie file) shows, as a frame of the animation (0 is its first). During playback that is a whole frame; after [`set_current_frame`](#method-set-current-frame) it is the exact one asked for. 0 when no animation is loaded.
+Old name of [`frame`](#property-frame).
 
 <a id="method-get-current-src"></a>
 ### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_current_src() const
 
 For a `<video>`: `currentSrc`, the file that plays, as written. It is the `src` attribute, or when there is none the first `<source>` child whose `media` query holds, whose `type` the engine can play and whose file loads. The choice is made once, when the video is first given its sources, as in a browser. Empty when none could be played.
 
-<a id="method-get-current-time"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_current_time() const
+<a id="method-get-default-computed-properties"></a>
+### [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) get_default_computed_properties()
 
-Returns the playback position of a `<video>` or `<lottie>`, in seconds (into the segment for an animation).
+Returns the names of the CSS properties of this element whose computed value is the initial value, which a tool such as the Computed pane can hide. Applies pending changes to the page first. Prints an error and returns an empty array if the element is not valid.
 
 <a id="method-get-duration"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_duration() const
 
-Returns the length of a `<video>` or `<lottie>` (its segment) in seconds, or 0 when none is loaded.
+Returns the length of a `<video>` or `<lottie>` (its segment) in milliseconds, or 0 when none is loaded.
 
 <a id="method-get-files"></a>
 ### [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) get_files() const
@@ -467,6 +555,11 @@ Returns the [HtmlView](HTML-CSS-UI-Class-HtmlView) an `<iframe>` shows its docum
 
 The `id` attribute.
 
+<a id="method-get-inherited-declarations"></a>
+### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)[] get_inherited_declarations()
+
+Returns the declarations this element inherits from its ancestors, nearest ancestor first, as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of dictionaries, one for each ancestor that has any. Each has the keys `tag`, `id`, `classes`, `entries` (the declarations in the format of [`get_matched_declarations`](#method-get-matched-declarations); only properties that inherit are listed, and the declarations of the user agent are left out), `source` (where the ancestor is in its file), and `inline_value` (the text of its `style` attribute). Prints an error and returns an empty array if the element is not valid.
+
 <a id="method-get-last-child"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_last_child() const
 
@@ -479,6 +572,13 @@ Returns the last child element, or `null` if the element has no child elements.
 
 Returns the markers of the animation of a `<lottie>` (or an `<img>` of a `.json` Lottie file) as dictionaries with `name`, `begin` and `end` (frames). Empty when there are none.
 
+<a id="method-get-matched-declarations"></a>
+### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)[] get_matched_declarations()
+
+The declarations that matched this element, as dictionaries with `kind` ("link", "style", "inline" or "ua"), `selector`, `sheet_path`, `style_index`, `rule_index`, `property`, `value`, `important`, `overridden`, and where the declaration is: `file`, `line` and `column` (1-based; the document for a `<style>` element or a style attribute), plus `sheet_index` (into the sheets in cascade order, -1 for a style attribute or the user agent) and `declaration_index`, which with `rule_index` name the declaration to edit. A rule that matches but has no declaration (all removed, or all commented out) has one entry of its own with `rule_only` true, an empty `property` and a `declaration_index` of -1; so does a style attribute that holds none.
+
+A declaration the cascade drops (an unknown property, a value that does not parse for it) is listed too, after the working ones, with `invalid` `true` and `invalid_reason` ("Unknown property name." or "Invalid property value."), so a tool can show it struck out with a warning.
+
 <a id="method-get-next-sibling"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_next_sibling() const
 
@@ -489,32 +589,32 @@ Returns the next sibling element, or `null` if this is the last element of its p
 
 Returns the parent element, or `null` if the element has none, which is the case for the document element.
 
-<a id="method-get-playback-rate"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_playback_rate() const
+<a id="method-get-part-computed-style"></a>
+### [String](https://docs.godotengine.org/en/stable/classes/class_string.html) get_part_computed_style(part: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-Returns the speed of a `<lottie>` (or an `<img>` of a `.json` Lottie file): 1 is as made, 2 twice as fast, negative plays backwards. For a `<video>` it is `playbackRate` (1 is normal speed). See [`set_playback_rate`](#method-set-playback-rate).
+The computed value of `property` for a scrollbar part of a scroll container. `part` is `::-webkit-scrollbar`, `::-webkit-scrollbar-thumb`, `-track`, `-button` or `-corner`, optionally followed by the states `:hover`, `:active`, `:vertical`, `:horizontal`, `:start` and `:end`. An empty string when no rule styles that part.
 
 <a id="method-get-preserves-pitch"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) get_preserves_pitch() const
 
-Returns `preservesPitch` of a `<video>`: `true` (the default, as in a browser) when its audio keeps its pitch at a [`set_playback_rate`](#method-set-playback-rate) other than 1. See [`set_preserves_pitch`](#method-set-preserves-pitch).
+Old name of [`preserves_pitch`](#property-preserves-pitch).
 
 <a id="method-get-previous-sibling"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_previous_sibling() const
 
 Returns the previous sibling element, or `null` if this is the first element of its parent.
 
-<a id="method-get-progress"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_progress() const
+<a id="method-get-scroll-offset"></a>
+### [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) get_scroll_offset() const
 
-Returns how far through its segment (the whole animation unless [`set_segment`](#method-set-segment), [`set_marker`](#method-set-marker) or the `segment` and `marker` attributes say otherwise) a `<lottie>` (or an `<img>` of a `.json` Lottie file) is, 0 to 1.
+`scrollLeft` and `scrollTop`: where a scroll container is scrolled to.
 
 <a id="method-get-scroll-position"></a>
 ### [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) get_scroll_position() const
 
 **Experimental:** this method may be changed or removed in future versions.
 
-`scrollLeft` and `scrollTop`: where a scroll container is scrolled to.
+Old name of [`get_scroll_offset`](#method-get-scroll-offset).
 
 <a id="method-get-scroll-size"></a>
 ### [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) get_scroll_size() const
@@ -546,6 +646,11 @@ Returns the value [`set_shader_parameter`](#method-set-shader-parameter) gave a 
 **Experimental:** this method may be changed or removed in future versions.
 
 The ids of the state machines of the dotLottie file a `<lottie>` plays (its `s/` folder). Empty for a plain `.json`. Name one in the `state-machine` attribute, or pass it to [`state_machine_load`](#method-state-machine-load).
+
+<a id="method-get-state-machine-input"></a>
+### [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) get_state_machine_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
+
+The value of an input of the state machine: a [float], [bool] or [String](https://docs.godotengine.org/en/stable/classes/class_string.html), or `null` when there is none of that name.
 
 <a id="method-get-state-machine-inputs"></a>
 ### [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) get_state_machine_inputs() const
@@ -586,14 +691,10 @@ The box of the border box's corners where they end up, with the transforms of th
 <a id="method-get-typewriter-count"></a>
 ### [int](https://docs.godotengine.org/en/stable/classes/class_int.html) get_typewriter_count() const
 
-**Experimental:** this method may be changed or removed in future versions.
-
 How many graphemes the element's text has, when it has a `-godot-typewriter`; 0 otherwise. A grapheme is what a reader counts as one character: a letter with its marks, an emoji sequence.
 
 <a id="method-get-typewriter-revealed"></a>
 ### [int](https://docs.godotengine.org/en/stable/classes/class_int.html) get_typewriter_revealed() const
-
-**Experimental:** this method may be changed or removed in future versions.
 
 How many graphemes the typewriter has shown so far, in reading order (also for right to left and mixed text). Equals [`get_typewriter_count`](#method-get-typewriter-count) once it has finished or is skipped.
 
@@ -614,10 +715,15 @@ The validity state: the booleans `value_missing`, `type_mismatch`, `pattern_mism
 
 Returns the [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) behind a `<video>`, for what the element does not offer (the audio bus, the stream itself). The page draws its texture; do not move or free it. Null when the audio server is not running.
 
-<a id="method-get-volume"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_volume() const
+<a id="method-get-virtual-range"></a>
+### [Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html) get_virtual_range() const
 
-Returns the volume of a `<video>`, 0 to 1.
+For the scroll container of a list made with `bind:virtual`: the items that have rows built now, as the first index and one past the last. A window of 20 rows at the top of a list of 100,000 is `(0, 20)`. It is `(0, 0)` for an element that is not the container of a virtual list.
+
+<a id="method-get-virtual-row"></a>
+### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) get_virtual_row(index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) const
+
+For the scroll container of a list made with `bind:virtual`: the element of the row for item `index`, or `null` when that item has no row built (it is out of the window) or this is not a virtual list's container. A row is rebound to another item as the list scrolls, so do not keep the element: ask again after a scroll.
 
 <a id="method-has-attribute"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) has_attribute(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
@@ -644,6 +750,15 @@ Returns `true` when this element has captured `pointer_id` (or has just asked to
 
 Hides a showing popover, and the popovers opened from it above it first. Fires `beforetoggle` (not cancelable) and `toggle`, and gives the focus back to what had it before the popover showed, when it was inside.
 
+<a id="method-insert-adjacent-html"></a>
+### void insert_adjacent_html(position: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), html: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Parses `html` as a fragment and puts the result at one of four places around this element, as the DOM method of the same name does: `"beforebegin"` (as the previous sibling), `"afterbegin"` (as the first children), `"beforeend"` (as the last children) or `"afterend"` (as the next sibling). The position is not case sensitive. The fragment may be text and elements, and is parsed as the children of the element it goes into.
+
+It is the cheap way to add to a long list or a log. Only the fragment is parsed, and only the nodes it makes are styled and laid out: nothing already in the page is read again, which [`inner_html`](#property-inner-html) on the parent (it replaces everything it holds) cannot say. One new line in a log of 5,000 costs what it does in a log of 250.
+
+Prints an error and does nothing if `position` is none of the four, or if the position is before or after an element that has no parent element (the root). An empty `html` does nothing.
+
 <a id="method-insert-before"></a>
 ### void insert_before(child: [HtmlElement](HTML-CSS-UI-Class-HtmlElement), reference: [HtmlElement](HTML-CSS-UI-Class-HtmlElement))
 
@@ -654,11 +769,6 @@ Inserts `child` as a child of this element, before `reference`. If `reference` i
 
 Returns whether [`follow`](#method-follow) keeps this element on something.
 
-<a id="method-is-fullscreen"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_fullscreen() const
-
-Returns `true` while a `<video>` fills the view (it is in the top layer, which `video:-godot-top-layer` in the user agent style sheet makes full size). The `f` key and the control bar's fullscreen button do it for a video with `controls`.
-
 <a id="method-is-inert"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_inert() const
 
@@ -668,11 +778,6 @@ Whether the element is inert: it, or an ancestor, has the `inert` attribute, a m
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_modal() const
 
 Whether this is a `<dialog>` opened with [`show_modal`](#method-show-modal) (it matches `:modal`).
-
-<a id="method-is-muted"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_muted() const
-
-Returns `true` when a `<video>` is silent.
 
 <a id="method-is-open"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_open() const
@@ -697,26 +802,37 @@ Returns `true` if `other` is the same element.
 <a id="method-is-typewriter-running"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_typewriter_running() const
 
-**Experimental:** this method may be changed or removed in future versions.
-
 Whether the element has a `-godot-typewriter` that has not finished (it may be waiting, see [`is_typewriter_waiting`](#method-is-typewriter-waiting)).
 
 <a id="method-is-typewriter-waiting"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_typewriter_waiting() const
-
-**Experimental:** this method may be changed or removed in future versions.
 
 Whether the typewriter has stopped at a `data-pause="input"` and waits for [`typewriter_continue`](#method-typewriter-continue) or [`typewriter_advance`](#method-typewriter-advance).
 
 <a id="method-is-valid"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) is_valid() const
 
-Returns `true` while the element is still in its view's document.
+Returns `true` while the element still exists: its view is alive and it has not been removed, or replaced by [`inner_html`](#property-inner-html), [`text_content`](#property-text-content), a data binding or another page. An element made by [`HtmlView.create_element`](HTML-CSS-UI-Class-HtmlView#method-create-element) is valid before it is inserted.
+
+<a id="method-load-state-machine"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) load_state_machine(id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Makes the state machine `id` of the file the one a `<lottie>` plays, replacing (and stopping) the one that ran. It does not start; see [`state_machine_start`](#method-state-machine-start). `false` when the file has none of that name, or it is not one dotLottie can run (duplicate state names, a guard against an input that is not there and so on: the reason goes to the log). A machine is dotLottie's description of an interactive animation: states that play a marker, transitions that wait for input values or fired events, and interactions that read the pointer on named layers. It follows dotlottie-rs 0.1.x, as dotlottie-web plays it. While one runs it has the element's clock: `autoplay`, `loop`, `speed`, `segment` and `marker` stop applying until [`state_machine_stop`](#method-state-machine-stop) puts back what they said. The element's own mouse events feed it (the position over the picture, as drawn, is worked out from the box, undoing the scrolling and the CSS transforms of the element and everything above it), and it answers with the `statemachine*` events: `statemachinestart`, `statemachinestop`, `statemachinetransition` ([`HtmlEvent.old_state`](HTML-CSS-UI-Class-HtmlEvent#property-old-state), [`HtmlEvent.new_state`](HTML-CSS-UI-Class-HtmlEvent#property-new-state)), `statemachinestateenter` ([`HtmlEvent.new_state`](HTML-CSS-UI-Class-HtmlEvent#property-new-state)), `statemachinestateexit` ([`HtmlEvent.old_state`](HTML-CSS-UI-Class-HtmlEvent#property-old-state)), `statemachineinput` ([`HtmlEvent.input_name`](HTML-CSS-UI-Class-HtmlEvent#property-input-name), [`HtmlEvent.old_value`](HTML-CSS-UI-Class-HtmlEvent#property-old-value), [`HtmlEvent.new_value`](HTML-CSS-UI-Class-HtmlEvent#property-new-value)), `statemachinefired`, `statemachinecustom`, `statemachineerror` and `statemachineinternal` ([`HtmlEvent.message`](HTML-CSS-UI-Class-HtmlEvent#property-message)).
+
+<a id="method-load-state-machine-data"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) load_state_machine_data(json: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+The same for a definition written out as JSON text, the format of a dotLottie `s/<id>.json`.
 
 <a id="method-matches"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) matches(selector: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
 Returns `true` if the element matches the CSS selector `selector`. Prints an error and returns `false` if `selector` is not a valid selector.
+
+<a id="method-notify-bound-changed"></a>
+### void notify_bound_changed(attribute: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "")
+
+Announces that this element's own script changed, in place, data that the page handed it with `bind:attr.name` (or `name="{{ }}"`) on this element: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) or [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) the component edits in place. What that binding reads is marked changed, so the other bindings of the page that read the same data update (and a debug build does not warn about a change that was not announced). `attribute` is the attribute's name; empty means every attribute binding on this element. Unlike [`notify_changed`](#method-notify-changed), which is about this element's own model, this is about the data it was given by the page around it. The `ui-tree` component of the game UI kit calls it after it expands a node, checks a node or edits a cell, so a game that binds `nodes` to its own list has nothing to do.
 
 <a id="method-notify-changed"></a>
 ### void notify_changed(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "")
@@ -727,6 +843,18 @@ Like [`HtmlView.notify_changed`](HTML-CSS-UI-Class-HtmlView#method-notify-change
 ### void notify_list_changed(path: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 Like [`HtmlView.notify_list_changed`](HTML-CSS-UI-Class-HtmlView#method-notify-list-changed) for the bindings that read this element's model: the object set with [`model`](#property-model), or the script object of a component element. `path` is relative to that model.
+
+<a id="method-on-draw"></a>
+### void on_draw(callback: [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html))
+
+**Experimental:** this method may be changed or removed in future versions.
+
+Draws inside this element: `callback` is called with one argument, an [HtmlDrawContext](HTML-CSS-UI-Class-HtmlDrawContext) that has [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)'s `draw_*` calls, and what it draws is part of the page: over the element's background, under its border, text and children, in the page's stacking order, under the clips of the elements around it and in their layers. The origin is the top left of the element's border box. The callback is called when the page paints this element (the first time, after [`queue_draw`](#method-queue-draw), and again when the element moves, resizes or restyles). It draws what the state of the script is then, as `_draw()` does, and does not change the page. Pass an empty [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) to take the drawing away. A view that has an element with a callback cannot be reused with [`HtmlView.release_to_pool`](HTML-CSS-UI-Class-HtmlView#method-release-to-pool). A `<godot-slot>` is the way to put a whole Control in the page; this is for drawing that must sit in the page's own order and clips.
+
+<a id="method-override-state-machine-state"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) override_state_machine_state(state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), tick: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false)
+
+Moves the machine to a state at once, with no transition and no guard looked at; with `tick` it then looks for a transition out of it.
 
 <a id="method-pause"></a>
 ### void pause()
@@ -743,7 +871,7 @@ Starts, or resumes, a `<video>` or `<lottie>` (one that has finished starts agai
 
 Plays a short effect on this element: `"bounce"`, `"pop"`, `"shake"`, `"pulse"`, `"flash"`, or one added with `CanvasItemMotion.register_effect`.
 
-`options` can have `duration` and `delay` in seconds, `strength` (default `1.0`), `direction` (a [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) for bounce and shake) and `repeat` (how many times, `0` until cancelled).
+`options` can have `duration` and `delay` in milliseconds (or strings such as `"0.5s"`), `strength` (default `1.0`), `direction` (a [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) for bounce and shake) and `repeat` (how many times, `0` until cancelled).
 
 The effect is added to the element's own transform and filter, so it is never left displaced, also when it plays again before it ended.
 
@@ -756,17 +884,43 @@ If the player asked the system for less motion, only `"flash"` plays.
 
 **Experimental:** this method may be changed or removed in future versions.
 
+Old name of [`play_ui_sound_for`](#method-play-ui-sound-for).
+
+<a id="method-play-ui-sound-for"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) play_ui_sound_for(event: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
 Plays this element's `-godot-sound-``event` sound: `event` is `"hover"`, `"press"`, `"focus"`, `"open"`, `"close"`, `"change"`, `"drag"`, `"drop"` `"error"` or `"type"`. Returns `true` when the element has a sound for it. Like [`HtmlView.play_ui_sound`](HTML-CSS-UI-Class-HtmlView#method-play-ui-sound) it ignores the rate limit.
+
+<a id="method-post-pointer-event"></a>
+### void post_pointer_event(kind: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html))
+
+Tells the state machine of a `<lottie>` the pointer did something at `position`, in the view's coordinates (like a mouse event's): `kind` is `"down"`, `"up"`, `"move"`, `"enter"`, `"exit"` or `"click"`. Real mouse events do this by themselves; this is for scripts and tests. An interaction with a `layerName` reacts when the position is inside that layer's bounding box as it is drawn.
 
 <a id="method-query-selector"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement) query_selector(selectors: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
 The first descendant matching the selector, or `null`.
 
+The markup of a confined mod (see [HtmlMod](HTML-CSS-UI-Class-HtmlMod)) is searched only when the element is the mod's component element or part of that markup, or the caller is the mod's own script.
+
 <a id="method-query-selector-all"></a>
 ### [HtmlElement](HTML-CSS-UI-Class-HtmlElement)[] query_selector_all(selectors: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
 Returns every descendant element that matches the CSS selector `selectors`, in document order, as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [HtmlElement](HTML-CSS-UI-Class-HtmlElement). The array is empty if none match. Prints an error and returns an empty array if `selectors` is not a valid selector.
+
+The markup of a confined mod (see [HtmlMod](HTML-CSS-UI-Class-HtmlMod)) is searched only when the element is the mod's component element or part of that markup, or the caller is the mod's own script.
+
+<a id="method-queue-draw"></a>
+### void queue_draw()
+
+**Experimental:** this method may be changed or removed in future versions.
+
+Old name of [`queue_redraw`](#method-queue-redraw).
+
+<a id="method-queue-redraw"></a>
+### void queue_redraw()
+
+Asks for the callback of [`on_draw`](#method-on-draw) to be called again at the next update, for a changed state, as `CanvasItem.queue_redraw` does. Only this element's part of the page is built again, but the painter records it together with the elements next to it that it keeps in one group, so a callback may also be called when a neighbour asked, and must draw the same picture for the same state. Does nothing when the element has no callback.
 
 <a id="method-release-pointer-capture"></a>
 ### void release_pointer_capture(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html))
@@ -776,7 +930,9 @@ Ends this element's capture of `pointer_id`.
 <a id="method-remove"></a>
 ### void remove()
 
-Removes the element and its descendants from the document. Handles to them become invalid.
+Takes the element and its descendants out of the document, as `remove()` does in a browser. The handle stays valid and [`append_child`](#method-append-child) or [`insert_before`](#method-insert-before) can put the element back. It is destroyed when the last handle to it or to one of its descendants is gone (at the end of the frame).
+
+A component in it has `_removed` called now, and a new script instance with `_ready` when it is put back. Bindings of a removed element stay live until it is destroyed. To destroy an element's content at once, set [`inner_html`](#property-inner-html) on its parent.
 
 <a id="method-remove-attribute"></a>
 ### void remove_attribute(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -794,22 +950,27 @@ Removes `class_name` from the element's `class` attribute. Does nothing if the e
 Removes a listener that was added with [`add_event_listener`](#method-add-event-listener). `type`, `callback`, and `capture` must be the same as when it was added. Does nothing if there is no such listener.
 
 <a id="method-report-validity"></a>
-### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) report_validity() const
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) report_validity()
 
 Like [`check_validity`](#method-check-validity), and focuses the first invalid control and shows its message in a bubble under it (the `::-godot-validation-bubble` part).
 
 <a id="method-request-submit"></a>
-### void request_submit() const
+### void request_submit()
 
 Submits the form as a submit button would: not while a control is invalid (the first one is shown instead), otherwise by firing `submit`.
 
 <a id="method-reset-form"></a>
-### void reset_form() const
+### void reset_form()
 
 Fires `reset` on the form and, unless it is canceled, puts the values, the checked state and the selection of its controls back to what they were when the page loaded.
 
+<a id="method-reset-state-machine-input"></a>
+### void reset_state_machine_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Puts a Numeric, String or Boolean input back to the value the definition gave it.
+
 <a id="method-scroll-by"></a>
-### void scroll_by(delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0)
+### void scroll_by(delta: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0)
 
 **Experimental:** this method may be changed or removed in future versions.
 
@@ -821,11 +982,16 @@ Scrolls by `delta` from where the container is going, so two smooth calls add up
 Scrolls the containers around the element until it is visible.
 
 <a id="method-scroll-to"></a>
-### void scroll_to(position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = 0)
+### void scroll_to(position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), behavior: [ScrollBehavior](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior) = 0)
 
 **Experimental:** this method may be changed or removed in future versions.
 
 Scrolls this scroll container to `position` (the document, for `html` and `body`), instantly or with an animation (see [`HtmlView.ScrollBehavior`](HTML-CSS-UI-Class-HtmlView#enum-scrollbehavior)). A container with `scroll-snap-type` ends on a snap position. `scroll` fires as it moves and `scrollend` when it is over.
+
+<a id="method-scroll-to-index"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) scroll_to_index(index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html), align: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = "start")
+
+For the scroll container of a list made with `bind:virtual`: scrolls so that item `index` is in view, and builds the rows around it before returning. `align` is `"start"` (the item at the top), `"center"`, `"end"` or `"nearest"` (the least scroll that shows it). Returns `false` when this is not the container of a virtual list or `index` is outside the list. A plain [`scroll_to`](#method-scroll-to) works too, but it needs the row height; this one knows it. Pair it with [`get_virtual_row`](#method-get-virtual-row) to focus the row afterwards.
 
 <a id="method-set-attribute"></a>
 ### void set_attribute(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -849,12 +1015,7 @@ Makes a `<canvas>` show what a [SubViewport](https://docs.godotengine.org/en/sta
 <a id="method-set-current-frame"></a>
 ### void set_current_frame(frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-Seeks a `<lottie>` (or an `<img>` of a `.json` Lottie file) to `frame`, an exact frame of the animation (fractions are drawn as they are), clamped to the segment. The new frame is drawn at once; a playing animation goes on from there.
-
-<a id="method-set-current-time"></a>
-### void set_current_time(seconds: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
-
-Seeks a `<video>` or `<lottie>` to `seconds`.
+Old name of [`frame`](#property-frame).
 
 <a id="method-set-custom-validity"></a>
 ### void set_custom_validity(message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -864,12 +1025,7 @@ Makes the control invalid with `message`, until it is set to an empty string.
 <a id="method-set-files"></a>
 ### void set_files(paths: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), emit_events: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true)
 
-Chooses `paths` in an `input type="file"`, as if the player had picked them: the field shows the file name (or the count), and `input` and `change` are dispatched when `emit_events` is `true`. This is how a page's own chooser answers [`HtmlView.file_dialog_requested`](HTML-CSS-UI-Class-HtmlView#signal-file-dialog-requested); dropping files on the field does the same.
-
-<a id="method-set-fullscreen"></a>
-### void set_fullscreen(fullscreen: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html))
-
-Makes a `<video>` fill the view, or puts it back, and fires `fullscreenchange`. The view only; a game that wants the window full screen sets `Window.mode` itself when it hears the event.
+Chooses `paths` in an `input type="file"`, as if the player had picked them: the field shows the file name (or the count), and `input` and `change` are dispatched when `emit_events` is `true`. This is how a page's own chooser answers [`HtmlView.file_dialog_requested`](HTML-CSS-UI-Class-HtmlView#signal-file-dialog-requested); dropping files on the field does the same. For a field with `file-mode="save"` or `file-mode="folder"` (`webkitdirectory`) the one path is the file to write or the folder. A path outside [`HtmlView.allowed_roots`](HTML-CSS-UI-Class-HtmlView#property-allowed-roots) is refused (and left out of `paths`) when the view is [`HtmlView.sandbox`](HTML-CSS-UI-Class-HtmlView#property-sandbox)ed; if none is left the field is unchanged.
 
 <a id="method-set-marker"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_marker(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -878,32 +1034,15 @@ Makes a `<video>` fill the view, or puts it back, and fires `fullscreenchange`. 
 
 Plays only the part of the animation a marker names (the `marker` attribute, set from script here) and goes back to its start. Returns `false` when the animation has no marker of that name or none is loaded. See [`get_markers`](#method-get-markers).
 
-<a id="method-set-muted"></a>
-### void set_muted(muted: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html))
-
-Mutes or unmutes a `<video>` (the `muted` attribute sets the starting state).
-
-<a id="method-set-playback-rate"></a>
-### void set_playback_rate(rate: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
-
-Sets the speed of a `<lottie>` (or an `<img>` of a `.json` Lottie file) (the `speed` attribute sets the starting one). 1 is as made, 2 twice as fast, 0.5 half, a negative number plays backwards (a stopped animation then starts at its end). Clamped to plus or minus 64. On a `<video>` it sets `playbackRate`: from 0 to 16 (the engine does not play video backwards, a negative rate is refused), the overflow menu's *Playback speed* list sets it too, and a `ratechange` event follows a change.
-
 <a id="method-set-pointer-capture"></a>
 ### void set_pointer_capture(pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html))
 
 Sends the pointer events (and the mouse events of the mouse) of `pointer_id` to this element until the pointer is released, wherever the pointer goes: the way to build a slider thumb or a joystick. Call it from a `pointerdown` listener. `gotpointercapture` follows; `lostpointercapture` when the pointer lifts or [`release_pointer_capture`](#method-release-pointer-capture) is called. A touch is captured by the element it lands on without asking. The pointer must be down: the mouse has id 1 and a touch 2 plus its finger index.
 
-<a id="method-set-preserves-pitch"></a>
-### void set_preserves_pitch(preserves: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html))
+<a id="method-set-scroll-offset"></a>
+### void set_scroll_offset(offset: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html))
 
-Sets `preservesPitch` of a `<video>`. `true` (the default) time-stretches the audio at a [`set_playback_rate`](#method-set-playback-rate) other than 1 so that it keeps its pitch, through `VideoStreamPlayer.preserve_pitch`; `false` lets the pitch follow the speed, as a record does. Chrome plays no audio outside 0.25 to 4; here the pitch follows the speed outside that range.
-
-<a id="method-set-progress"></a>
-### void set_progress(progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
-
-**Experimental:** this method may be changed or removed in future versions.
-
-Seeks a `<lottie>` (or an `<img>` of a `.json` Lottie file) to a fraction of its segment, 0 to 1. See [`set_current_frame`](#method-set-current-frame).
+Scrolls a scroll container so that [`get_scroll_offset`](#method-get-scroll-offset) is `offset`, at once. It is held to the scrollable range.
 
 <a id="method-set-segment"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_segment(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
@@ -922,17 +1061,22 @@ Selects the characters from `start` to `end` of a text field and puts the caret 
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Sets a uniform of the shader this element draws with through the CSS property `-godot-material`, through `filter: url(...)` or `filter: shader(...)` with a shader or a ShaderMaterial, or through `background-image: shader(...)`. The value wins over the same uniform set by `-godot-shader-params`, by the arguments of `shader()`, by the element's `--shader-*` custom properties and by the material resource. A [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) works for a sampler uniform. Passing `null` takes the script's value back, and the CSS or resource value applies again. Does nothing when the element has none of those.
+Sets a uniform of the shader this element draws with through the CSS property `-godot-material` or `-godot-effect` (the uniforms of an effect are `radius` and `glow_color` for `glow`, `progress` and `edge_color` for `dissolve`, `position` and `shine_color` for `shine`, `amount` for `colorize` and `strength` for `crt`), through `filter: url(...)` or `filter: shader(...)` with a shader or a ShaderMaterial, or through `background-image: shader(...)`. The value wins over the same uniform set by `-godot-shader-params`, by the arguments of `shader()`, by the element's `--shader-*` custom properties and by the material resource. A [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) works for a sampler uniform. Passing `null` takes the script's value back, and the CSS or resource value applies again. Does nothing when the element has none of those.
+
+<a id="method-set-state-machine-input"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_state_machine_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
+
+Sets an input of the state machine and looks for a transition. A number sets a Numeric input, a [bool] a Boolean one, a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) a String one. `false` when no input of that name and type exists. Fires `statemachineinput` when the value changes.
+
+<a id="method-set-state-machine-open-url-policy"></a>
+### void set_state_machine_open_url_policy(whitelist: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), require_user_interaction: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true)
+
+Which URLs an `OpenUrl` action of the state machine may open: `"*"` for any, or patterns such as `"*.example.com/*"`. Nothing is allowed until a list is given. With `require_user_interaction` it only opens after a press or a click. An allowed address is opened with `OS.shell_open`, as dotlottie-web calls `window.open` in a browser, and then no event is made; only `http`, `https` and `mailto` addresses are opened, and any other is reported as a `statemachineinternal` event ([`HtmlEvent.message`](HTML-CSS-UI-Class-HtmlEvent#property-message) is `"OpenUrl: <url>"`) for the page to deal with. The action's target is not used.
 
 <a id="method-set-style"></a>
 ### void set_style(property: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-Sets an inline style property, spelled as in CSS (`"background-color"`, or a custom property such as `"--hp"`); an empty `value` removes it. `value` is a CSS value as text (`"40%"`, `"rgb(255 0 0 / 50%)"`); a number needs its unit, so `"40"` is not a width. A value the property cannot parse is ignored, with no error and no entry in [`HtmlView.get_css_warnings`](HTML-CSS-UI-Class-HtmlView#method-get-css-warnings): the style keeps what it had. Reading it back with [`get_style`](#method-get-style) answers what was written, and [`get_computed_style`](#method-get-computed-style) what the cascade made of it.
-
-<a id="method-set-volume"></a>
-### void set_volume(volume: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
-
-Sets the volume of a `<video>`, 0 to 1.
+Sets an inline style property, spelled as in CSS (`"background-color"`, or a custom property such as `"--hp"`); an empty `value` removes it. `value` is a CSS value as text (`"40%"`, `"rgb(255 0 0 / 50%)"`); a number needs its unit, so `"40"` is not a width. A property the engine does not have, or a value it cannot parse, is ignored as `CSSStyleDeclaration.setProperty()` ignores it, and the style keeps what it had; it prints one warning for each property and value (naming the call, and the property that was probably meant, so `"backgroundColor"` points to `"background-color"`) and is listed by [`HtmlView.get_css_warnings`](HTML-CSS-UI-Class-HtmlView#method-get-css-warnings) with `"source": "script"`. Reading it back with [`get_style`](#method-get-style) answers what was written, and [`get_computed_style`](#method-get-computed-style) what the cascade made of it.
 
 <a id="method-show"></a>
 ### void show()
@@ -949,87 +1093,97 @@ Opens a `<dialog>` as a modal: everything outside it becomes inert (no focus, no
 
 Shows an element that has the `popover` attribute in the top layer, above the page whatever its ancestors clip, transform or stack. It fires a cancelable `beforetoggle` ([`HtmlEvent.old_state`](HTML-CSS-UI-Class-HtmlEvent#property-old-state) `"closed"`, [`HtmlEvent.new_state`](HTML-CSS-UI-Class-HtmlEvent#property-new-state) `"open"`), closes the `auto` popovers it is not nested in, focuses its `autofocus` element, and fires `toggle` at the start of the next update. `source` is the element that invoked it (what a `popovertarget` button is): it keeps the popover open when it is inside another popover, and is the popover's implicit anchor for `position-area` (and for `anchor()` with `position-anchor: auto`). Does nothing when the popover is already showing.
 
+<a id="method-start-state-machine"></a>
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) start_state_machine()
+
+Starts the loaded state machine: the animation takes the first state's settings and the machine takes the clock. Fires `statemachinestart` and the enter events of the first state. The `state-machine` attribute does this by itself when the file has loaded.
+
 <a id="method-state-machine-fire"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_fire(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Fires an Event input, which a transition with an Event guard waits for, and looks for the transition. `false` when there is no Event input of that name.
+Old name of [`fire_state_machine_event`](#method-fire-state-machine-event).
 
 <a id="method-state-machine-get-input"></a>
 ### [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) state_machine_get_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const
 
 **Experimental:** this method may be changed or removed in future versions.
 
-The value of an input of the state machine: a [float], [bool] or [String](https://docs.godotengine.org/en/stable/classes/class_string.html), or `null` when there is none of that name.
+Old name of [`get_state_machine_input`](#method-get-state-machine-input).
 
 <a id="method-state-machine-load"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_load(id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Makes the state machine `id` of the file the one a `<lottie>` plays, replacing (and stopping) the one that ran. It does not start; see [`state_machine_start`](#method-state-machine-start). `false` when the file has none of that name, or it is not one dotLottie can run (duplicate state names, a guard against an input that is not there and so on: the reason goes to the log). A machine is dotLottie's description of an interactive animation: states that play a marker, transitions that wait for input values or fired events, and interactions that read the pointer on named layers. It follows dotlottie-rs 0.1.x, as dotlottie-web plays it. While one runs it has the element's clock: `autoplay`, `loop`, `speed`, `segment` and `marker` stop applying until [`state_machine_stop`](#method-state-machine-stop) puts back what they said. The element's own mouse events feed it (the position over the picture, as drawn, is worked out from the box, undoing the scrolling and the CSS transforms of the element and everything above it), and it answers with the `statemachine*` events: `statemachinestart`, `statemachinestop`, `statemachinetransition` ([`HtmlEvent.old_state`](HTML-CSS-UI-Class-HtmlEvent#property-old-state), [`HtmlEvent.new_state`](HTML-CSS-UI-Class-HtmlEvent#property-new-state)), `statemachinestateenter` ([`HtmlEvent.new_state`](HTML-CSS-UI-Class-HtmlEvent#property-new-state)), `statemachinestateexit` ([`HtmlEvent.old_state`](HTML-CSS-UI-Class-HtmlEvent#property-old-state)), `statemachineinput` ([`HtmlEvent.input_name`](HTML-CSS-UI-Class-HtmlEvent#property-input-name), [`HtmlEvent.old_value`](HTML-CSS-UI-Class-HtmlEvent#property-old-value), [`HtmlEvent.new_value`](HTML-CSS-UI-Class-HtmlEvent#property-new-value)), `statemachinefired`, `statemachinecustom`, `statemachineerror` and `statemachineinternal` ([`HtmlEvent.message`](HTML-CSS-UI-Class-HtmlEvent#property-message)).
+Old name of [`load_state_machine`](#method-load-state-machine).
 
 <a id="method-state-machine-load-data"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_load_data(json: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-The same for a definition written out as JSON text, the format of a dotLottie `s/<id>.json`.
+Old name of [`load_state_machine_data`](#method-load-state-machine-data).
 
 <a id="method-state-machine-override-state"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_override_state(state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), tick: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = false)
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Moves the machine to a state at once, with no transition and no guard looked at; with `tick` it then looks for a transition out of it.
+Old name of [`override_state_machine_state`](#method-override-state-machine-state).
 
 <a id="method-state-machine-post-pointer"></a>
 ### void state_machine_post_pointer(kind: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), position: [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Tells the state machine of a `<lottie>` the pointer did something at `position`, in the view's coordinates (like a mouse event's): `kind` is `"down"`, `"up"`, `"move"`, `"enter"`, `"exit"` or `"click"`. Real mouse events do this by themselves; this is for scripts and tests. An interaction with a `layerName` reacts when the position is inside that layer's bounding box as it is drawn.
+Old name of [`post_pointer_event`](#method-post-pointer-event).
 
 <a id="method-state-machine-reset-input"></a>
 ### void state_machine_reset_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Puts a Numeric, String or Boolean input back to the value the definition gave it.
+Old name of [`reset_state_machine_input`](#method-reset-state-machine-input).
 
 <a id="method-state-machine-set-input"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_set_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Sets an input of the state machine and looks for a transition. A number sets a Numeric input, a [bool] a Boolean one, a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) a String one. `false` when no input of that name and type exists. Fires `statemachineinput` when the value changes.
+Old name of [`set_state_machine_input`](#method-set-state-machine-input).
 
 <a id="method-state-machine-set-open-url-policy"></a>
 ### void state_machine_set_open_url_policy(whitelist: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), require_user_interaction: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true)
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Which URLs an `OpenUrl` action of the state machine may open: `"*"` for any, or patterns such as `"*.example.com/*"`. Nothing is allowed until a list is given. With `require_user_interaction` it only opens after a press or a click. An allowed address is opened with `OS.shell_open`, as dotlottie-web calls `window.open` in a browser, and then no event is made; only `http`, `https` and `mailto` addresses are opened, and any other is reported as a `statemachineinternal` event ([`HtmlEvent.message`](HTML-CSS-UI-Class-HtmlEvent#property-message) is `"OpenUrl: <url>"`) for the page to deal with. The action's target is not used.
+Old name of [`set_state_machine_open_url_policy`](#method-set-state-machine-open-url-policy).
 
 <a id="method-state-machine-start"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) state_machine_start()
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Starts the loaded state machine: the animation takes the first state's settings and the machine takes the clock. Fires `statemachinestart` and the enter events of the first state. The `state-machine` attribute does this by itself when the file has loaded.
+Old name of [`start_state_machine`](#method-start-state-machine).
 
 <a id="method-state-machine-stop"></a>
 ### void state_machine_stop()
 
 **Experimental:** this method may be changed or removed in future versions.
 
-Stops the state machine and puts back the loop, speed, mode and segment the element had. Fires `statemachinestop`.
+Old name of [`stop_state_machine`](#method-stop-state-machine).
 
 <a id="method-stop-following"></a>
 ### void stop_following()
 
 Ends [`follow`](#method-follow). The element stays where it is.
+
+<a id="method-stop-state-machine"></a>
+### void stop_state_machine()
+
+Stops the state machine and puts back the loop, speed, mode and segment the element had. Fires `statemachinestop`.
 
 <a id="method-toggle-class"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) toggle_class(class_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), force: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) = null)
@@ -1048,19 +1202,19 @@ Moves this element to `target` over a moment: another element, in this or any ot
 
 ```
 # Fly the coins to the counter, which goes up as each arrives.
-shop.translate_to(counter, { "count": 10, "stagger": 0.05, "spread": 40, "on_land": func(_i): money += 1 })
+shop.translate_to(counter, { "count": 10, "stagger": 50, "spread": 40, "on_land": func(_i): money += 1 })
 ```
 
 `options` can have:
 
-- `duration`: in seconds (`0.5`), or as a string such as `"500ms"`. The default is `0.5`.
+- `duration`: in milliseconds (`500`), or as a string such as `"0.5s"`. The default is `500`.
 - `delay`: the time before it starts.
 - `easing`: a CSS easing (`"linear"`, `"ease-in"`, `"cubic-bezier(0.2, 0, 0, 1)"`), a [Tween](https://docs.godotengine.org/en/stable/classes/class_tween.html) transition such as `"ease-out-back"` or `"ease-in-quad"`, a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html), or a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) from `0.0`-`1.0` to a position on the way. The default is `"ease-in-out"`.
 - `arc`: how far the path bends, in pixels. Positive bends up.
 - `scale`, `rotation` (radians) and `opacity`: what it has changed to when it arrives, relative to how it is now.
 - `from`: a position or a thing to start from instead.
 - `clone`: `true` moves a picture of it, above everything else in the window, and leaves the original alone. The picture takes no input and goes away when it arrives. It goes on even if the original is freed.
-- `count`: several pictures (up to 256), `stagger` seconds apart, each straying up to `spread` pixels from the path.
+- `count`: several pictures (up to 256), `stagger` milliseconds apart, each straying up to `spread` pixels from the path.
 - `on_land`: a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) called as each arrives, with its number.
 
 Without `clone` it moves by its `translate` property, so its place in the layout stays.
@@ -1070,28 +1224,20 @@ If the player asked the system for less motion, it arrives in the next frame, wi
 <a id="method-typewriter-advance"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) typewriter_advance()
 
-**Experimental:** this method may be changed or removed in future versions.
-
 The player's accept, for a dialogue: goes on if the typewriter waits for input, otherwise shows the rest of the text at once (also past later waits). Returns `true` when it did one of those, `false` when the text was already whole, so the game can go to its next line. When a typewriter nested in this one is typing, the press is its: it shows its text (or goes on at its wait) and this one goes on after it.
 
 <a id="method-typewriter-continue"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) typewriter_continue()
-
-**Experimental:** this method may be changed or removed in future versions.
 
 Lets a typewriter that waits at a `data-pause="input"` go on. Returns `true` when it was waiting.
 
 <a id="method-typewriter-restart"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) typewriter_restart()
 
-**Experimental:** this method may be changed or removed in future versions.
-
 Starts the element's `-godot-typewriter` (and the clock of its `-godot-text-effect`, so fade-in and pop play again) from the beginning. Changing the element's text does the same by itself. Returns `false` when the element has neither.
 
 <a id="method-typewriter-skip"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) typewriter_skip()
-
-**Experimental:** this method may be changed or removed in future versions.
 
 Shows all of the text at once, including what lies behind a wait for input, and sends `typewriterend` with the key `"skipped"`. Returns `false` when the typewriter was not running.
 

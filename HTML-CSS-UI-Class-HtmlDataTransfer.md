@@ -59,7 +59,7 @@ Which operations the source allows: `none`, `copy`, `copyLink`, `copyMove`, `lin
 
 Accessors: `set_glide(value)`, `get_glide()`
 
-How long the image glides at the end of this drag, in seconds. Below 0, [`HtmlView.drag_glide`](HTML-CSS-UI-Class-HtmlView#property-drag-glide) decides.
+How long the image glides at the end of this drag, in milliseconds. Below 0, [`HtmlView.drag_glide`](HTML-CSS-UI-Class-HtmlView#property-drag-glide) decides.
 
 <a id="property-pull"></a>
 ### pull: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `-1.0`

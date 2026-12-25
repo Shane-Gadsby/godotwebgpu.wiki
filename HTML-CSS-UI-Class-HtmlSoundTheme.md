@@ -18,7 +18,7 @@ The same sound is not started again within [`min_interval`](#property-min-interv
 | --- | --- | --- |
 | [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) | [bus](#property-bus) | `&""` |
 | [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [max_polyphony](#property-max-polyphony) | `2` |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [min_interval](#property-min-interval) | `0.08` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [min_interval](#property-min-interval) | `80.0` |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [sounds](#property-sounds) | `{}` |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [volume_db](#property-volume-db) | `0.0` |
 
@@ -26,6 +26,7 @@ The same sound is not started again within [`min_interval`](#property-min-interv
 
 | Returns | Method |
 | --- | --- |
+| [HtmlSoundTheme](HTML-CSS-UI-Class-HtmlSoundTheme) | [get_active](#method-get-active)() static |
 | [HtmlSoundTheme](HTML-CSS-UI-Class-HtmlSoundTheme) | [get_default](#method-get-default)() static |
 | [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) | [get_sound](#method-get-sound)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_sound_names](#method-get-sound-names)() const |
@@ -50,11 +51,11 @@ Accessors: `set_max_polyphony(value)`, `get_max_polyphony()`
 How many copies of one sound may play at the same time; a request past that is dropped.
 
 <a id="property-min-interval"></a>
-### min_interval: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `0.08`
+### min_interval: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `80.0`
 
 Accessors: `set_min_interval(value)`, `get_min_interval()`
 
-The shortest time, in seconds, between two plays of the same sound. A request sooner than that is dropped.
+The shortest time, in milliseconds, between two plays of the same sound. A request sooner than that is dropped.
 
 <a id="property-sounds"></a>
 ### sounds: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) = `{}`
@@ -72,10 +73,15 @@ Gain added to every sound the theme plays, in decibels.
 
 ## Method Descriptions
 
+<a id="method-get-active"></a>
+### [HtmlSoundTheme](HTML-CSS-UI-Class-HtmlSoundTheme) get_active() static
+
+The theme the project setting `html_ui/audio/sound_theme` names, or `null`.
+
 <a id="method-get-default"></a>
 ### [HtmlSoundTheme](HTML-CSS-UI-Class-HtmlSoundTheme) get_default() static
 
-The theme the project setting `html_ui/audio/sound_theme` names, or `null`.
+Old name of [`get_active`](#method-get-active).
 
 <a id="method-get-sound"></a>
 ### [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) get_sound(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const

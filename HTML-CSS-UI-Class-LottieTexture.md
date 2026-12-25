@@ -25,11 +25,13 @@ It is drawn without expressions and without image files read by path (a dotLotti
 | --- | --- | --- |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [autoplay](#property-autoplay) | `true` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [file](#property-file) | `""` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [frame](#property-frame) |  |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [loop](#property-loop) | `true` |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [playback_rate](#property-playback-rate) | `1.0` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [playing](#property-playing) |  |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [progress](#property-progress) |  |
 | [Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html) | [render_size](#property-render-size) | `Vector2i(0, 0)` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [resource_local_to_scene](#property-resource-local-to-scene) | `false` |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [speed](#property-speed) | `1.0` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [state_machine](#property-state-machine) | `""` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [theme](#property-theme) | `""` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [use_manifest_playback](#property-use-manifest-playback) | `true` |
@@ -42,11 +44,10 @@ It is drawn without expressions and without image files read by path (a dotLotti
 | void | [clear_segment](#method-clear-segment)() |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [fire_state_machine_event](#method-fire-state-machine-event)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_duration](#method-get-duration)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_frame](#method-get-frame)() const |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_frame_count](#method-get-frame-count)() const |
 | [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_frame_rate](#method-get-frame-rate)() const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_marker_names](#method-get-marker-names)() const |
-| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_progress](#method-get-progress)() const |
+| [float](https://docs.godotengine.org/en/stable/classes/class_float.html) | [get_speed](#method-get-speed)() const |
 | [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) | [get_state_machine_ids](#method-get-state-machine-ids)() const |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [get_state_machine_input](#method-get-state-machine-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) const |
 | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) | [get_state_machine_inputs](#method-get-state-machine-inputs)() const |
@@ -66,7 +67,8 @@ It is drawn without expressions and without image files read by path (a dotLotti
 | void | [seek_frame](#method-seek-frame)(frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | void | [seek_progress](#method-seek-progress)(progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_marker](#method-set-marker)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
-| void | [set_segment](#method-set-segment)(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
+| [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_segment](#method-set-segment)(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
+| void | [set_speed](#method-set-speed)(speed: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [set_state_machine_input](#method-set-state-machine-input)(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html)) |
 | void | [set_state_machine_open_url_policy](#method-set-state-machine-open-url-policy)(whitelist: [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), require_user_interaction: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = true) |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [start_state_machine](#method-start-state-machine)() |
@@ -98,12 +100,17 @@ Emitted when an Event input of the state machine is fired.
 <a id="signal-internal-message"></a>
 ### internal_message(message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
 
-Emitted when an `OpenUrl` action runs, the policy ([`set_state_machine_open_url_policy`](#method-set-state-machine-open-url-policy)) allows it, and the address is not one the texture opens itself (not `http`, `https` or `mailto`): `"OpenUrl: <url>"`, or `"OpenUrl: <url> | Target: <target>"`. What to do with it is the game's.
+Old name of [`open_url_requested`](#signal-open-url-requested).
 
 <a id="signal-looped"></a>
 ### looped()
 
 Emitted each time a looping animation wraps round to the other end.
+
+<a id="signal-open-url-requested"></a>
+### open_url_requested(message: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
+
+Emitted when an `OpenUrl` action runs, the policy ([`set_state_machine_open_url_policy`](#method-set-state-machine-open-url-policy)) allows it, and the address is not one the texture opens itself (not `http`, `https` or `mailto`): `"OpenUrl: <url>"`, or `"OpenUrl: <url> | Target: <target>"`. What to do with it is the game's.
 
 <a id="signal-state-changed"></a>
 ### state_changed(from: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), to: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -151,6 +158,13 @@ Accessors: `set_file(value)`, `get_file()`
 
 The Lottie file to play: a `.json` or a dotLottie `.lottie`. A dotLottie's first animation plays, its images come out of the zip, and [`theme`](#property-theme) picks one of its themes. The state machines in the zip are played through [`state_machine`](#property-state-machine). Setting it loads the file.
 
+<a id="property-frame"></a>
+### frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_frame(value)`, `get_frame()`
+
+The frame shown. Setting it seeks.
+
 <a id="property-loop"></a>
 ### loop: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) = `true`
 
@@ -158,12 +172,26 @@ Accessors: `set_loop(value)`, `get_loop()`
 
 Start again from the beginning when the end is reached. Without it the animation stops there and [`finished`](#signal-finished) is emitted.
 
+<a id="property-playback-rate"></a>
+### playback_rate: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
+
+Accessors: `set_playback_rate(value)`, `get_playback_rate()`
+
+How fast it plays: `1` is the animation's own speed.
+
 <a id="property-playing"></a>
 ### playing: [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)
 
 Accessors: `set_playing(value)`, `is_playing()`
 
 Whether the animation is playing. Not stored.
+
+<a id="property-progress"></a>
+### progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html)
+
+Accessors: `set_progress(value)`, `get_progress()`
+
+Where playback is, from `0` to `1`. Setting it seeks.
 
 <a id="property-render-size"></a>
 ### render_size: [Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html) = `Vector2i(0, 0)`
@@ -178,13 +206,6 @@ The size the animation is drawn at, in pixels, which is also the texture's size.
 Accessors: `set_local_to_scene(value)`, `is_local_to_scene()`
 
 Overrides the property of [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) with the same name; only its default differs here.
-
-<a id="property-speed"></a>
-### speed: [float](https://docs.godotengine.org/en/stable/classes/class_float.html) = `1.0`
-
-Accessors: `set_speed(value)`, `get_speed()`
-
-How fast the clock runs; negative plays backwards.
 
 <a id="property-state-machine"></a>
 ### state_machine: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -205,14 +226,14 @@ The id of the dotLottie theme to show. Empty is the manifest's initial theme, or
 
 Accessors: `set_use_manifest_playback(value)`, `get_use_manifest_playback()`
 
-For a dotLottie: take [`loop`](#property-loop), [`speed`](#property-speed) and [`autoplay`](#property-autoplay) from the file's manifest when it states them, over this resource's own values. Turn it off to have the resource decide.
+For a dotLottie: take [`loop`](#property-loop), [`playback_rate`](#property-playback-rate) and [`autoplay`](#property-autoplay) from the file's manifest when it states them, over this resource's own values. Turn it off to have the resource decide.
 
 ## Method Descriptions
 
 <a id="method-advance"></a>
 ### void advance(delta: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-Moves the clock by `delta` seconds (the [`speed`](#property-speed) applies) and draws the frame it lands on. This is what the main loop does every frame while the animation plays; call it yourself to drive a paused or manual animation. Emits [`looped`](#signal-looped) and [`finished`](#signal-finished).
+Moves the clock by `delta` milliseconds (the [`playback_rate`](#property-playback-rate) applies) and draws the frame it lands on. This is what the main loop does every frame while the animation plays; call it yourself to drive a paused or manual animation. Emits [`looped`](#signal-looped) and [`finished`](#signal-finished).
 
 <a id="method-clear-segment"></a>
 ### void clear_segment()
@@ -227,12 +248,7 @@ Fires an Event input of the state machine, which a transition with an Event guar
 <a id="method-get-duration"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_duration() const
 
-How long the animation (or its segment) runs at speed 1, in seconds.
-
-<a id="method-get-frame"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_frame() const
-
-The composition frame being shown.
+How long the animation (or its segment) runs at speed 1, in milliseconds.
 
 <a id="method-get-frame-count"></a>
 ### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_frame_count() const
@@ -249,10 +265,10 @@ The animation's own frames per second.
 
 The names of the markers the file defines, for [`set_marker`](#method-set-marker).
 
-<a id="method-get-progress"></a>
-### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_progress() const
+<a id="method-get-speed"></a>
+### [float](https://docs.godotengine.org/en/stable/classes/class_float.html) get_speed() const
 
-How far through the animation (or its segment) it is, 0 to 1.
+Old name, of [`playback_rate`](#property-playback-rate).
 
 <a id="method-get-state-machine-ids"></a>
 ### [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) get_state_machine_ids() const
@@ -337,12 +353,12 @@ Puts a Numeric, String or Boolean input back to the value the definition gave it
 <a id="method-seek-frame"></a>
 ### void seek_frame(frame: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-Shows the composition frame `frame` (clamped to the segment) and keeps it there until the clock moves.
+Old name of the setter of [`frame`](#property-frame).
 
 <a id="method-seek-progress"></a>
 ### void seek_progress(progress: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
-Shows the animation `progress` of the way through (0 to 1).
+Old name of the setter of [`progress`](#property-progress).
 
 <a id="method-set-marker"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_marker(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html))
@@ -350,9 +366,14 @@ Shows the animation `progress` of the way through (0 to 1).
 Plays between the marker called `name` and its end. Returns `false` when the file has no such marker.
 
 <a id="method-set-segment"></a>
-### void set_segment(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
+### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_segment(begin: [float](https://docs.godotengine.org/en/stable/classes/class_float.html), end: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
 
 Plays only from frame `begin` up to (not including) frame `end`. An end at or before the begin means the rest of the animation.
+
+<a id="method-set-speed"></a>
+### void set_speed(speed: [float](https://docs.godotengine.org/en/stable/classes/class_float.html))
+
+Old name, of [`playback_rate`](#property-playback-rate).
 
 <a id="method-set-state-machine-input"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) set_state_machine_input(name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), value: [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html))
@@ -367,7 +388,7 @@ Which URLs an `OpenUrl` action may open: `"*"` for any, or patterns such as `"*.
 <a id="method-start-state-machine"></a>
 ### [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) start_state_machine()
 
-Starts the loaded state machine: the player takes the first state's settings and the machine takes the clock, so [`autoplay`](#property-autoplay), [`loop`](#property-loop) and [`speed`](#property-speed) stop applying until [`stop_state_machine`](#method-stop-state-machine), which puts them back. Emits [`state_machine_started`](#signal-state-machine-started).
+Starts the loaded state machine: the player takes the first state's settings and the machine takes the clock, so [`autoplay`](#property-autoplay), [`loop`](#property-loop) and [`playback_rate`](#property-playback-rate) stop applying until [`stop_state_machine`](#method-stop-state-machine), which puts them back. Emits [`state_machine_started`](#signal-state-machine-started).
 
 <a id="method-stop"></a>
 ### void stop()

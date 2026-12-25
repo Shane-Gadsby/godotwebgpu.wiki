@@ -4,7 +4,7 @@ A DOM event delivered to listeners and `on:` handlers of an [HtmlView](HTML-CSS-
 
 ## Description
 
-Events follow the DOM Standard dispatch: a capture phase from the document down to the target, the target, then a bubble phase for events that bubble. Event types: click, dblclick, contextmenu, mousedown, mouseup, mousemove, mouseover, mouseout, mouseenter, mouseleave, pointerdown, pointerup, pointermove, wheel, keydown, keyup, focus, blur, focusin, focusout, input, change, submit, scroll, scrollend, scrollsnapchange, scrollsnapchanging, transitionend and animationend. Screens and input add action, actionup, holdstart, holdprogress, holdcomplete, holdcancel, cancel and close (a `<dialog>`), and screen-enter and screen-leave (the document element of a screen in an [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)).
+Events follow the DOM Standard dispatch: a capture phase from the document down to the target, the target, then a bubble phase for events that bubble. Event types: click, dblclick, contextmenu, mousedown, mouseup, mousemove, mouseover, mouseout, mouseenter, mouseleave, pointerdown, pointerup, pointermove, wheel, keydown, keyup, focus, blur, focusin, focusout, input, change, submit, scroll, scrollend, scrollsnapchange, scrollsnapchanging, transitionend and animationend. Screens and input add action, actionup, holdstart, holdprogress, holdcomplete, holdcancel, cancel and close (a `<dialog>`), and screen-enter and screen-leave (the document element of a screen in an [HtmlScreenStack](HTML-CSS-UI-Class-HtmlScreenStack)). `contextmenu` is fired on a right click, a long press, the Menu key, Shift+F10 and the gamepad's Y button; its default action opens the context menu of a text field (`<input>` or `<textarea>`: Undo, Redo, Cut, Copy, Paste, Select All), so [`prevent_default`](#method-prevent-default) on it, or `data-godot-context-menu="off"` on the field, keeps the menu from opening. The menu is the field's `::-godot-context-menu` part, with `::-godot-context-item` rows, and a page styles it with CSS.
 
 Drag and drop: dragstart, drag and dragend on the dragged element; dragenter, dragover, dragleave and drop on the elements it passes over (all bubble; see [HtmlDataTransfer](HTML-CSS-UI-Class-HtmlDataTransfer)). Gestures: `-godot-long-press`, `-godot-doubletap`, `-godot-swipe`, `-godot-gesturestart`, `-godot-pinch`, `-godot-rotate`, `-godot-gestureend` and `-godot-pan`; they are dispatched at the element under the gesture's start and bubble, and every one but `-godot-gestureend` is cancelable. [`prevent_default`](#method-prevent-default) on `-godot-long-press` stops the context menu and the pick-up of a draggable, on `-godot-gesturestart` stops that gesture's pinch and rotate events, on `-godot-pan` stops the scroll it would make. The thresholds are project settings under `html_ui/gestures/`.
 
@@ -42,13 +42,14 @@ An event is only good while it is being dispatched: [`target`](#property-target)
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [input_name](#property-input-name) | `""` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [is_primary](#property-is-primary) | `true` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [key](#property-key) | `""` |
-| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [keycode](#property-keycode) | `0` |
+| `Key` | [keycode](#property-keycode) | `0` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [message](#property-message) | `""` |
 | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | [meta_key](#property-meta-key) | `false` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [new_state](#property-new-state) | `""` |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [new_value](#property-new-value) |  |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [old_state](#property-old-state) | `""` |
 | [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) | [old_value](#property-old-value) |  |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [player](#property-player) | `0` |
 | [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | [pointer_id](#property-pointer-id) | `0` |
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [pointer_type](#property-pointer-type) | `""` |
 | [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) | [position](#property-position) | `Vector2(0, 0)` |
@@ -194,7 +195,7 @@ How far something moved, as a [Vector2](https://docs.godotengine.org/en/stable/c
 
 Accessors: `get_detail()`
 
-The click count: `1` on a `click` (also one made by the keyboard, a gamepad or [`HtmlElement.click`](HTML-CSS-UI-Class-HtmlElement#method-click)), `2` on the second click of a double click and on `dblclick`. `0` on every other event.
+The click count: `1` on a `click` (also one made by the keyboard, a gamepad or [`HtmlElement.click`](HTML-CSS-UI-Class-HtmlElement#method-click)), `2` on the second click of a double click and on `dblclick`. The index of the tab that is opening on the `change` of a `role="tablist"`. `0` on every other event.
 
 <a id="property-direction"></a>
 ### direction: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -241,7 +242,7 @@ Accessors: `get_key()`
 The DOM `key` value: what the key means on the player's layout (`"a"`, `"A"` with Shift, `"Enter"`, `"ArrowLeft"`, `" "` for the space bar). For `transitionend` and `animationend` it holds the name of the property (as CSS spells it, such as `"opacity"`) or of the animation that ended. Empty on every other event that is not a key event.
 
 <a id="property-keycode"></a>
-### keycode: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+### keycode: `Key` = `0`
 
 Accessors: `get_keycode()`
 
@@ -273,7 +274,7 @@ For `beforetoggle` and `toggle` events of a popover: `"open"` or `"closed"`, wha
 
 Accessors: `get_new_value()`
 
-For `statemachineinput` events: the input's value after the change (a [float], [bool] or [String](https://docs.godotengine.org/en/stable/classes/class_string.html)).
+For `statemachineinput` events: the input's value after the change (a [float], [bool] or [String](https://docs.godotengine.org/en/stable/classes/class_string.html)). For the `change` of a `role="tablist"`: the index of the tab that is opening. For the `change` of a splitter (a focusable `role="separator"`): the size the primary pane is about to get, in percent of its container. For the `change` of a `menuitemcheckbox` or `menuitemradio`: whether it is now checked.
 
 <a id="property-old-state"></a>
 ### old_state: [String](https://docs.godotengine.org/en/stable/classes/class_string.html) = `""`
@@ -287,7 +288,16 @@ For `beforetoggle` and `toggle` events of a popover: `"open"` or `"closed"`, wha
 
 Accessors: `get_old_value()`
 
-For `statemachineinput` events: the input's value before the change.
+For `statemachineinput` events: the input's value before the change. For the `change` of a tab list, a splitter or a menu item: what [`new_value`](#property-new-value) says about the state it has now (the index of the selected tab, the size in percent, whether it is checked).
+
+<a id="property-player"></a>
+### player: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
+
+Accessors: `get_player()`
+
+**Experimental:** this property may be changed or removed in future versions.
+
+The player whose input this event came from, or whose focus it is about (see [`HtmlView.set_player_device`](HTML-CSS-UI-Class-HtmlView#method-set-player-device)): `0` for the keyboard, the mouse, touch and any pad nobody else holds, and in a view with one player always.
 
 <a id="property-pointer-id"></a>
 ### pointer_id: [int](https://docs.godotengine.org/en/stable/classes/class_int.html) = `0`
