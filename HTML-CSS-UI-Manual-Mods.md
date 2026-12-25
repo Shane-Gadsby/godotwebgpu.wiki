@@ -199,10 +199,16 @@ refused operations also switch the mod off. Each mod is timed on its own, also w
 sandboxed function ends at its first error in every build, release exports included, and `/ 0` on integers is an
 error.
 
-These limits are not a guarantee. A single engine operation cannot be interrupted, so a mod can still make one
-frame long (comparing or printing a deeply shared structure, for example). The memory figures are estimates of what
-the scripts hold, not what the process uses. Compiling a script is not timed. A script error in a mod is printed
-each time it happens. Run mods you do not trust at all, and want no risk from, with `SCRIPTS_NONE`.
+Containers that hold each other many times over cannot be compared, hashed, printed, or copied past 4 Mi elements in
+one go: the operation gives up, which counts as a refused operation, and the function ends. A sandboxed script is
+loaded from source only, never from a compiled `.gdc`. It does not compile when brackets and blocks nest more than
+128 deep, an expression is more than 512 deep (one long `a + b + ...`), it has more than 256 inner classes, or the
+initializers of its constants and variables add up to a depth of 4096. There are no RIDs in a sandboxed script: it
+cannot name the `RID` type or turn an object into one.
+
+These limits are not a guarantee. The memory figures are estimates of what the scripts hold, not what the process
+uses. Compiling a script is not timed, only capped as above. A script error in a mod is printed each time it happens.
+Run mods you do not trust at all, and want no risk from, with `SCRIPTS_NONE`.
 
 On the web, `SCRIPTS_FULL` is refused unless `html_ui/mods/allow_full_on_web` is on. `SANDBOXED` works
 there as everywhere.
