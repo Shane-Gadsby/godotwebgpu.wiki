@@ -75,6 +75,41 @@ func _on_click(event: HtmlEvent):
 Sandboxed scripts run only in views with sandbox on. The pages of a mod
 always are.
 
+## Giving a sandboxed mod an API
+
+A sandboxed mod can use only what you hand it. Write a script with the methods and signals a mod may use, and grant an
+instance of it:
+
+```gdscript
+# mod_api.gd, the game's.
+extends RefCounted
+signal gold_changed(amount)
+
+func buy(id: String) -> bool:
+    return Shop.buy(id) # Check `id`: treat every argument as hostile.
+```
+
+```gdscript
+var mod := HtmlMods.load_mod("user://mods/dark-shop")
+mod.grant("api", preload("res://mod_api.gd").new())
+mod.load_page(view, "shop")
+```
+
+The mod's page or component script declares a variable of the same name:
+
+```gdscript
+var api
+
+func buy(id):
+    api.buy(id)
+```
+
+The mod gets a stand-in, not your object. It has the methods and signals your script declares, except those starting
+with `_`, and no properties or engine methods. Arrays and dictionaries are copied both ways. An object your API
+returns or emits arrives as `null` unless you have granted it to that mod too. A `Callable`, `Signal`, or `RID`
+of yours arrives as `null`. `revoke("api")` takes the grant back at once, as `unload()` does. A method that uses
+`await` returns `null` to the mod, so report its result with a signal.
+
 ## What it stops and what it only limits
 
 The sandbox is meant to **stop** a mod script from reaching outside: the engine, your scripts, files, the
