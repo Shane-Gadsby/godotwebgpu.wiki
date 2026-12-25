@@ -194,6 +194,10 @@ In debug builds a bare method named by `on:` is looked up when the page loads; a
 and line and the nearest name (`Did you mean 'buy_item'?`), as in the editor's problems and `--html-check`.
 
 
+A link to anything but a `#fragment` is not followed: the view emits `link_clicked(href, element)`, and you decide
+(check the address before `OS.shell_open()`).
+
+
 ### `add_event_listener()`
 
 ```gdscript
