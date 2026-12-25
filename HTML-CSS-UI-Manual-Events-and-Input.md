@@ -314,6 +314,19 @@ What the page sees: `-godot-long-press` first, as always. Cancel it (`prevent_de
 
 From script, `get_selected_text()`, `clear_selection()` and `select_all_text()` do the same without a finger. Text inside a rotated or scaled element is not hit by a long press (text moved only by scrolling is).
 
+## Logs, chats and selecting text
+
+- Scroll anchoring is on, as in a browser (`overflow-anchor: auto`): content arriving above what you read does not
+  move it. `overflow-anchor: none` turns it off.
+- `-godot-scroll-follow: end` keeps a scroll container at its end as lines are added. Scroll up and it stays put;
+  scroll back to the end and it follows again.
+- Append with `element.insert_adjacent_html("beforeend", "<div>...</div>")`, which parses only the fragment.
+  `inner_html` rebuilds the whole log. Escape what a player typed, or build the line with `create_element()` and
+  `text_content`.
+- Selecting page text with the mouse is off by default. Set `mouse_text_selection = true` on the view (project setting
+  `html_ui/gestures/mouse_text_selection`): drag by character, double click a word, triple click a block, Shift+click
+  to extend, Ctrl+C to copy. `user-select: none` is honoured and `user-select: all` selects an element in one click.
+
 ## What you learned
 
 - `on:` for the common case, `add_event_listener()` for elements you create, `html_event` for everything.

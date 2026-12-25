@@ -279,6 +279,9 @@ need a `size` container; `cqw` and `cqi` work with `inline-size` too.
 
 ## Scrolling
 
+`overflow-anchor` (`auto` by default) keeps what is being read in place when content above it changes, and the engine's
+own `-godot-scroll-follow: end` keeps a scroll container at its end as content is added.
+
 `overflow: auto` and `scroll` boxes scroll with the wheel, touch drag (with inertia) and the arrow keys, and
 `scrollbar-width`, `scrollbar-color` and `scrollbar-gutter` size and colour the bars. The scrollbar parts take style too
 (`::-webkit-scrollbar`, `::-webkit-scrollbar-thumb`, `::-webkit-scrollbar-track`, `::-webkit-scrollbar-button`,
