@@ -149,7 +149,7 @@ A bark cooldown is kept per **file path and line ID**, so an unsaved resource (n
 
 ### Interruption
 
-A bark shows for `DialogueActor.get_bark_duration()` seconds (`bubble_time`, or 1.2 s plus 0.045 s a character). An actor that is showing one is cut off by a bark of a higher priority, or an equal one from a pool or line with `[interrupt]`. Nothing cuts off a `[hold]` bark. A bark that cannot interrupt says nothing, and `trigger()` tries the next best line first when it could go to another actor. `stop_bark()` and `DialogueBarks.stop_all()` end one as an interruption.
+A bark shows for `DialogueActor.get_bark_duration()` milliseconds (`bubble_time`, or 1200 plus 45 a character, at most 12000). An actor that is showing one is cut off by a bark of a higher priority, or an equal one from a pool or line with `[interrupt]`. Nothing cuts off a `[hold]` bark. A bark that cannot interrupt says nothing, and `trigger()` tries the next best line first when it could go to another actor. `stop_bark()` and `DialogueBarks.stop_all()` end one as an interruption.
 
 ## Why nothing was said
 

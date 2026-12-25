@@ -24,6 +24,7 @@ The names did not change, so change each value.
 | `SceneTree.transition_to_scene()` options `duration` and `uncover_duration` (was 0.3) | milliseconds (300), or `"0.3s"` |
 | `Camera2D.shake()` and `Camera3D.shake()`: `duration` (was 0.4) | milliseconds (400), or `"0.4s"` |
 | `SceneTree.hit_stop()`: `duration` (was 0.08) | milliseconds (80), or `"0.08s"` |
+| `DialogueActor.bubble_time` (now an integer) and `DialogueActor.get_bark_duration()` | milliseconds |
 
 `format_date()` still takes Unix time in seconds. A number above 0 and under 10 given to `FloatingText.pop()`, `shake()`, `hit_stop()`, `transition_to_scene()`, `translate_to()`, `play_effect()` or `burst()` warns that times are milliseconds.
 
