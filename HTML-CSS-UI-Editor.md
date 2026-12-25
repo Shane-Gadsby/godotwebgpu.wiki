@@ -20,6 +20,15 @@ element) is turned into a **text patch** of your `.html` or `.css` file, the fil
 
 So it is safe to use it on pages you also edit by hand, and to commit the result: the diff is only what you changed.
 
+## Your first page
+
+With no page open, **Create HTML Page...** writes an `.html` and a `.css` of the same name (never over an existing
+file), sets it as the `document` of the selected `HtmlView` in one undo step and opens it. Files dragged from the
+FileSystem dock onto the page or the element tree go into it (an image becomes `<img>`, a component's `.html` its
+element, a `.css` a link), and an `.html` dragged into the 2D editor makes an `HtmlView`. The palette has check box,
+slider, select, textarea, label, link, dialog (inserted `open` so you can design it) and template. Ctrl+C, X and V copy,
+cut and paste elements in the page and the tree, keeping their text as written, also between pages and into Source.
+
 ## Layout of the screen
 
 | Area | What it does |
